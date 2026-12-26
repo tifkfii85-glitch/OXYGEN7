@@ -37,7 +37,7 @@ def _eye(c, rot, x, open_):
     c.oval(rot(x + 7, -10 - h * .38), 3, min(3, h * .15), (255, 255, 255), 0)
 
 
-def _face(c, rot, e, blink, talk, viseme=None):
+def _face(c, rot, e, blink, talk, viseme=None, brows=(0, 0)):
     # البق من الرسم الأصلي، والعين والحاجب من هنا
     class MouthOnly:
         def __getattr__(self, name):
@@ -56,7 +56,7 @@ def _face(c, rot, e, blink, talk, viseme=None):
         else:
             _eye(c, rot, x, open_)
         inner, outer = e["brow"]
-        up = e.get("raise_one", 0) if s > 0 else 0
+        up = (e.get("raise_one", 0) if s > 0 else 0) + brows[0 if s < 0 else 1] / 1.2
         _brow(c, rot, s * 17, 23 + inner * 1.2 + up * 1.2, s * 63, 21 + outer * 1.2 + up * 1.2)
 
 
@@ -85,7 +85,7 @@ def _head(c, cx, cy, tilt):
 def _body(c, b, t):
     _body0(c, b, t)
     # تنيات ولمعة على الهودي
-    dark, light = (24, 21, 40), (84, 76, 122)
+    dark, light = ch._shade(ch.BK, .6), ch._shade(ch.ARM_COLOR, 1.35)
     for s in (-1, 1):
         c.line([(s * 56, 262 + b), (s * 45, 236 + b), (s * 46, 214 + b)], 5, dark)
         c.line([(s * 52, 176 + b), (s * 38, 168 + b)], 4, dark)
@@ -98,7 +98,7 @@ def _arm(c, side, p):
     elbow = ch._rig["pol"](shoulder, p[0], 66, side)
     mid = ch._rig["mid"]
     a, b = mid(shoulder, elbow, .2), mid(shoulder, elbow, .7)
-    c.cap((a[0] + side * 9, a[1]), (b[0] + side * 9, b[1]), 5, (132, 122, 176), 0)
+    c.cap((a[0] + side * 9, a[1]), (b[0] + side * 9, b[1]), 5, ch._shade(ch.ARM_COLOR, 1.9), 0)
 
 
 class _Bold:
