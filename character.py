@@ -49,14 +49,18 @@ def lipsync(cues, t):
 
 
 # المقاسات: جسم نحيف، رجلين أطول وأرفع، راس كبير مدوّر، إيدين أكبر
-XS, LEG, HAND, THIN = 0.88, 1.28, 1.18, 0.82
+XS, LEG, HAND, THIN = 1.14, 1.18, 1.14, 0.95
+TORSO = 1.32  # طول الجذع
 ARM_COLOR = (62, 56, 96)
 
 
 class _Body(C):
     def q(self, p):
         x, y = p
-        y = y * LEG if y < 160 else y + 160 * (LEG - 1)
+        if y < 160:
+            y = y * LEG
+        else:
+            y = 160 * LEG + (min(y, 300) - 160) * TORSO + max(0, y - 300)
         return super().q((x * XS, y))
 
 
@@ -124,7 +128,7 @@ def _motion(name, t):
 
 def _head(c, cx, cy, tilt):
     """راس مربع مدوّر بتدرج سماوي وخط كحلي."""
-    rx, ry = 112, 100
+    rx, ry = 93, 98
     a = math.radians(tilt)
 
     def rot(x, y):
