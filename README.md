@@ -52,3 +52,11 @@ Actions ← render ← Run workflow ← اختار المشهد، وبعد ما 
 
 - لبس مختلف: outfit = hero, forest, brick (ضيفوا ألوان في OUTFITS)
 - الحواجب كل واحد لوحده: brows=(شمال, يمين) والموجب لفوق (منظر أمامي)
+
+## العيون والحواجب (hero_style.py)
+
+    from hero_style import draw_hero
+    draw_hero(expression="sad", eyes={"eye_shape": "round", "brow_thickness": 1.3})
+
+المفاتيح: eye_color, outline_color, brow_color, highlight_color, highlight_size, highlight_pos, eye_shape, eye_size, brow_shape, brow_thickness
+التعبيرات fear و doubt مضافين. التحكم الكامل في المنظر الأمامي، والجانبي بياخد لون العين والحاجب بس.

@@ -7,8 +7,27 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 import character as ch
 
 S, INK = ch.S, ch.INK
-EYE, BROW = (38, 20, 74), (30, 16, 70)
-IRIS_TOP, IRIS_LOW = (116, 58, 190), (72, 226, 214)  # بنفسجي لتركواز
+# هوية العيون والحواجب (OXYGEN Forge). كل عنصر بيتغير لوحده: draw_hero(..., eyes={...})
+EYE_DEFAULTS = {
+    "eye_color": "#1C0162",
+    "outline_color": "#2B0F6B",
+    "brow_color": "#1A015F",
+    "highlight_color": "#FFFFFF",
+    "highlight_size": 6.0,
+    "highlight_pos": (-0.36, 0.40),  # نسبة من نص العرض والارتفاع، أعلى الشمال
+    "eye_shape": "oval",             # oval, round, soft
+    "eye_size": 1.0,
+    "brow_shape": "arc",             # arc, straight
+    "brow_thickness": 1.0,
+}
+EYE_SHAPES = {"oval": (17, 23), "round": (20, 20), "soft": (20, 17)}
+STYLE = dict(EYE_DEFAULTS)
+
+
+def _rgb(c):
+    return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) if isinstance(c, str) else tuple(c)
+
+
 ch.EXPRESSIONS["neutral"]["brow"] = (4, 4)  # وضع عادي أهدى
 ch.EXPRESSIONS["neutral"]["mouth"] = "smirk"
 
@@ -16,25 +35,21 @@ _face0, _head0, _body0, _arm0, _hand0 = ch._face, ch._head, ch._body, ch.arm, ch
 
 
 def _brow(c, rot, x0, y0, x1, y1):
-    """حاجب منحني، تخين من جوه ورفيع عند الطرف."""
-    pts = []
-    for i in range(13):
-        u = i / 12
-        pts.append((x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + 7 * math.sin(math.pi * u)))
-    for (a, b), k in zip(zip(pts, pts[1:]), range(12)):
-        c.cap(rot(*a), rot(*b), 12 - 7 * k / 11, BROW, 0)
+    """حاجب بنهايات مدورة."""
+    bend = 7 if STYLE["brow_shape"] == "arc" else 0
+    pts = [(x0 + (x1 - x0) * i / 12, y0 + (y1 - y0) * i / 12 + bend * math.sin(math.pi * i / 12)) for i in range(13)]
+    for a, b in zip(pts, pts[1:]):
+        c.cap(rot(*a), rot(*b), 11 * STYLE["brow_thickness"], _rgb(STYLE["brow_color"]), 0)
 
 
 def _eye(c, rot, x, open_):
-    h = 23 * open_
-    c.oval(rot(x, -10), 19, h, EYE, 4)
-    for i in range(7):  # تدرج جوه العين: غامق فوق وفاتح تحت
-        u = i / 6
-        col = tuple(int(a + (b - a) * u) for a, b in zip(IRIS_TOP, IRIS_LOW))
-        c.oval(rot(x, -10 - h * (.08 + .5 * u)), 13 - 7 * u, h * (.6 - .44 * u), col, 0)
-    c.oval(rot(x, -10 - h * .08), 6, h * .34, EYE, 0)
-    c.oval(rot(x - 7, -10 + h * .42), 6, min(7, h * .32), (255, 255, 255), 0)
-    c.oval(rot(x + 7, -10 - h * .38), 3, min(3, h * .15), (255, 255, 255), 0)
+    w, h = EYE_SHAPES[STYLE["eye_shape"]]
+    w, h = w * STYLE["eye_size"], h * STYLE["eye_size"] * open_
+    c.oval(rot(x, -10), w + 3, h + 3, _rgb(STYLE["outline_color"]), 0)
+    c.oval(rot(x, -10), w, h, _rgb(STYLE["eye_color"]), 0)
+    px, py = STYLE["highlight_pos"]
+    r = min(STYLE["highlight_size"], h * .4)
+    c.oval(rot(x + px * w, -10 + py * h), r, r, _rgb(STYLE["highlight_color"]), 0)
 
 
 def _face(c, rot, e, blink, talk, viseme=None, brows=(0, 0)):
@@ -52,7 +67,7 @@ def _face(c, rot, e, blink, talk, viseme=None, brows=(0, 0)):
         if open_ < .1:
             lift = 8 if e["mouth"] == "grin" else -5
             c.line([rot(x - 19, -10), rot(x - 9, -10 + lift * .75), rot(x, -10 + lift),
-                    rot(x + 9, -10 + lift * .75), rot(x + 19, -10)], 7, INK)
+                    rot(x + 9, -10 + lift * .75), rot(x + 19, -10)], 7, _rgb(STYLE["outline_color"]))
         else:
             _eye(c, rot, x, open_)
         inner, outer = e["brow"]
@@ -115,13 +130,16 @@ class _Bold:
 
 class _Body(ch._Body):
     """ألوان العين والحاجب في المنظر الجانبي."""
-    SWAP = {(24, 30, 130): EYE, (40, 110, 240): (92, 150, 204), (20, 18, 80): BROW}
+    KEYS = {(24, 30, 130): "eye_color", (40, 110, 240): "eye_color", (20, 18, 80): "brow_color"}
+
+    def _col(self, col):
+        return _rgb(STYLE[self.KEYS[col]]) if col in self.KEYS else col
 
     def oval(self, p, rx, ry, col, o=5):
-        super().oval(p, rx, ry, self.SWAP.get(col, col), o)
+        super().oval(p, rx, ry, self._col(col), o)
 
     def cap(self, a, b, w, col, o=4):
-        super().cap(a, b, w, self.SWAP.get(col, col), o)
+        super().cap(a, b, w, self._col(col), o)
 
 
 ch._face, ch._head, ch._body, ch.arm, ch._Body = _face, _head, _body, _arm, _Body
@@ -142,5 +160,10 @@ def _outline(im, width=3):
     return im
 
 
-def draw_hero(*args, **kwargs):
+def draw_hero(*args, eyes=None, **kwargs):
+    unknown = set(eyes or {}) - set(EYE_DEFAULTS)
+    if unknown:
+        raise ValueError("unknown eye settings: " + ", ".join(sorted(unknown)))
+    STYLE.clear()
+    STYLE.update(EYE_DEFAULTS, **(eyes or {}))
     return _outline(ch.draw_hero(*args, **kwargs))

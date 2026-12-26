@@ -24,6 +24,8 @@ EXPRESSIONS = {
     "sad":       dict(eye=0.8,  brow=(14, -6),  mouth="frown"),
     "confused":  dict(eye=0.9,  brow=(0, 6),    mouth="flat", raise_one=16),
     "thinking":  dict(eye=0.55, brow=(2, 6),    mouth="flat", raise_one=10),
+    "fear":      dict(eye=1.15, brow=(18, -4),  mouth="o"),
+    "doubt":     dict(eye=0.6,  brow=(-3, 6),   mouth="flat", raise_one=14),
     "sleepy":    dict(eye=0.15, brow=(2, 0),    mouth="flat"),
 }
 
