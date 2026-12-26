@@ -31,6 +31,23 @@ OPEN, FIST, POINT, THUMB = [0, 0, 0, 0], [.9, 1, 1, 1], [.8, 0, 1, 1], [0, 1, 1,
 REST = (14, 4, 0, REL, 6)  # كتف، كوع، رسغ، ثني الأصابع، فتحها
 
 
+# أشكال البق للكلام: (نص العرض، نص الارتفاع)
+VISEMES = {"rest": None, "A": (18, 17), "E": (25, 9), "I": (20, 6), "O": (13, 16), "U": (8, 9), "M": (17, 2), "F": (19, 5)}
+VIEWS = ("front", "side", "back")
+PROPS = ("book", "phone", "ball")
+MOTIONS = ("idle", "walk", "run", "wave", "point", "thumbs_up", "think", "talk", "sit", "hold")
+
+
+def lipsync(cues, t):
+    """cues = [(وقت البداية بالثانية, "A"), ...] مترتبة. يرجع شكل البق في اللحظة t."""
+    shape = "rest"
+    for start, v in cues:
+        if start > t:
+            break
+        shape = v
+    return shape
+
+
 def _motion(name, t):
     """يرجع (ذراع، ذراع، رفع الرجلين، ارتفاع الجسم، ميل الراس)."""
     R = L = REST
@@ -60,6 +77,10 @@ def _motion(name, t):
         R = (38 + 6 * k, 55 + 12 * k, 0, OPEN, 10)
         L = (30 - 5 * k, 40 - 10 * k, 0, REL, 8)
         tilt = k * 3
+    elif name == "sit":
+        R = L = (22, -30, 0, REL, 6)
+    elif name == "hold":
+        L = (28, 62, 0, [.3, .45, .5, .55], 2)
     elif name != "idle":
         raise ValueError("unknown motion: " + name)
     return R, L, lifts, bob, tilt
@@ -96,7 +117,7 @@ def _head(c, cx, cy, tilt):
     return rot
 
 
-def _face(c, rot, e, blink, talk):
+def _face(c, rot, e, blink, talk, viseme=None):
     for s in (-1, 1):
         x, open_ = s * 39, 0 if blink else e["eye"]
         if open_ < .1:
@@ -111,7 +132,13 @@ def _face(c, rot, e, blink, talk):
         up = e.get("raise_one", 0) if s > 0 else 0
         c.cap(rot(s * 19, 22 + inner + up), rot(s * 61, 22 + outer + up), 11, (20, 18, 80), 0)
     shape = "o" if talk > .5 else e["mouth"]
-    if shape == "o":
+    if viseme and VISEMES[viseme]:
+        w, h = VISEMES[viseme]
+        if h <= 2:
+            c.line([rot(-w, -53), rot(w, -53)], 7, INK)
+        else:
+            c.oval(rot(0, -53), w, h, (86, 34, 96), 4)
+    elif shape == "o":
         c.oval(rot(0, -53), 14, 17, (86, 34, 96), 4)
     elif shape in ("grin", "shout"):
         w = 27 if shape == "grin" else 22
@@ -134,22 +161,137 @@ def _body(c, b, t):
         c.cap((s * 23 + sw, 240 + b), (s * 24 + sw, 226 + b), 9, TE, 3)
 
 
-def draw_hero(t=0.0, expression="neutral", motion="idle"):
-    """صورة RGBA شفافة 2560x1440، رجلين الشخصية على ارتفاع 668*S."""
+def _prop(c, name, x, y):
+    if name == "book":
+        c.poly([(x - 24, y - 6), (x + 24, y - 2), (x + 20, y + 58), (x - 28, y + 54)], (226, 84, 72))
+        c.cap((x - 14, y + 36), (x + 8, y + 38), 7, (255, 238, 214), 0)
+    elif name == "phone":
+        c.poly([(x - 14, y - 4), (x + 14, y - 4), (x + 14, y + 46), (x - 14, y + 46)], (38, 40, 66))
+        c.cap((x, y + 8), (x, y + 34), 18, (120, 200, 240), 0)
+    elif name == "ball":
+        c.oval((x, y + 24), 28, 28, (246, 168, 56))
+    else:
+        raise ValueError("unknown prop: " + name)
+
+
+def _sit_legs(c, drop):
+    for s in (-1, 1):
+        hip, knee, foot = (s * 30, 160 - drop), (s * 52, 112 - drop * .4), (s * 50, 30)
+        c.cap(hip, knee, 44, _rig["PN"])
+        c.cap(knee, foot, 38, _rig["PN"])
+        c.oval((s * 54, 20), 37, 23, _rig["WH"])
+        c.cap((s * 40, 22), (s * 66, 22), 5, TE, 0)
+
+
+def _side(c, t, e, b, motion, blink, talk, viseme):
+    """منظر جانبي، الشخصية باصة لليمين. اعكس الصورة للشمال."""
+    fast = motion == "run"
+    moving = motion in ("walk", "run")
+    ph = t * 2 * math.pi * (2.6 if fast else 1.7)
+    skin, PN, WH = _rig["SK"], _rig["PN"], _rig["WH"]
+
+    def joint(p, ang, length):  # الزاوية من تحت لقدام
+        a = math.radians(ang)
+        return (p[0] + math.sin(a) * length, p[1] + math.cos(a) * -length)
+
+    def side_leg(phase):
+        swing = math.sin(ph + phase) * (42 if fast else 26) if moving else 0
+        bend = max(0, math.cos(ph + phase)) * (75 if fast else 40) if moving else 0
+        hip = (0, 160 + b * .4)
+        knee = joint(hip, swing, 66)
+        foot = joint(knee, swing - bend, 66)
+        c.cap(hip, knee, 42, PN)
+        c.cap(knee, foot, 36, PN)
+        c.oval((foot[0] + 14, foot[1] - 4), 40, 21, WH)
+        c.cap((foot[0] + 2, foot[1]), (foot[0] + 30, foot[1]), 5, TE, 0)
+
+    def side_arm(phase):
+        swing = -math.sin(ph + phase) * (55 if fast else 28) if moving else 3
+        shoulder = (0, 268 + b)
+        elbow = joint(shoulder, swing, 62)
+        wrist = joint(elbow, swing + (75 if fast else 14), 56)
+        c.cap(shoulder, elbow, 36, BK)
+        c.cap(elbow, wrist, 32, BK)
+        c.cap(shoulder, elbow, 7, PU, 0)
+        c.oval(joint(wrist, swing + 14, 20), 21, 23, skin, 4)
+        c.cap(joint(elbow, swing + (75 if fast else 14), 44), wrist, 33, PU)
+
+    side_arm(math.pi)
+    side_leg(math.pi)
+    side_leg(0)
+    c.oval((-30, 290 + b), 58, 40, BK)
+    c.poly([(-46, 300 + b), (36, 300 + b), (46, 150 + b * .4), (-48, 150 + b * .4)], BK)
+    c.cap((-40, 154 + b * .4), (38, 154 + b * .4), 22, PU)
+    c.cap((34, 286 + b), (44, 232 + b), 5, TE, 3)
+    rot = _head(c, 6, 385 + b, 0)
+    c.oval(rot(-20, -12), 15, 21, skin)
+    eye = 0 if blink else e["eye"]
+    if eye < .1:
+        c.line([rot(40, -10), rot(56, -5), rot(72, -10)], 7, INK)
+    else:
+        c.oval(rot(56, -10), 14, 22 * eye, (24, 30, 130), 4)
+        c.oval(rot(59, -14), 7, 11 * eye, (40, 110, 240), 0)
+    inner, outer = e["brow"]
+    c.cap(rot(40, 22 + outer), rot(78, 22 + inner), 11, (20, 18, 80), 0)
+    size = VISEMES.get(viseme) if viseme else None
+    if size is None and (talk > .5 or e["mouth"] in ("o", "shout", "grin")):
+        size = (16, 13)
+    if size and size[1] > 2:
+        c.oval(rot(62, -52), size[0] * .7, size[1], (86, 34, 96), 4)
+    else:
+        c.line([rot(48, -55), rot(64, -54), rot(80, -48 if e["mouth"] == "smirk" else -55)], 6, INK)
+    side_arm(0)
+
+
+def _back(c, t, b, R, L, lifts, tilt):
+    for side, p in ((-1, R), (1, L)):
+        arm(_Offset(c, b), side, p)
+    leg(c, -1, lifts[0])
+    leg(c, 1, lifts[1])
+    c.poly([(-66, 292 + b), (-42, 306 + b), (42, 306 + b), (66, 292 + b), (60, 148 + b * .4), (-60, 148 + b * .4)], BK)
+    c.cap((-54, 152 + b * .4), (54, 152 + b * .4), 22, PU)
+    _head(c, tilt * 1.2, 385 + b, tilt)
+    c.oval((0, 284 + b), 76, 50, BK)
+    c.line([(-48, 290 + b), (0, 254 + b), (48, 290 + b)], 8, PU)
+
+
+def draw_hero(t=0.0, expression="neutral", motion="idle", view="front",
+              viseme=None, prop="book", facing=1):
+    """صورة RGBA شفافة 2560x1440، رجلين الشخصية على ارتفاع 668*S.
+
+    view: front / side / back. facing=-1 يعكس المنظر الجانبي للشمال.
+    """
+    if view not in VIEWS:
+        raise ValueError("unknown view: " + view)
     e = EXPRESSIONS[expression]
     R, L, lifts, bob, tilt = _motion(motion, t)
     c = C()
     b = math.sin(t * 2.6) * 2.5 + bob
-    leg(c, -1, lifts[0])
-    leg(c, 1, lifts[1])
+    blink = (t % 2.7) > 2.55
+    talk = max(0, math.sin(t * 14)) if motion == "talk" and not viseme else 0
+    if view == "side":
+        _side(c, t, e, b, motion, blink, talk, viseme)
+        return c.im.transpose(Image.FLIP_LEFT_RIGHT) if facing < 0 else c.im
+    if view == "back":
+        _back(c, t, b, R, L, lifts, tilt)
+        return c.im
+    drop = 55 if motion == "sit" else 0
+    b -= drop
+    if motion == "sit":
+        _sit_legs(c, drop)
+    else:
+        leg(c, -1, lifts[0])
+        leg(c, 1, lifts[1])
     _body(c, b, t)
     rot = _head(c, tilt * 1.2, 385 + b, tilt)
-    blink = (t % 2.7) > 2.55
-    talk = max(0, math.sin(t * 14)) if motion == "talk" else 0
-    _face(c, rot, e, blink, talk)
-    # الإيد المرفوعة للتفكير لازم تترسم فوق الوش، فالدراعين آخر حاجة
-    for side, p in ((-1, R), (1, L)):
-        arm(_Offset(c, b), side, p)
+    _face(c, rot, e, blink, talk, viseme)
+    arm(_Offset(c, b), -1, R)
+    if motion == "hold":
+        sh, el = L[0], L[1]
+        elbow = _rig["pol"]((62, 270 + b), sh, 66, 1)
+        wrist = _rig["pol"](elbow, sh + el, 60, 1)
+        _prop(c, prop, wrist[0] + 14, wrist[1])
+    arm(_Offset(c, b), 1, L)
     return c.im
 
 

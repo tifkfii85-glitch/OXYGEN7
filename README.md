@@ -43,6 +43,9 @@ Actions ← render ← Run workflow ← اختار المشهد، وبعد ما 
     img = draw_hero(t=0.4, expression="happy", motion="wave")
 
 - التعبيرات: neutral, happy, angry, surprised, sad, confused, thinking, sleepy
-- الحركات: idle, walk, run, wave, point, thumbs_up, think, talk
-- لسه ناقص: رسمة الجنب والضهر، أشكال بق لمزامنة الصوت، وربطها بـ integrate.py
+- الحركات: idle, walk, run, wave, point, thumbs_up, think, talk, sit, hold
+- المناظر: front, side, back (المنظر الجانبي: وقوف ومشي وجري وكلام بس، والخلفي من غير sit و hold)
+- البق: viseme = A, E, I, O, U, M, F, rest. والتوقيت بـ lipsync(cues, t) وبيتكتب يدوي
+- مسك الأشياء: motion="hold" مع prop = book, phone, ball (منظر أمامي)
+- integrate.py بيستخدم الشخصية دي
 - الشكل لسه ماتراجعش بالعين (اتكتب من غير رندر)
