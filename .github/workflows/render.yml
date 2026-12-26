@@ -1,5 +1,8 @@
 name: render
 on:
+  push:
+    paths:
+      - '.github/workflows/render.yml'
   workflow_dispatch:
     inputs:
       scene:
@@ -27,23 +30,23 @@ jobs:
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
 
       - name: Build 3D environment background
-        if: inputs.scene == 'all' || inputs.scene == 'rig' || inputs.scene == 'idle'
+        if: inputs.scene == '' || inputs.scene == 'all' || inputs.scene == 'rig' || inputs.scene == 'idle'
         run: python bg.py 100 32 bg.png
 
       - name: Render articulated hero performance
-        if: inputs.scene == 'all' || inputs.scene == 'rig'
+        if: inputs.scene == '' || inputs.scene == 'all' || inputs.scene == 'rig'
         run: python rig.py
 
       - name: Render 2.5D idle performance
-        if: inputs.scene == 'all' || inputs.scene == 'idle'
+        if: inputs.scene == '' || inputs.scene == 'all' || inputs.scene == 'idle'
         run: python c.py
 
       - name: Render 2.5D running performance
-        if: inputs.scene == 'all' || inputs.scene == 'running'
+        if: inputs.scene == '' || inputs.scene == 'all' || inputs.scene == 'running'
         run: python r.py
 
       - name: Render full 3D hero and street scene
-        if: inputs.scene == 'all' || inputs.scene == 'hero3d'
+        if: inputs.scene == '' || inputs.scene == 'all' || inputs.scene == 'hero3d'
         run: python hero3d.py 100 64 blue_hero_street.png
 
       - name: Validate rendered video files
@@ -62,7 +65,7 @@ jobs:
       - name: Upload all render outputs
         uses: actions/upload-artifact@v4
         with:
-          name: oxygen-render-${{ inputs.scene }}
+          name: oxygen-render-${{ inputs.scene || 'all' }}
           if-no-files-found: error
           compression-level: 1
           path: |
