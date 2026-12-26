@@ -3,31 +3,70 @@ on:
   workflow_dispatch:
     inputs:
       scene:
-        description: "المشهد"
+        description: "المشهد المراد إنتاجه"
         type: choice
-        default: rig
-        options: [rig, idle, running, hero3d]
+        default: all
+        options: [all, rig, idle, running, hero3d]
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
-        with: {python-version: '3.13'}
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0
-      - run: pip install -r requirements.txt
-      - if: inputs.scene == 'rig'
-        run: python bg.py 100 32 bg.png && python rig.py
-      - if: inputs.scene == 'idle'
-        run: python bg.py 100 32 bg.png && python c.py
-      - if: inputs.scene == 'running'
-        run: python r.py
-      - if: inputs.scene == 'hero3d'
-        run: python hero3d.py 100 64 blue_hero_street.png
-      - uses: actions/upload-artifact@v4
         with:
-          name: video
+          python-version: '3.13'
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Build 3D environment background
+        if: inputs.scene == 'all' || inputs.scene == 'rig' || inputs.scene == 'idle'
+        run: python bg.py 100 32 bg.png
+
+      - name: Render articulated hero performance
+        if: inputs.scene == 'all' || inputs.scene == 'rig'
+        run: python rig.py
+
+      - name: Render 2.5D idle performance
+        if: inputs.scene == 'all' || inputs.scene == 'idle'
+        run: python c.py
+
+      - name: Render 2.5D running performance
+        if: inputs.scene == 'all' || inputs.scene == 'running'
+        run: python r.py
+
+      - name: Render full 3D hero and street scene
+        if: inputs.scene == 'all' || inputs.scene == 'hero3d'
+        run: python hero3d.py 100 64 blue_hero_street.png
+
+      - name: Validate rendered video files
+        run: |
+          shopt -s nullglob
+          videos=(blue_hero_*.mp4)
+          if [ "${#videos[@]}" -eq 0 ]; then
+            echo "No MP4 video was produced."
+            exit 1
+          fi
+          for video in "${videos[@]}"; do
+            echo "Checking $video"
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration -of default=noprint_wrappers=1 "$video"
+          done
+
+      - name: Upload all render outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: oxygen-render-${{ inputs.scene }}
+          if-no-files-found: error
+          compression-level: 1
           path: |
             blue_hero_*.mp4
             blue_hero_*.png
             blue_hero_*.blend
+            bg.png
