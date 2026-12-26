@@ -8,8 +8,8 @@ on:
       scene:
         description: "المشهد المراد إنتاجه"
         type: choice
-        default: all
-        options: [all, rig, idle, running, hero3d]
+        default: integrate
+        options: [integrate, all, rig, idle, running]
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -45,9 +45,9 @@ jobs:
         if: inputs.scene == '' || inputs.scene == 'all' || inputs.scene == 'running'
         run: python r.py
 
-      - name: Render full 3D hero and street scene
-        if: inputs.scene == '' || inputs.scene == 'all' || inputs.scene == 'hero3d'
-        run: python hero3d.py 100 64 blue_hero_street.png
+      - name: Render 2.5D hero inside 3D environment
+        if: inputs.scene == '' || inputs.scene == 'all' || inputs.scene == 'integrate'
+        run: python integrate.py
 
       - name: Validate rendered video files
         run: |
@@ -71,5 +71,4 @@ jobs:
           path: |
             blue_hero_*.mp4
             blue_hero_*.png
-            blue_hero_*.blend
             bg.png
