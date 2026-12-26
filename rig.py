@@ -66,12 +66,39 @@ def draw(R,L,t,blink,mouth,brow,tilt,lifts=(0,0)):
     hx,hy=tilt*1.2,385+b
     def rot(x,y):
         a=math.radians(tilt); return (hx+x*math.cos(a)-y*math.sin(a), hy+x*math.sin(a)+y*math.cos(a))
-    def hair(pts,col): c.poly([rot(*p) for p in pts],col)
-    hair([(-98,-5),(-128,45),(-100,45),(-124,105),(-78,90),(-80,150),(-35,118),(0,168),(22,122),(72,158),(68,108),(125,118),(96,70),(128,38),(96,0),(0,40)],BL)
+    DK,HI=(24,76,180),(130,215,255)
+    def quad(a,m,b,n=14):
+        return [tuple(a[i]*(1-u)**2+2*m[i]*u*(1-u)+b[i]*u*u for i in (0,1)) for u in [k/n for k in range(n+1)]]
+    def lock(a,c1,tip,c2,b,col,shine=True):
+        sw=math.sin(t*3+tip[0]*.03)*2.5
+        tp=(tip[0]+sw,tip[1]+sw*.5)
+        c.poly([rot(*p) for p in quad(a,c1,tp)+quad(tp,c2,b)[1:]],col)
+        if shine:
+            m=((a[0]+b[0])/2,(a[1]+b[1])/2); k=((c1[0]+c2[0])/2,(c1[1]+c2[1])/2)
+            c.line([rot(*p) for p in quad(m,k,tp)[4:12]],5,HI if col==BL2 else BL2)
+    # back layer (behind head)
+    for s in (-1,1):
+        lock((s*60,-30),(s*125,-25),(s*122,8),(s*105,8),(s*92,18),DK,False)
+        lock((s*75,0),(s*130,15),(s*135,62),(s*115,45),(s*85,55),DK,False)
+        lock((s*80,30),(s*130,70),(s*112,118),(s*95,90),(s*45,85),DK,False)
+    c.poly([rot(x*104,8+y*104) for x,y in [(math.cos(k*math.pi/24),math.sin(k*math.pi/24)) for k in range(25)]],DK)
     for s in (-1,1): c.oval(rot(s*94,-12),17,22,SK)
     c.oval(rot(0,0),96,92,SK)
-    hair([(-94,18),(-100,70),(-55,108),(-60,82),(-5,128),(0,102),(55,134),(45,100),(98,90),(95,20),(70,55),(40,48),(48,70),(-5,52),(-40,62),(-55,42),(-70,50)],BL)
-    hair([(-48,80),(0,112),(-4,90),(40,116),(26,82),(-10,70)],BL2)
+    # crown
+    cap=[(-97,12)]+quad((-97,12),(-108,108),(0,116))+quad((0,116),(108,108),(97,12))+quad((97,12),(88,48),(62,48))+quad((62,48),(10,68),(-30,76))+quad((-30,76),(-82,70),(-97,12))
+    c.poly([rot(*p) for p in cap],BL)
+    # swept-up quiff, back to front
+    lock((20,95),(95,150),(128,122),(105,112),(92,62),BL)
+    lock((-10,100),(40,190),(100,172),(68,155),(70,85),BL)
+    lock((-55,88),(-55,185),(35,192),(5,162),(45,92),BL2)
+    lock((-85,60),(-135,120),(-92,168),(-85,120),(-20,100),BL)
+    lock((70,82),(20,172),(-112,150),(-55,135),(-72,66),BL)
+    lock((86,62),(48,150),(-98,104),(-30,112),(-36,66),BL2)
+    lock((94,40),(90,112),(-42,66),(20,90),(14,56),BL)
+    lock((-58,70),(-92,82),(-100,40),(-82,58),(-80,42),BL,False)
+    # side locks
+    for s in (-1,1):
+        lock((s*66,66),(s*108,55),(s*94,-4),(s*86,28),(s*80,40),BL,False)
     for s in (-1,1):
         x=s*37
         if blink: c.line([rot(x-17,-12),rot(x,-17),rot(x+17,-12)],7,INK)
