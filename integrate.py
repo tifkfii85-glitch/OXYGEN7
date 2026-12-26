@@ -6,7 +6,7 @@ test=len(sys.argv)>1
 FRAMES=[10,40,85] if test else range(N)
 tmp=tempfile.mkdtemp()
 # 1) sprites from the approved character
-from character import draw_hero
+from hero_style import draw_hero
 def smooth(u): u=min(1,max(0,u)); return u*u*(3-2*u)
 def state(i):
     t=i/FPS; walk=smooth(t/2.6); pos=(-1.9+2.0*walk, 2.8-2.9*walk)
