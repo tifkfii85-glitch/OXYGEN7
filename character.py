@@ -88,6 +88,24 @@ _hand = _rig["hand"]
 _rig["hand"] = lambda c, wr, *a: _hand(_Scaled(c, wr, HAND), wr, *a)
 
 
+# ألوان اللبس: (الهودي، الدراعين، الحواف، الرباط). ضيفوا أي لبس جديد هنا
+OUTFITS = {
+    "hero":   ((40, 36, 60),   (62, 56, 96),   (128, 66, 214), (66, 214, 230)),
+    "forest": ((34, 84, 66),   (48, 112, 88),  (236, 184, 72), (250, 240, 214)),
+    "brick":  ((150, 52, 56),  (180, 70, 70),  (246, 222, 190), (60, 40, 70)),
+}
+
+
+def _wear(name):
+    global BK, ARM_COLOR, PU, TE
+    BK, ARM_COLOR, PU, TE = OUTFITS[name]
+    _rig["BK"], _rig["PU"], _rig["TE"] = BK, PU, TE
+
+
+def _shade(col, k=.72):
+    return tuple(int(v * k) for v in col)
+
+
 def _motion(name, t):
     """يرجع (ذراع، ذراع، رفع الرجلين، ارتفاع الجسم، ميل الراس)."""
     R = L = REST
@@ -157,7 +175,7 @@ def _head(c, cx, cy, tilt):
     return rot
 
 
-def _face(c, rot, e, blink, talk, viseme=None):
+def _face(c, rot, e, blink, talk, viseme=None, brows=(0, 0)):
     for s in (-1, 1):
         x, open_ = s * 39, 0 if blink else e["eye"]
         if open_ < .1:
@@ -169,7 +187,7 @@ def _face(c, rot, e, blink, talk, viseme=None):
             c.oval(rot(x, -10 - h * .22), 11, h * .55, (40, 110, 240), 0)
             c.oval(rot(x - 6, -10 + h * .4), 5, min(6, h * .3), (255, 255, 255), 0)
         inner, outer = e["brow"]
-        up = e.get("raise_one", 0) if s > 0 else 0
+        up = (e.get("raise_one", 0) if s > 0 else 0) + brows[0 if s < 0 else 1]
         c.cap(rot(s * 19, 22 + inner + up), rot(s * 61, 22 + outer + up), 11, (20, 18, 80), 0)
     shape = "o" if talk > .5 else e["mouth"]
     if viseme and VISEMES[viseme]:
@@ -193,8 +211,15 @@ def _face(c, rot, e, blink, talk, viseme=None):
 def _body(c, b, t):
     c.oval((0, 292 + b), 88, 42, BK)
     c.poly([(-66, 292 + b), (-42, 306 + b), (42, 306 + b), (66, 292 + b), (60, 148 + b * .4), (-60, 148 + b * .4)], BK)
+    for side in (-1, 1):  # الكتفين
+        c.oval((side * 54, 280 + b), 24, 24, BK, 4)
+    c.line([(46, 270 + b), (50, 215 + b), (48, 172 + b)], 12, _shade(BK))  # ظل وطيات
+    c.line([(-50, 190 + b), (-34, 180 + b), (-22, 182 + b)], 5, _shade(BK, .6))
+    c.line([(24, 232 + b), (36, 224 + b), (50, 226 + b)], 5, _shade(BK, .6))
+    c.cap((0, 292 + b), (0, 322 + b), 30, _rig["SK"], 4)  # رقبة قصيرة
+    c.line([(-34, 310 + b), (0, 290 + b), (34, 310 + b)], 11, PU)  # ياقة
     c.cap((-54, 152 + b * .4), (54, 152 + b * .4), 22, PU)
-    c.poly([(-36, 210 + b), (36, 210 + b), (48, 176 + b), (-48, 176 + b)], (50, 44, 74))
+    c.poly([(-36, 210 + b), (36, 210 + b), (48, 176 + b), (-48, 176 + b)], _shade(ARM_COLOR, .8))
     for s in (-1, 1):
         sw = math.sin(t * 3 + s) * 4
         c.cap((s * 19, 290 + b), (s * 23 + sw, 240 + b), 4, TE, 3)
@@ -263,7 +288,7 @@ def _side(c, t, e, b, motion, blink, talk, viseme):
     c.poly([(-46, 300 + b), (36, 300 + b), (46, 150 + b * .4), (-48, 150 + b * .4)], BK)
     c.cap((-40, 154 + b * .4), (38, 154 + b * .4), 22, PU)
     c.cap((34, 286 + b), (44, 232 + b), 5, TE, 3)
-    rot = _head(c, 6, 392 + b, 0)
+    rot = _head(c, 6, 410 + b, 0)
     eye = 0 if blink else e["eye"]
     if eye < .1:
         c.line([rot(40, -10), rot(56, -5), rot(72, -10)], 7, INK)
@@ -289,19 +314,20 @@ def _back(c, t, b, R, L, lifts, tilt):
     leg(_Scaled(c, width=THIN), 1, lifts[1])
     c.poly([(-66, 292 + b), (-42, 306 + b), (42, 306 + b), (66, 292 + b), (60, 148 + b * .4), (-60, 148 + b * .4)], BK)
     c.cap((-54, 152 + b * .4), (54, 152 + b * .4), 22, PU)
-    _head(c, tilt * 1.2, 392 + b, tilt)
+    _head(c, tilt * 1.2, 410 + b, tilt)
     c.oval((0, 284 + b), 76, 50, BK)
     c.line([(-48, 290 + b), (0, 254 + b), (48, 290 + b)], 8, PU)
 
 
 def draw_hero(t=0.0, expression="neutral", motion="idle", view="front",
-              viseme=None, prop="book", facing=1):
+              viseme=None, prop="book", facing=1, outfit="hero", brows=(0, 0)):
     """صورة RGBA شفافة 2560x1440، رجلين الشخصية على ارتفاع 668*S.
 
     view: front / side / back. facing=-1 يعكس المنظر الجانبي للشمال.
     """
     if view not in VIEWS:
         raise ValueError("unknown view: " + view)
+    _wear(outfit)
     e = EXPRESSIONS[expression]
     R, L, lifts, bob, tilt = _motion(motion, t)
     c = _Body()
@@ -322,8 +348,8 @@ def draw_hero(t=0.0, expression="neutral", motion="idle", view="front",
         leg(_Scaled(c, width=THIN), -1, lifts[0])
         leg(_Scaled(c, width=THIN), 1, lifts[1])
     _body(c, b, t)
-    rot = _head(c, tilt * 1.2, 392 + b, tilt)
-    _face(c, rot, e, blink, talk, viseme)
+    rot = _head(c, tilt * 1.2, 410 + b, tilt)
+    _face(c, rot, e, blink, talk, viseme, brows)
     arm(_Scaled(_Offset(c, b)), -1, R)
     if motion == "hold":
         sh, el = L[0], L[1]

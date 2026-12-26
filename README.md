@@ -49,3 +49,6 @@ Actions ← render ← Run workflow ← اختار المشهد، وبعد ما 
 - مسك الأشياء: motion="hold" مع prop = book, phone, ball (منظر أمامي)
 - integrate.py بيستخدم الشخصية دي
 - الشكل لسه ماتراجعش بالعين (اتكتب من غير رندر)
+
+- لبس مختلف: outfit = hero, forest, brick (ضيفوا ألوان في OUTFITS)
+- الحواجب كل واحد لوحده: brows=(شمال, يمين) والموجب لفوق (منظر أمامي)
