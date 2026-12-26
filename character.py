@@ -48,6 +48,42 @@ def lipsync(cues, t):
     return shape
 
 
+# المقاسات: جسم نحيف، رجلين أطول وأرفع، راس كبير مدوّر، إيدين أكبر
+XS, LEG, HAND, THIN = 0.88, 1.28, 1.18, 0.82
+ARM_COLOR = (62, 56, 96)
+
+
+class _Body(C):
+    def q(self, p):
+        x, y = p
+        y = y * LEG if y < 160 else y + 160 * (LEG - 1)
+        return super().q((x * XS, y))
+
+
+class _Scaled:
+    """يكبّر أو يصغّر رسم جزء (إيد حوالين الرسغ، أو سُمك الرجل)."""
+    def __init__(self, c, origin=None, k=1.0, width=1.0):
+        self.c, self.o, self.k, self.w = c, origin, k, width
+
+    def _p(self, p):
+        if self.o is None:
+            return p
+        return (self.o[0] + (p[0] - self.o[0]) * self.k, self.o[1] + (p[1] - self.o[1]) * self.k)
+
+    def cap(self, a, b, w, col, o=4):
+        col = ARM_COLOR if col == BK and self.o is None and self.w == 1.0 else col
+        self.c.cap(self._p(a), self._p(b), w * self.k * self.w, col, o)
+
+    def oval(self, p, rx, ry, col, o=5):
+        col = ARM_COLOR if col == BK and self.o is None and self.w == 1.0 else col
+        thin = self.w if col == _rig["PN"] else 1
+        self.c.oval(self._p(p), rx * self.k * thin, ry * self.k * thin, col, o)
+
+
+_hand = _rig["hand"]
+_rig["hand"] = lambda c, wr, *a: _hand(_Scaled(c, wr, HAND), wr, *a)
+
+
 def _motion(name, t):
     """يرجع (ذراع، ذراع، رفع الرجلين، ارتفاع الجسم، ميل الراس)."""
     R = L = REST
@@ -88,7 +124,7 @@ def _motion(name, t):
 
 def _head(c, cx, cy, tilt):
     """راس مربع مدوّر بتدرج سماوي وخط كحلي."""
-    rx, ry = 100, 90
+    rx, ry = 112, 100
     a = math.radians(tilt)
 
     def rot(x, y):
@@ -98,8 +134,8 @@ def _head(c, cx, cy, tilt):
     for i in range(96):
         u = 2 * math.pi * i / 96
         co, si = math.cos(u), math.sin(u)
-        pts.append(c.q(rot(rx * math.copysign(abs(co) ** .72, co),
-                           ry * math.copysign(abs(si) ** .72, si))))
+        pts.append(c.q(rot(rx * math.copysign(abs(co) ** .9, co),
+                           ry * math.copysign(abs(si) ** .9, si))))
     ys = [p[1] for p in pts]
     top, height = int(min(ys)), int(max(ys) - min(ys)) + 1
     ramp = Image.new("RGBA", (1, height))
@@ -210,8 +246,8 @@ def _side(c, t, e, b, motion, blink, talk, viseme):
         shoulder = (0, 268 + b)
         elbow = joint(shoulder, swing, 62)
         wrist = joint(elbow, swing + (75 if fast else 14), 56)
-        c.cap(shoulder, elbow, 36, BK)
-        c.cap(elbow, wrist, 32, BK)
+        c.cap(shoulder, elbow, 36, ARM_COLOR)
+        c.cap(elbow, wrist, 32, ARM_COLOR)
         c.cap(shoulder, elbow, 7, PU, 0)
         c.oval(joint(wrist, swing + 14, 20), 21, 23, skin, 4)
         c.cap(joint(elbow, swing + (75 if fast else 14), 44), wrist, 33, PU)
@@ -223,8 +259,7 @@ def _side(c, t, e, b, motion, blink, talk, viseme):
     c.poly([(-46, 300 + b), (36, 300 + b), (46, 150 + b * .4), (-48, 150 + b * .4)], BK)
     c.cap((-40, 154 + b * .4), (38, 154 + b * .4), 22, PU)
     c.cap((34, 286 + b), (44, 232 + b), 5, TE, 3)
-    rot = _head(c, 6, 385 + b, 0)
-    c.oval(rot(-20, -12), 15, 21, skin)
+    rot = _head(c, 6, 392 + b, 0)
     eye = 0 if blink else e["eye"]
     if eye < .1:
         c.line([rot(40, -10), rot(56, -5), rot(72, -10)], 7, INK)
@@ -245,12 +280,12 @@ def _side(c, t, e, b, motion, blink, talk, viseme):
 
 def _back(c, t, b, R, L, lifts, tilt):
     for side, p in ((-1, R), (1, L)):
-        arm(_Offset(c, b), side, p)
-    leg(c, -1, lifts[0])
-    leg(c, 1, lifts[1])
+        arm(_Scaled(_Offset(c, b)), side, p)
+    leg(_Scaled(c, width=THIN), -1, lifts[0])
+    leg(_Scaled(c, width=THIN), 1, lifts[1])
     c.poly([(-66, 292 + b), (-42, 306 + b), (42, 306 + b), (66, 292 + b), (60, 148 + b * .4), (-60, 148 + b * .4)], BK)
     c.cap((-54, 152 + b * .4), (54, 152 + b * .4), 22, PU)
-    _head(c, tilt * 1.2, 385 + b, tilt)
+    _head(c, tilt * 1.2, 392 + b, tilt)
     c.oval((0, 284 + b), 76, 50, BK)
     c.line([(-48, 290 + b), (0, 254 + b), (48, 290 + b)], 8, PU)
 
@@ -265,7 +300,7 @@ def draw_hero(t=0.0, expression="neutral", motion="idle", view="front",
         raise ValueError("unknown view: " + view)
     e = EXPRESSIONS[expression]
     R, L, lifts, bob, tilt = _motion(motion, t)
-    c = C()
+    c = _Body()
     b = math.sin(t * 2.6) * 2.5 + bob
     blink = (t % 2.7) > 2.55
     talk = max(0, math.sin(t * 14)) if motion == "talk" and not viseme else 0
@@ -280,18 +315,18 @@ def draw_hero(t=0.0, expression="neutral", motion="idle", view="front",
     if motion == "sit":
         _sit_legs(c, drop)
     else:
-        leg(c, -1, lifts[0])
-        leg(c, 1, lifts[1])
+        leg(_Scaled(c, width=THIN), -1, lifts[0])
+        leg(_Scaled(c, width=THIN), 1, lifts[1])
     _body(c, b, t)
-    rot = _head(c, tilt * 1.2, 385 + b, tilt)
+    rot = _head(c, tilt * 1.2, 392 + b, tilt)
     _face(c, rot, e, blink, talk, viseme)
-    arm(_Offset(c, b), -1, R)
+    arm(_Scaled(_Offset(c, b)), -1, R)
     if motion == "hold":
         sh, el = L[0], L[1]
         elbow = _rig["pol"]((62, 270 + b), sh, 66, 1)
         wrist = _rig["pol"](elbow, sh + el, 60, 1)
         _prop(c, prop, wrist[0] + 14, wrist[1])
-    arm(_Offset(c, b), 1, L)
+    arm(_Scaled(_Offset(c, b)), 1, L)
     return c.im
 
 
