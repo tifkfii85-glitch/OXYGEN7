@@ -35,3 +35,14 @@ Actions ← render ← Run workflow ← اختار المشهد، وبعد ما 
 - ثني الأصابع: [إبهام، سبابة، وسطى، خنصر]، 0 مفرود و1 مقفول.
 - المطلوب بعد كده: مشي وجري بالهيكل، رسم من الجنب والضهر، مزامنة البق مع الصوت، أماكن وشخصيات جديدة.
 - اعملوا شخصياتكم بشكل مميز، ومتنقلوش شخصيات قنوات تانية.
+
+## الشخصية المعتمدة: character.py
+سماوي متدرج، من غير شعر، براس مربع مدوّر، ولبس البطل (هودي أسود وبنفسجي).
+
+    from character import draw_hero
+    img = draw_hero(t=0.4, expression="happy", motion="wave")
+
+- التعبيرات: neutral, happy, angry, surprised, sad, confused, thinking, sleepy
+- الحركات: idle, walk, run, wave, point, thumbs_up, think, talk
+- لسه ناقص: رسمة الجنب والضهر، أشكال بق لمزامنة الصوت، وربطها بـ integrate.py
+- الشكل لسه ماتراجعش بالعين (اتكتب من غير رندر)
