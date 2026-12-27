@@ -1,0 +1,124 @@
+name: render_video
+on:
+  workflow_dispatch:   # appears in the Actions UI only once this file is on the default branch
+    inputs:
+      PROJECT_PATH: {default: projects/episode_001, type: string}
+      SCENE: {default: scene_01, type: string}
+      SCRIPT: {default: "", type: string}
+      SRT: {default: "", type: string}
+      VOICEOVER: {default: "", type: string}
+      QUALITY: {default: draft, type: choice, options: [preview, draft, high]}
+      FPS: {default: "24", type: string}
+  push:                # on forge branches: editing the request file starts a render
+    branches: ['forge/**']
+    paths: ['OXYGEN_Forge/.render-request.json']
+permissions:
+  contents: write
+defaults:
+  run:
+    shell: bash
+    working-directory: OXYGEN_Forge
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      args: ${{ steps.p.outputs.args }}
+      work: ${{ steps.p.outputs.work }}
+      id: ${{ steps.p.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          INPUTS: ${{ toJSON(inputs) }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, shlex
+          v = json.loads(os.environ["INPUTS"] or "null") or json.load(open(".render-request.json"))
+          project, scene = v.get("PROJECT_PATH") or "projects/episode_001", v.get("SCENE") or "scene_01"
+          quality, fps = v.get("QUALITY") or "draft", str(int(v.get("FPS") or 24))
+          args = [project, "--scene", scene, "--quality", quality, "--fps", fps]
+          for k in ("SCRIPT", "SRT", "VOICEOVER"):
+              if v.get(k):
+                  args += ["--" + k.lower(), v[k]]
+          run = f"{scene}-{quality}-{fps}fps"
+          print("args=" + shlex.join(args))
+          print(f"work=OXYGEN_Forge/work/{os.path.basename(project.rstrip('/'))}/{run}")
+          print("id=" + run)
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ needs.plan.outputs.work }}/render
+          key: frames-${{ needs.plan.outputs.id }}-${{ matrix.chunk }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: frames-${{ needs.plan.outputs.id }}-${{ matrix.chunk }}-
+      - name: Render chunk (resumes; stops itself before the job limit)
+        env:
+          ARGS: ${{ needs.plan.outputs.args }}
+        run: eval "timeout 160m python pipeline/forge.py $ARGS --stage render --chunk ${{ matrix.chunk }} --chunks 8"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ${{ needs.plan.outputs.work }}/render
+          key: frames-${{ needs.plan.outputs.id }}-${{ matrix.chunk }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: ${{ needs.plan.outputs.work }}/render
+          overwrite: true
+  assemble:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: ${{ needs.plan.outputs.work }}/render
+      - name: Assemble and validate
+        env:
+          ARGS: ${{ needs.plan.outputs.args }}
+        run: |
+          eval "python pipeline/forge.py $ARGS --stage prepare"
+          eval "python pipeline/forge.py $ARGS --stage finish"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-${{ needs.plan.outputs.id }}
+          path: |
+            ${{ needs.plan.outputs.work }}/*.mp4
+            ${{ needs.plan.outputs.work }}/*.srt
+            ${{ needs.plan.outputs.work }}/reports
+            ${{ needs.plan.outputs.work }}/errors
+            OXYGEN_Forge/.handoff/status.json
+      - name: Publish result to its own branch (so any account can verify it with git)
+        if: always()
+        env:
+          WORK: ${{ needs.plan.outputs.work }}
+          TOKEN: ${{ github.token }}
+        run: |
+          out=$(mktemp -d)
+          cp "$GITHUB_WORKSPACE/$WORK"/*.mp4 "$GITHUB_WORKSPACE/$WORK"/*.srt "$GITHUB_WORKSPACE/$WORK"/reports/* .handoff/status.json "$out"/ 2>/dev/null || true
+          cd "$out"
+          git init -q && git checkout -q -b "renders/run-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git add -A
+          git -c user.name=forge-bot -c user.email=forge-bot@users.noreply.github.com commit -qm "Render output of run $GITHUB_RUN_ID"
+          git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" HEAD

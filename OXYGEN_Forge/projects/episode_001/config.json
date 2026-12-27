@@ -1,0 +1,13 @@
+{
+ "script": "../../../Net_Worth_Final_Production_Script_9m22.docx",
+ "srt": "../../../Net_Worth_Voiceover_Subtitles.srt",
+ "voiceover": "../../../ElevenLabs_2026-12-19T15_40_25_James - Husky, Engaging and Bold_eleven_v4.mp3",
+ "burn_subtitles": false,
+ "cast": {
+  "mc": {"aliases": ["MC"], "age": 29, "gender": "male", "body_type": "average", "height_m": 1.78, "skin_color": "#EAF5F8",
+         "hair": {"style": "none"}, "clothes": {"top": "hoodie", "top_color": "#1E1E28", "accent": "#4CD964"}, "accessories": []},
+  "maya": {"aliases": ["Maya"], "age": 24, "gender": "female", "body_type": "slim", "height_m": 1.62, "skin_color": "#F6E3D8",
+           "hair": {"style": "ponytail", "color": "#7A3B22"}, "clothes": {"top": "tshirt", "top_color": "#E8A23C", "accent": "#2F6B57"},
+           "accessories": ["apron"]}
+ }
+}

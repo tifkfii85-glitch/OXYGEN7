@@ -1,0 +1,27 @@
+{
+ "scene": 1, "title": "Cold open", "start": 0.0, "duration": 22.0, "environment": "cafe", "freeze_from": 20.9,
+ "actors": {
+  "mc": {"pos": [-0.55, 0.05, 0], "actions": [[0, "idle"], [12.2, "shocked"], [15.4, "talk"], [17.5, "idle"], [18.2, "think"]],
+         "expressions": [[0, "neutral"], [7.4, "surprised"], [10.8, "shocked"], [15.4, "confused"], [18.2, "thinking"]],
+         "turn": [[0, 0.4], [14.2, 0.0]]},
+  "maya": {"pos": [0.8, 1.12, 0.1], "actions": [[0, "hold_cup"], [1.6, "serve"], [11.0, "hold_cup"], [14.2, "serve"]],
+           "expressions": [[0, "happy"], [1.6, "neutral"], [4.5, "tired"], [7.1, "happy"]],
+           "turn": [[0, -0.35]]}
+ },
+ "speech": [{"who": "mc", "start": 14.2, "end": 20.9}],
+ "shots": [
+  {"name": "wide", "type": "wide", "start": 0, "end": 6.75, "from": [[0.1, -5.6, 1.65], [0.15, 0.8, 1.2], 36], "to": [[0.2, -5.0, 1.6], [0.25, 0.8, 1.2], 38]},
+  {"name": "maya_medium", "type": "medium", "start": 6.75, "end": 10.6, "from": [[0.45, -3.2, 1.5], [0.8, 1.1, 1.45], 50], "to": [[0.55, -2.9, 1.5], [0.8, 1.1, 1.48], 52]},
+  {"name": "number_push_in", "type": "push_in_fast", "start": 10.6, "end": 14.2, "from": [[0.55, -2.9, 1.5], [0.8, 1.1, 1.55], 55], "to": [[0.7, -2.0, 1.55], [0.8, 1.1, 1.62], 58]},
+  {"name": "mc_closeup", "type": "close_up", "start": 14.2, "end": 18.15, "from": [[-0.35, -2.7, 1.55], [-0.55, 0.05, 1.48], 62], "to": [[-0.4, -2.45, 1.55], [-0.55, 0.05, 1.5], 64]},
+  {"name": "two_shot_pull_out", "type": "pull_out", "start": 18.15, "end": 22, "from": [[0.0, -3.9, 1.6], [0.15, 0.6, 1.4], 42], "to": [[0.0, -4.9, 1.7], [0.15, 0.7, 1.35], 40]}
+ ],
+ "overlays": [
+  {"over": "maya", "text": "$4,812,000,000", "color": "gold", "start": 7.4, "end": 14.2},
+  {"over": "maya", "text": "$4,812,000,000", "color": "gold", "start": 18.15, "end": 22},
+  {"over": "mc", "text": "???", "color": "white", "start": 18.5, "end": 22}
+ ],
+ "audio": [{"name": "rain", "t": 0}, {"name": "music", "t": 0}, {"name": "cup", "t": 1.7}, {"name": "whoosh", "t": 6.6},
+           {"name": "record_scratch", "t": 6.9, "gain": 0.6}, {"name": "bass_hit", "t": 7.35}, {"name": "cup", "t": 14.3},
+           {"name": "record_scratch", "t": 20.9}, {"name": "bass_hit", "t": 21.0, "gain": 0.6}]
+}
