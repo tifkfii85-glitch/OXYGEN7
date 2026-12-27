@@ -1,0 +1,492 @@
+{
+ "scene_id": "scene_08",
+ "title": "The plan",
+ "start_time": 438.533,
+ "end_time": 463.6,
+ "duration": 25.067,
+ "dialogue": [
+  {
+   "start": 438.37,
+   "end": 441.077,
+   "text": "That night, on a rooftop, we make a"
+  },
+  {
+   "start": 441.077,
+   "end": 441.462,
+   "text": "plan."
+  },
+  {
+   "start": 441.462,
+   "end": 444.538,
+   "text": "Voss has bribed somebody on that board, but"
+  },
+  {
+   "start": 444.538,
+   "end": 447.279,
+   "text": "there's no proof, no cameras, nothing."
+  },
+  {
+   "start": 447.279,
+   "end": 448.945,
+   "text": "But I don't need cameras."
+  },
+  {
+   "start": 448.945,
+   "end": 450.053,
+   "text": "Every number moves live."
+  },
+  {
+   "start": 450.053,
+   "end": 453.385,
+   "text": "If somebody gets paid, the number will tell"
+  },
+  {
+   "start": 453.385,
+   "end": 455.168,
+   "text": "us. Maya hands me a tissue."
+  },
+  {
+   "start": 455.168,
+   "end": 456.846,
+   "text": "\"It's hurting you.\""
+  },
+  {
+   "start": 456.846,
+   "end": 459.923,
+   "text": "I look at the city, a million glowing"
+  },
+  {
+   "start": 459.923,
+   "end": 463.406,
+   "text": "numbers. \"Yeah,\" I say. I do it anyway."
+  }
+ ],
+ "music": "calm",
+ "ambience": "city",
+ "environments": [
+  "rooftop"
+ ],
+ "characters": [
+  "maya",
+  "mc"
+ ],
+ "shots": [
+  {
+   "shot_id": 193,
+   "start_time": 438.533,
+   "end_time": 441.467,
+   "first_frame": 13156,
+   "frames": 88,
+   "anchor": "That night",
+   "environment": "rooftop",
+   "camera": "W:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.55,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "THAT NIGHT",
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 194,
+   "start_time": 441.467,
+   "end_time": 444.233,
+   "first_frame": 13244,
+   "frames": 83,
+   "anchor": "Voss has bribed",
+   "environment": "rooftop",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.55,
+     "z": -0.6,
+     "action": "talk",
+     "expr": "determined",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 195,
+   "start_time": 444.233,
+   "end_time": 447.433,
+   "first_frame": 13327,
+   "frames": 96,
+   "anchor": "but there's no proof",
+   "environment": "rooftop",
+   "camera": "TWO:mc+maya:panr",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.55,
+     "z": -0.6,
+     "action": "shrug",
+     "expr": "sad",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 196,
+   "start_time": 447.433,
+   "end_time": 449.133,
+   "first_frame": 13423,
+   "frames": 51,
+   "anchor": "But I don't need",
+   "environment": "rooftop",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.6,
+     "action": "talk",
+     "expr": "smirk",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.55,
+     "z": -0.6,
+     "action": "shrug",
+     "expr": "sad",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 197,
+   "start_time": 449.133,
+   "end_time": 450.133,
+   "first_frame": 13474,
+   "frames": 30,
+   "anchor": "Every number moves",
+   "environment": "rooftop",
+   "camera": "-",
+   "insert": "live",
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.6,
+     "action": "talk",
+     "expr": "smirk",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.55,
+     "z": -0.6,
+     "action": "shrug",
+     "expr": "sad",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "tick"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 198,
+   "start_time": 450.133,
+   "end_time": 453.733,
+   "first_frame": 13504,
+   "frames": 108,
+   "anchor": "If somebody gets paid",
+   "environment": "rooftop",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.6,
+     "action": "point",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.55,
+     "z": -0.6,
+     "action": "shrug",
+     "expr": "sad",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 199,
+   "start_time": 453.733,
+   "end_time": 455.333,
+   "first_frame": 13612,
+   "frames": 48,
+   "anchor": "Maya hands me",
+   "environment": "rooftop",
+   "camera": "TWO:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": -0.55,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.35,
+     "z": -0.55,
+     "action": "offer",
+     "expr": "sad",
+     "turn": -0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 200,
+   "start_time": 455.333,
+   "end_time": 456.833,
+   "first_frame": 13660,
+   "frames": 45,
+   "anchor": "\"It's hurting",
+   "environment": "rooftop",
+   "camera": "C:maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": -0.55,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.35,
+     "z": -0.55,
+     "action": "stand",
+     "expr": "sad",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 201,
+   "start_time": 456.833,
+   "end_time": 460.5,
+   "first_frame": 13705,
+   "frames": 110,
+   "anchor": "I look at the city",
+   "environment": "rooftop",
+   "camera": "W:mc:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.4,
+     "z": -0.9,
+     "action": "back",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 1.3,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "sad",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "mc": "???"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "shimmer"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 202,
+   "start_time": 460.5,
+   "end_time": 462.033,
+   "first_frame": 13815,
+   "frames": 46,
+   "anchor": "\"Yeah",
+   "environment": "rooftop",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": -0.55,
+     "action": "wipe",
+     "expr": "tired",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.35,
+     "z": -0.55,
+     "action": "stand",
+     "expr": "sad",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 203,
+   "start_time": 462.033,
+   "end_time": 463.6,
+   "first_frame": 13861,
+   "frames": 47,
+   "anchor": "I do it anyway",
+   "environment": "rooftop",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": -0.55,
+     "action": "stand",
+     "expr": "determined",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.35,
+     "z": -0.55,
+     "action": "stand",
+     "expr": "sad",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "low_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  }
+ ]
+}

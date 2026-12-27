@@ -1,0 +1,1027 @@
+{
+ "scene_id": "scene_10",
+ "title": "The mirror and the cliffhanger",
+ "start_time": 530.0,
+ "end_time": 567.667,
+ "duration": 37.667,
+ "dialogue": [
+  {
+   "start": 530.0,
+   "end": 532.483,
+   "text": "Later, in the elevator, Maya turns to me."
+  },
+  {
+   "start": 532.483,
+   "end": 533.769,
+   "text": "\"First order of business, Priya's mom's hospital bill,"
+  },
+  {
+   "start": 533.769,
+   "end": 535.899,
+   "text": "paid in full.\" Then she smiles."
+  },
+  {
+   "start": 535.899,
+   "end": 536.5360000000001,
+   "text": "\"So what's your number?\""
+  },
+  {
+   "start": 536.5360000000001,
+   "end": 538.547,
+   "text": "And in the mirror, finally, the three question"
+  },
+  {
+   "start": 538.547,
+   "end": 539.553,
+   "text": "marks flicker and change."
+  },
+  {
+   "start": 539.553,
+   "end": 541.564,
+   "text": "Minus eighteen thousand four hundred and twenty dollars."
+  },
+  {
+   "start": 541.564,
+   "end": 542.066,
+   "text": "Student loans."
+  },
+  {
+   "start": 542.066,
+   "end": 543.847,
+   "text": "I'm poorer than the guy on the bus,"
+  },
+  {
+   "start": 543.847,
+   "end": 546.089,
+   "text": "and I have never felt richer, because no"
+  },
+  {
+   "start": 546.089,
+   "end": 548.1,
+   "text": "number can show you the people who actually"
+  },
+  {
+   "start": 548.1,
+   "end": 550.202,
+   "text": "stand next to you when everything goes wrong."
+  },
+  {
+   "start": 550.202,
+   "end": 552.122,
+   "text": "But then I look through the glass wall"
+  },
+  {
+   "start": 552.122,
+   "end": 554.133,
+   "text": "of the lobby, and a man in a"
+  },
+  {
+   "start": 554.133,
+   "end": 554.874,
+   "text": "gray coat is watching me."
+  },
+  {
+   "start": 554.874,
+   "end": 557.401,
+   "text": "And above his head, there's no dollar sign,"
+  },
+  {
+   "start": 557.401,
+   "end": 559.858,
+   "text": "no number at all, just one symbol: infinity."
+  },
+  {
+   "start": 559.858,
+   "end": 561.423,
+   "text": "And I realize I might not be the"
+  },
+  {
+   "start": 561.423,
+   "end": 562.68,
+   "text": "only one who can see."
+  }
+ ],
+ "music": "warm",
+ "ambience": "room",
+ "environments": [
+  "elevator",
+  "lobby"
+ ],
+ "characters": [
+  "coatman",
+  "maya",
+  "mc",
+  "priya",
+  "stranger"
+ ],
+ "shots": [
+  {
+   "shot_id": 244,
+   "start_time": 530.0,
+   "end_time": 532.633,
+   "first_frame": 15900,
+   "frames": 79,
+   "anchor": "Later, in the elevator",
+   "environment": "elevator",
+   "camera": "F:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.15,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "LATER",
+   "sfx": [
+    "ding"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 245,
+   "start_time": 532.633,
+   "end_time": 533.1,
+   "first_frame": 15979,
+   "frames": 14,
+   "anchor": "\"First order of business",
+   "environment": "elevator",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.15,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "talk",
+     "expr": "determined",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 246,
+   "start_time": 533.1,
+   "end_time": 534.7,
+   "first_frame": 15993,
+   "frames": 48,
+   "anchor": "Priya's mom's hospital",
+   "environment": "elevator",
+   "camera": "-",
+   "insert": "paid",
+   "characters": {
+    "mc": {
+     "x": -0.15,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "talk",
+     "expr": "determined",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "stamp"
+   ],
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 247,
+   "start_time": 534.7,
+   "end_time": 536.067,
+   "first_frame": 16041,
+   "frames": 41,
+   "anchor": "Then she smiles",
+   "environment": "elevator",
+   "camera": "C:maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.15,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "happy",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 248,
+   "start_time": 536.067,
+   "end_time": 536.533,
+   "first_frame": 16082,
+   "frames": 14,
+   "anchor": "\"So what's your",
+   "environment": "elevator",
+   "camera": "TWO:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.15,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "talk",
+     "expr": "smirk",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 249,
+   "start_time": 536.533,
+   "end_time": 538.767,
+   "first_frame": 16096,
+   "frames": 67,
+   "anchor": "And in the mirror",
+   "environment": "elevator",
+   "camera": "M:mc:push",
+   "insert": "mirror_q",
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.65,
+     "action": "back",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "mc": "???"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 250,
+   "start_time": 538.767,
+   "end_time": 539.567,
+   "first_frame": 16163,
+   "frames": 24,
+   "anchor": "flicker and change",
+   "environment": "elevator",
+   "camera": "-",
+   "insert": "mirror_change",
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.65,
+     "action": "back",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "glitch",
+    "shimmer"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 251,
+   "start_time": 539.567,
+   "end_time": 541.567,
+   "first_frame": 16187,
+   "frames": 60,
+   "anchor": "Minus eighteen thousand",
+   "environment": "elevator",
+   "camera": "-",
+   "insert": "mirror_num",
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.65,
+     "action": "back",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "coin"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 252,
+   "start_time": 541.567,
+   "end_time": 542.067,
+   "first_frame": 16247,
+   "frames": 15,
+   "anchor": "Student loans",
+   "environment": "elevator",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.15,
+     "z": -0.2,
+     "action": "shrug",
+     "expr": "smirk",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "mc": "-18420"
+   },
+   "on_screen_text": "STUDENT LOANS",
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 253,
+   "start_time": 542.067,
+   "end_time": 543.833,
+   "first_frame": 16262,
+   "frames": 53,
+   "anchor": "I'm poorer than",
+   "environment": "elevator",
+   "camera": "M:mc:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.15,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "mc": "-18420"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 254,
+   "start_time": 543.833,
+   "end_time": 545.5,
+   "first_frame": 16315,
+   "frames": 50,
+   "anchor": "and I have never felt",
+   "environment": "elevator",
+   "camera": "TWO:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.15,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "joy",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.75,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "joy",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "mc": "-18420"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 255,
+   "start_time": 545.5,
+   "end_time": 547.667,
+   "first_frame": 16365,
+   "frames": 65,
+   "anchor": "because no number",
+   "environment": "lobby",
+   "camera": "F:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.4,
+     "action": "walk",
+     "expr": "happy",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.1,
+     "z": 0.4,
+     "action": "walk",
+     "expr": "happy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.5,
+     "z": 0.2,
+     "action": "walk",
+     "expr": "happy",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "stranger": {
+     "x": 1.1,
+     "z": 0.2,
+     "action": "walk",
+     "expr": "happy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": "flashback",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 256,
+   "start_time": 547.667,
+   "end_time": 548.9,
+   "first_frame": 16430,
+   "frames": 37,
+   "anchor": "who actually stand next",
+   "environment": "lobby",
+   "camera": "W:mc:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "happy",
+     "turn": 0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.35,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "happy",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.25,
+     "z": 0.0,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "stranger": {
+     "x": 1.2,
+     "z": 0.0,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 257,
+   "start_time": 548.9,
+   "end_time": 550.2,
+   "first_frame": 16467,
+   "frames": 39,
+   "anchor": "when everything goes wrong",
+   "environment": "lobby",
+   "camera": "M:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.35,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.25,
+     "z": 0.0,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "stranger": {
+     "x": 1.2,
+     "z": 0.0,
+     "action": "stand",
+     "expr": "warm",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 258,
+   "start_time": 550.2,
+   "end_time": 553.067,
+   "first_frame": 16506,
+   "frames": 86,
+   "anchor": "But then I look",
+   "environment": "lobby",
+   "camera": "OTS:coatman+mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.4,
+     "z": 1.2,
+     "action": "back",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "coatman": {
+     "x": 0.7,
+     "z": -5.0,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "low_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 259,
+   "start_time": 553.067,
+   "end_time": 554.4,
+   "first_frame": 16592,
+   "frames": 40,
+   "anchor": "and a man in a gray",
+   "environment": "lobby",
+   "camera": "F:coatman:push",
+   "insert": null,
+   "characters": {
+    "coatman": {
+     "x": 0.7,
+     "z": -5.0,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.05,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 260,
+   "start_time": 554.4,
+   "end_time": 555.167,
+   "first_frame": 16632,
+   "frames": 23,
+   "anchor": "is watching me",
+   "environment": "lobby",
+   "camera": "C:coatman:push",
+   "insert": null,
+   "characters": {
+    "coatman": {
+     "x": 0.7,
+     "z": -5.0,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.05,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "tension_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 261,
+   "start_time": 555.167,
+   "end_time": 556.033,
+   "first_frame": 16655,
+   "frames": 26,
+   "anchor": "And above his head",
+   "environment": "lobby",
+   "camera": "M:coatman:tiltu",
+   "insert": null,
+   "characters": {
+    "coatman": {
+     "x": 0.7,
+     "z": -5.0,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.05,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 262,
+   "start_time": 556.033,
+   "end_time": 557.4,
+   "first_frame": 16681,
+   "frames": 41,
+   "anchor": "there's no dollar",
+   "environment": "lobby",
+   "camera": "C:coatman:push",
+   "insert": null,
+   "characters": {
+    "coatman": {
+     "x": 0.7,
+     "z": -5.0,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "heartbeat"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 263,
+   "start_time": 557.4,
+   "end_time": 558.6,
+   "first_frame": 16722,
+   "frames": 36,
+   "anchor": "no number at all",
+   "environment": "lobby",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.4,
+     "z": 1.2,
+     "action": "stand",
+     "expr": "shock",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 264,
+   "start_time": 558.6,
+   "end_time": 559.233,
+   "first_frame": 16758,
+   "frames": 19,
+   "anchor": "just one symbol",
+   "environment": "lobby",
+   "camera": "M:coatman:push",
+   "insert": null,
+   "characters": {
+    "coatman": {
+     "x": 0.7,
+     "z": -5.0,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 265,
+   "start_time": 559.233,
+   "end_time": 560.1,
+   "first_frame": 16777,
+   "frames": 26,
+   "anchor": "infinity",
+   "environment": "lobby",
+   "camera": "C:coatman:push",
+   "insert": null,
+   "characters": {
+    "coatman": {
+     "x": 0.7,
+     "z": -5.0,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "coatman": "inf"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "infinity"
+   ],
+   "speaker": null,
+   "effect": "hush",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 266,
+   "start_time": 560.1,
+   "end_time": 561.433,
+   "first_frame": 16803,
+   "frames": 40,
+   "anchor": "And I realize",
+   "environment": "lobby",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.4,
+     "z": 1.2,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": "hush",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 267,
+   "start_time": 561.433,
+   "end_time": 562.667,
+   "first_frame": 16843,
+   "frames": 37,
+   "anchor": "only one who can see",
+   "environment": "lobby",
+   "camera": "X:coatman:push",
+   "insert": null,
+   "characters": {
+    "coatman": {
+     "x": 0.7,
+     "z": -5.0,
+     "action": "stand",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "coatman": "inf"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": "hush",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 268,
+   "start_time": 562.667,
+   "end_time": 567.667,
+   "first_frame": 16880,
+   "frames": 150,
+   "anchor": "(end card)",
+   "environment": "lobby",
+   "camera": "-",
+   "insert": "endcard",
+   "characters": {},
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  }
+ ]
+}

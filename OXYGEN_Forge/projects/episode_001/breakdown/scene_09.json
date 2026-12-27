@@ -1,0 +1,4173 @@
+{
+ "scene_id": "scene_09",
+ "title": "The boardroom",
+ "start_time": 463.6,
+ "end_time": 530.0,
+ "duration": 66.4,
+ "dialogue": [
+  {
+   "start": 463.406,
+   "end": 464.683,
+   "text": "Nine AM, the boardroom."
+  },
+  {
+   "start": 464.683,
+   "end": 467.39300000000003,
+   "text": "Twelve members, and Voss at the head of"
+  },
+  {
+   "start": 467.39300000000003,
+   "end": 470.322,
+   "text": "the table with the calmest smile I've ever"
+  },
+  {
+   "start": 470.322,
+   "end": 471.765,
+   "text": "seen. Ninety-one billion dollars."
+  },
+  {
+   "start": 471.765,
+   "end": 473.445,
+   "text": "He thinks he's already won."
+  },
+  {
+   "start": 473.445,
+   "end": 476.546,
+   "text": "And behind him, holding a silver briefcase, stands"
+  },
+  {
+   "start": 476.546,
+   "end": 478.789,
+   "text": "his assistant, the cat lady, Jess."
+  },
+  {
+   "start": 478.789,
+   "end": 480.951,
+   "text": "She sees me and goes completely pale."
+  },
+  {
+   "start": 480.951,
+   "end": 483.869,
+   "text": "I scan every head at the table."
+  },
+  {
+   "start": 483.869,
+   "end": 487.269,
+   "text": "My nose starts bleeding again. I don't care."
+  },
+  {
+   "start": 487.269,
+   "end": 489.807,
+   "text": "Eleven numbers, completely still. One number is moving."
+  },
+  {
+   "start": 489.807,
+   "end": 490.948,
+   "text": "Mr. Hale."
+  },
+  {
+   "start": 490.948,
+   "end": 493.496,
+   "text": "At eight fifty-eight, he was worth eleven million."
+  },
+  {
+   "start": 493.496,
+   "end": 494.719,
+   "text": "Now, fourteen."
+  },
+  {
+   "start": 494.719,
+   "end": 497.049,
+   "text": "And at that exact second, Jess's number drops"
+  },
+  {
+   "start": 497.049,
+   "end": 499.641,
+   "text": "by three million. Same second, same amount."
+  },
+  {
+   "start": 499.641,
+   "end": 502.541,
+   "text": "I stand up, blood on my lip. \"Mr."
+  },
+  {
+   "start": 502.541,
+   "end": 505.47,
+   "text": "Hale, your net worth just jumped three million"
+  },
+  {
+   "start": 505.47,
+   "end": 508.399,
+   "text": "dollars during this meeting, and Jess's just dropped"
+  },
+  {
+   "start": 508.399,
+   "end": 511.125,
+   "text": "by three million. Who paid you?\" Silence."
+  },
+  {
+   "start": 511.125,
+   "end": 513.278,
+   "text": "Hale goes pale. \"It was a loan."
+  },
+  {
+   "start": 513.278,
+   "end": 516.087,
+   "text": "He said it was just a loan.\""
+  },
+  {
+   "start": 516.087,
+   "end": 517.186,
+   "text": "The room erupts."
+  },
+  {
+   "start": 517.186,
+   "end": 520.115,
+   "text": "Jess runs for the door, but security is"
+  },
+  {
+   "start": 520.115,
+   "end": 522.678,
+   "text": "already there. Voss slams the table. \"Lies!\""
+  },
+  {
+   "start": 522.678,
+   "end": 523.939,
+   "text": "But it's too late."
+  },
+  {
+   "start": 523.939,
+   "end": 527.071,
+   "text": "His number collapses toward zero. Maya steps forward."
+  },
+  {
+   "start": 527.071,
+   "end": 530.0,
+   "text": "The vote is unanimous. Calder Industries is hers."
+  }
+ ],
+ "music": "clock",
+ "ambience": "room",
+ "environments": [
+  "boardroom"
+ ],
+ "characters": [
+  "guard",
+  "hale",
+  "jess",
+  "maya",
+  "mc",
+  "voss",
+  "x1",
+  "x2",
+  "x3"
+ ],
+ "shots": [
+  {
+   "shot_id": 204,
+   "start_time": 463.6,
+   "end_time": 464.767,
+   "first_frame": 13908,
+   "frames": 35,
+   "anchor": "Nine AM",
+   "environment": "boardroom",
+   "camera": "-",
+   "insert": "clock900",
+   "characters": {},
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "gong"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 205,
+   "start_time": 464.767,
+   "end_time": 465.733,
+   "first_frame": 13943,
+   "frames": 29,
+   "anchor": "Twelve members",
+   "environment": "boardroom",
+   "camera": "W:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "smirk",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "calm",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "CALDER BOARD VOTE",
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 206,
+   "start_time": 465.733,
+   "end_time": 468.067,
+   "first_frame": 13972,
+   "frames": 70,
+   "anchor": "and Voss at the head",
+   "environment": "boardroom",
+   "camera": "M:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "smirk",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "calm",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 207,
+   "start_time": 468.067,
+   "end_time": 470.633,
+   "first_frame": 14042,
+   "frames": 77,
+   "anchor": "with the calmest smile",
+   "environment": "boardroom",
+   "camera": "C:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "calm",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 208,
+   "start_time": 470.633,
+   "end_time": 471.933,
+   "first_frame": 14119,
+   "frames": 39,
+   "anchor": "Ninety-one billion",
+   "environment": "boardroom",
+   "camera": "C:voss:tiltu",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "calm",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": "91000000000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 209,
+   "start_time": 471.933,
+   "end_time": 473.633,
+   "first_frame": 14158,
+   "frames": 51,
+   "anchor": "He thinks he's",
+   "environment": "boardroom",
+   "camera": "LOW:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "calm",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": "91000000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 210,
+   "start_time": 473.633,
+   "end_time": 474.433,
+   "first_frame": 14209,
+   "frames": 24,
+   "anchor": "And behind him",
+   "environment": "boardroom",
+   "camera": "F:jess:panl",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "calm",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "sting"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 211,
+   "start_time": 474.433,
+   "end_time": 477.433,
+   "first_frame": 14233,
+   "frames": 90,
+   "anchor": "holding a silver",
+   "environment": "boardroom",
+   "camera": "-",
+   "insert": "briefcase",
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "calm",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 212,
+   "start_time": 477.433,
+   "end_time": 478.933,
+   "first_frame": 14323,
+   "frames": 45,
+   "anchor": "the cat lady",
+   "environment": "boardroom",
+   "camera": "C:jess:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "smirk",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "THE CAT LADY",
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 213,
+   "start_time": 478.933,
+   "end_time": 481.1,
+   "first_frame": 14368,
+   "frames": 65,
+   "anchor": "She sees me",
+   "environment": "boardroom",
+   "camera": "X:jess:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "shock",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.7,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "glitch"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 214,
+   "start_time": 481.1,
+   "end_time": 483.867,
+   "first_frame": 14433,
+   "frames": 83,
+   "anchor": "I scan every head",
+   "environment": "boardroom",
+   "camera": "W:hale:panr",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "determined",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": "91000000000",
+    "hale": "11000000",
+    "x1": "2400000",
+    "x2": "780000",
+    "x3": "-90000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "scan"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 215,
+   "start_time": 483.867,
+   "end_time": 486.2,
+   "first_frame": 14516,
+   "frames": 70,
+   "anchor": "My nose starts",
+   "environment": "boardroom",
+   "camera": "X:mc:shake",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "pain",
+     "turn": 0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "drip",
+    "heartbeat"
+   ],
+   "speaker": null,
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 216,
+   "start_time": 486.2,
+   "end_time": 487.433,
+   "first_frame": 14586,
+   "frames": 37,
+   "anchor": "I don't care",
+   "environment": "boardroom",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "wipe",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 217,
+   "start_time": 487.433,
+   "end_time": 488.767,
+   "first_frame": 14623,
+   "frames": 40,
+   "anchor": "Eleven numbers",
+   "environment": "boardroom",
+   "camera": "F:x1+x2:panr",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "wipe",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "x1": "2400000",
+    "x2": "780000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "tick"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 218,
+   "start_time": 488.767,
+   "end_time": 489.967,
+   "first_frame": 14663,
+   "frames": 36,
+   "anchor": "One number is moving",
+   "environment": "boardroom",
+   "camera": "M:hale:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "wipe",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "hale": "11000000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "heartbeat"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 219,
+   "start_time": 489.967,
+   "end_time": 491.2,
+   "first_frame": 14699,
+   "frames": 37,
+   "anchor": "Mr. Hale",
+   "environment": "boardroom",
+   "camera": "C:hale:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "wipe",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "hale": "11000000"
+   },
+   "on_screen_text": "MR. HALE",
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 220,
+   "start_time": 491.2,
+   "end_time": 493.667,
+   "first_frame": 14736,
+   "frames": 74,
+   "anchor": "At eight fifty-eight",
+   "environment": "boardroom",
+   "camera": "-",
+   "insert": "hale11",
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "wipe",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "tick"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 221,
+   "start_time": 493.667,
+   "end_time": 494.833,
+   "first_frame": 14810,
+   "frames": 35,
+   "anchor": "Now, fourteen",
+   "environment": "boardroom",
+   "camera": "C:hale:tiltu",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "wipe",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "hale": [
+     "11000000",
+     "14000000"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 222,
+   "start_time": 494.833,
+   "end_time": 498.2,
+   "first_frame": 14845,
+   "frames": 101,
+   "anchor": "And at that exact",
+   "environment": "boardroom",
+   "camera": "-",
+   "insert": "swap",
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "wipe",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "cash",
+    "trombone"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 223,
+   "start_time": 498.2,
+   "end_time": 499.7,
+   "first_frame": 14946,
+   "frames": 45,
+   "anchor": "Same second",
+   "environment": "boardroom",
+   "camera": "C:jess:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "wipe",
+     "expr": "determined",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "jess": [
+     "40000000",
+     "37000000"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "heartbeat"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 224,
+   "start_time": 499.7,
+   "end_time": 501.967,
+   "first_frame": 14991,
+   "frames": 68,
+   "anchor": "I stand up",
+   "environment": "boardroom",
+   "camera": "LOW:mc:tiltu",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "determined",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "gong"
+   ],
+   "speaker": null,
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 225,
+   "start_time": 501.967,
+   "end_time": 502.9,
+   "first_frame": 15059,
+   "frames": 28,
+   "anchor": "\"Mr. Hale",
+   "environment": "boardroom",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "point",
+     "expr": "angry",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 226,
+   "start_time": 502.9,
+   "end_time": 505.7,
+   "first_frame": 15087,
+   "frames": 84,
+   "anchor": "your net worth just",
+   "environment": "boardroom",
+   "camera": "C:hale:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "point",
+     "expr": "angry",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "hale": "14000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 227,
+   "start_time": 505.7,
+   "end_time": 507.067,
+   "first_frame": 15171,
+   "frames": 41,
+   "anchor": "during this meeting",
+   "environment": "boardroom",
+   "camera": "OTS:hale+mc:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "point",
+     "expr": "angry",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 228,
+   "start_time": 507.067,
+   "end_time": 509.6,
+   "first_frame": 15212,
+   "frames": 76,
+   "anchor": "and Jess's just dropped",
+   "environment": "boardroom",
+   "camera": "C:jess:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "point",
+     "expr": "angry",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "jess": "37000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 229,
+   "start_time": 509.6,
+   "end_time": 510.467,
+   "first_frame": 15288,
+   "frames": 26,
+   "anchor": "Who paid you",
+   "environment": "boardroom",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "point",
+     "expr": "angry",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "bass_hit"
+   ],
+   "speaker": "mc",
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 230,
+   "start_time": 510.467,
+   "end_time": 511.267,
+   "first_frame": 15314,
+   "frames": 24,
+   "anchor": "Silence",
+   "environment": "boardroom",
+   "camera": "W:hale:still",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "tick"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 231,
+   "start_time": 511.267,
+   "end_time": 512.2,
+   "first_frame": 15338,
+   "frames": 28,
+   "anchor": "Hale goes pale",
+   "environment": "boardroom",
+   "camera": "X:hale:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 232,
+   "start_time": 512.2,
+   "end_time": 513.433,
+   "first_frame": 15366,
+   "frames": 37,
+   "anchor": "\"It was a loan",
+   "environment": "boardroom",
+   "camera": "C:hale:shake",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit_cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_talk",
+     "expr": "sad",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "hale",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 233,
+   "start_time": 513.433,
+   "end_time": 516.1,
+   "first_frame": 15403,
+   "frames": 80,
+   "anchor": "He said it was",
+   "environment": "boardroom",
+   "camera": "TWO:hale+voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "tired",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "hale",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 234,
+   "start_time": 516.1,
+   "end_time": 517.2,
+   "first_frame": 15483,
+   "frames": 33,
+   "anchor": "The room erupts",
+   "environment": "boardroom",
+   "camera": "W:voss:shake",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.75,
+     "z": -2.35,
+     "action": "brief",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "cheer",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "shock",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "angry",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "crowd"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 235,
+   "start_time": 517.2,
+   "end_time": 518.967,
+   "first_frame": 15516,
+   "frames": 53,
+   "anchor": "Jess runs for",
+   "environment": "boardroom",
+   "camera": "F:jess:panr",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 1.7,
+     "z": -0.3,
+     "action": "run",
+     "expr": "fear",
+     "turn": 0.95,
+     "vx": 1.0,
+     "vz": -0.45
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "cheer",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "shock",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "angry",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.9,
+     "z": -2.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "footsteps"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 236,
+   "start_time": 518.967,
+   "end_time": 520.967,
+   "first_frame": 15569,
+   "frames": 60,
+   "anchor": "but security is already",
+   "environment": "boardroom",
+   "camera": "F:guard:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 2.75,
+     "z": -0.9,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "cheer",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "shock",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "angry",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.4,
+     "z": -1.2,
+     "action": "slam",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "grab"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 237,
+   "start_time": 520.967,
+   "end_time": 522.3,
+   "first_frame": 15629,
+   "frames": 40,
+   "anchor": "Voss slams the table",
+   "environment": "boardroom",
+   "camera": "M:voss:shake",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "slam",
+     "expr": "angry",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 2.75,
+     "z": -0.9,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "cheer",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "shock",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "angry",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.4,
+     "z": -1.2,
+     "action": "slam",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "slam"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 238,
+   "start_time": 522.3,
+   "end_time": 522.933,
+   "first_frame": 15669,
+   "frames": 19,
+   "anchor": "\"Lies",
+   "environment": "boardroom",
+   "camera": "X:voss:shake",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "slam",
+     "expr": "angry",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 2.75,
+     "z": -0.9,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "cheer",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "shock",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "angry",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.4,
+     "z": -1.2,
+     "action": "slam",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "voss",
+   "effect": "red",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 239,
+   "start_time": 522.933,
+   "end_time": 524.133,
+   "first_frame": 15688,
+   "frames": 36,
+   "anchor": "But it's too late",
+   "environment": "boardroom",
+   "camera": "C:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 2.75,
+     "z": -0.9,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "cheer",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "shock",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "angry",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.4,
+     "z": -1.2,
+     "action": "slam",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": "90700000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 240,
+   "start_time": 524.133,
+   "end_time": 525.967,
+   "first_frame": 15724,
+   "frames": 55,
+   "anchor": "His number collapses",
+   "environment": "boardroom",
+   "camera": "M:voss:tiltu",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 2.75,
+     "z": -0.9,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "cheer",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "shock",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "angry",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -2.3,
+     "z": -0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -3.45,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.4,
+     "z": -1.2,
+     "action": "slam",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": [
+     "90700000000",
+     "12"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "powerdown"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 241,
+   "start_time": 525.967,
+   "end_time": 527.067,
+   "first_frame": 15779,
+   "frames": 33,
+   "anchor": "Maya steps forward",
+   "environment": "boardroom",
+   "camera": "F:maya:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "sit_point",
+     "expr": "sad",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 2.75,
+     "z": -0.9,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "cheer",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "shock",
+     "expr": "shock",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "angry",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -3.0,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -2.3,
+     "z": 0.4,
+     "action": "walk",
+     "expr": "determined",
+     "turn": 0.65,
+     "vx": 0.4,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.4,
+     "z": -1.2,
+     "action": "slam",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "footsteps"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 242,
+   "start_time": 527.067,
+   "end_time": 528.433,
+   "first_frame": 15812,
+   "frames": 41,
+   "anchor": "The vote is unanimous",
+   "environment": "boardroom",
+   "camera": "W:maya:pull",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "sad",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 2.75,
+     "z": -0.9,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -3.0,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -0.9,
+     "z": 0.2,
+     "action": "stand",
+     "expr": "determined",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.4,
+     "z": -1.2,
+     "action": "slam",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "gavel"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 243,
+   "start_time": 528.433,
+   "end_time": 530.0,
+   "first_frame": 15853,
+   "frames": 47,
+   "anchor": "Calder Industries is hers",
+   "environment": "boardroom",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -2.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hale": {
+     "x": -1.3,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "sad",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 2.75,
+     "z": -0.9,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 1.35,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.2,
+     "z": -2.0,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -3.0,
+     "z": -0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": -0.9,
+     "z": 0.2,
+     "action": "hips",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "guard": {
+     "x": 3.4,
+     "z": -1.2,
+     "action": "slam",
+     "expr": "angry",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "maya": "4812000000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "fanfare"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  }
+ ]
+}

@@ -1,0 +1,2235 @@
+{
+ "scene_id": "scene_04",
+ "title": "The office",
+ "start_time": 152.0,
+ "end_time": 228.267,
+ "duration": 76.267,
+ "dialogue": [
+  {
+   "start": 152.0,
+   "end": 155.026,
+   "text": "At work, I realize something."
+  },
+  {
+   "start": 155.026,
+   "end": 156.552,
+   "text": "This isn't a curse."
+  },
+  {
+   "start": 156.552,
+   "end": 158.864,
+   "text": "This is a cheat code."
+  },
+  {
+   "start": 158.864,
+   "end": 163.073,
+   "text": "My boss, Dalton, struts in, carrying the keys"
+  },
+  {
+   "start": 163.073,
+   "end": 165.086,
+   "text": "to a brand-new Lamborghini."
+  },
+  {
+   "start": 165.086,
+   "end": 169.113,
+   "text": "His number, minus two point one million dollars."
+  },
+  {
+   "start": 169.113,
+   "end": 172.94,
+   "text": "The man is broke. Then he announces layoffs."
+  },
+  {
+   "start": 172.94,
+   "end": 176.159,
+   "text": "Sadly, the company can't afford everyone."
+  },
+  {
+   "start": 176.159,
+   "end": 180.185,
+   "text": "Priya's name is on the list, Priya, who"
+  },
+  {
+   "start": 180.185,
+   "end": 182.59,
+   "text": "brings me donuts every Friday."
+  },
+  {
+   "start": 182.59,
+   "end": 186.728,
+   "text": "Priya, whose number is minus eighty thousand dollars"
+  },
+  {
+   "start": 186.728,
+   "end": 190.755,
+   "text": "because her mom has been in the hospital"
+  },
+  {
+   "start": 190.755,
+   "end": 191.581,
+   "text": "for months."
+  },
+  {
+   "start": 191.581,
+   "end": 195.466,
+   "text": "Then our biggest client walks in, Mr."
+  },
+  {
+   "start": 195.466,
+   "end": 199.311,
+   "text": "Hargrove, complaining that he can't afford our full"
+  },
+  {
+   "start": 199.311,
+   "end": 199.993,
+   "text": "rate."
+  },
+  {
+   "start": 199.993,
+   "end": 203.841,
+   "text": "I look at his head, three hundred and"
+  },
+  {
+   "start": 203.841,
+   "end": 206.822,
+   "text": "forty million dollars. I raise my hand."
+  },
+  {
+   "start": 206.822,
+   "end": 211.391,
+   "text": "\"Sir, with respect, I think you can afford"
+  },
+  {
+   "start": 211.391,
+   "end": 212.378,
+   "text": "it.\" Dead silence."
+  },
+  {
+   "start": 212.378,
+   "end": 216.927,
+   "text": "Then he bursts out laughing and signs the"
+  },
+  {
+   "start": 216.927,
+   "end": 219.767,
+   "text": "full contract. Priya keeps her job."
+  },
+  {
+   "start": 219.767,
+   "end": 224.07,
+   "text": "Dalton asks how I knew, and I shrug."
+  },
+  {
+   "start": 224.07,
+   "end": 228.059,
+   "text": "\"Lucky guess.\" But I'm not lucky. I'm dangerous."
+  },
+  {
+   "start": 228.059,
+   "end": 230.885,
+   "text": "That afternoon, I've got a lunch date."
+  }
+ ],
+ "music": "heist",
+ "ambience": "office",
+ "environments": [
+  "office"
+ ],
+ "characters": [
+  "dalton",
+  "hargrove",
+  "mc",
+  "priya",
+  "x1",
+  "x6"
+ ],
+ "shots": [
+  {
+   "shot_id": 73,
+   "start_time": 152.0,
+   "end_time": 155.267,
+   "first_frame": 4560,
+   "frames": 98,
+   "anchor": "At work",
+   "environment": "office",
+   "camera": "W:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "walk",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.25,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "happy",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "sit_phone",
+     "expr": "calm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "BRIGHTLINE AGENCY",
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 74,
+   "start_time": 155.267,
+   "end_time": 156.567,
+   "first_frame": 4658,
+   "frames": 39,
+   "anchor": "This isn't a curse",
+   "environment": "office",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.3,
+     "z": 0.3,
+     "action": "chin",
+     "expr": "doubt",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "happy",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "sit_phone",
+     "expr": "calm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 75,
+   "start_time": 156.567,
+   "end_time": 159.1,
+   "first_frame": 4697,
+   "frames": 76,
+   "anchor": "This is a cheat code",
+   "environment": "office",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.3,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "happy",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "sit_phone",
+     "expr": "calm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "powerup"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 76,
+   "start_time": 159.1,
+   "end_time": 161.433,
+   "first_frame": 4773,
+   "frames": 70,
+   "anchor": "My boss, Dalton",
+   "environment": "office",
+   "camera": "F:dalton:panl",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 2.4,
+     "z": 0.3,
+     "action": "walk",
+     "expr": "happy",
+     "turn": -0.85,
+     "vx": -0.8,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 77,
+   "start_time": 161.433,
+   "end_time": 163.067,
+   "first_frame": 4843,
+   "frames": 49,
+   "anchor": "carrying the keys",
+   "environment": "office",
+   "camera": "M:dalton:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.9,
+     "z": 0.2,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "keys"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 78,
+   "start_time": 163.067,
+   "end_time": 165.1,
+   "first_frame": 4892,
+   "frames": 61,
+   "anchor": "to a brand-new Lamborghini",
+   "environment": "office",
+   "camera": "-",
+   "insert": "carkeys",
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.9,
+     "z": 0.2,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "engine"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 79,
+   "start_time": 165.1,
+   "end_time": 169.1,
+   "first_frame": 4953,
+   "frames": 120,
+   "anchor": "His number",
+   "environment": "office",
+   "camera": "C:dalton:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.9,
+     "z": 0.2,
+     "action": "hips",
+     "expr": "smirk",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "dalton": "-2100000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "trombone"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 80,
+   "start_time": 169.1,
+   "end_time": 170.7,
+   "first_frame": 5073,
+   "frames": 48,
+   "anchor": "The man is broke",
+   "environment": "office",
+   "camera": "M:dalton:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.9,
+     "z": 0.2,
+     "action": "hips",
+     "expr": "smirk",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "dalton": "-2100000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 81,
+   "start_time": 170.7,
+   "end_time": 173.167,
+   "first_frame": 5121,
+   "frames": 74,
+   "anchor": "Then he announces layoffs",
+   "environment": "office",
+   "camera": "F:dalton+priya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "pencil_snap",
+    "tension_hit"
+   ],
+   "speaker": "dalton",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 82,
+   "start_time": 173.167,
+   "end_time": 176.167,
+   "first_frame": 5195,
+   "frames": 90,
+   "anchor": "Sadly, the company",
+   "environment": "office",
+   "camera": "C:dalton:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "sad",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "dalton",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 83,
+   "start_time": 176.167,
+   "end_time": 179.1,
+   "first_frame": 5285,
+   "frames": 88,
+   "anchor": "Priya's name is",
+   "environment": "office",
+   "camera": "-",
+   "insert": "layoffs",
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "sad",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "marker"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 84,
+   "start_time": 179.1,
+   "end_time": 182.6,
+   "first_frame": 5373,
+   "frames": 105,
+   "anchor": "Priya, who brings",
+   "environment": "office",
+   "camera": "M:priya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "sad",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "hold",
+     "expr": "happy",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 85,
+   "start_time": 182.6,
+   "end_time": 186.733,
+   "first_frame": 5478,
+   "frames": 124,
+   "anchor": "Priya, whose number",
+   "environment": "office",
+   "camera": "C:priya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "sad",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "stand",
+     "expr": "sad",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "priya": "-80000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "trombone"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 86,
+   "start_time": 186.733,
+   "end_time": 191.7,
+   "first_frame": 5602,
+   "frames": 149,
+   "anchor": "because her mom",
+   "environment": "office",
+   "camera": "-",
+   "insert": "hospital",
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "sad",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "stand",
+     "expr": "sad",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "monitor"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 87,
+   "start_time": 191.7,
+   "end_time": 196.2,
+   "first_frame": 5751,
+   "frames": 135,
+   "anchor": "Then our biggest client",
+   "environment": "office",
+   "camera": "F:hargrove:panr",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": -3.0,
+     "z": 0.55,
+     "action": "walk",
+     "expr": "calm",
+     "turn": 0.85,
+     "vx": 0.9,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "door"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 88,
+   "start_time": 196.2,
+   "end_time": 200.0,
+   "first_frame": 5886,
+   "frames": 114,
+   "anchor": "complaining that",
+   "environment": "office",
+   "camera": "M:hargrove:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": -0.1,
+     "z": 0.1,
+     "action": "shrug",
+     "expr": "sad",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "hargrove",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 89,
+   "start_time": 200.0,
+   "end_time": 202.067,
+   "first_frame": 6000,
+   "frames": 62,
+   "anchor": "I look at his head",
+   "environment": "office",
+   "camera": "OTS:hargrove+mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": -0.1,
+     "z": 0.1,
+     "action": "shrug",
+     "expr": "sad",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 90,
+   "start_time": 202.067,
+   "end_time": 205.533,
+   "first_frame": 6062,
+   "frames": 104,
+   "anchor": "three hundred and forty",
+   "environment": "office",
+   "camera": "C:hargrove:tiltu",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": -0.1,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "hargrove": "340000000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash",
+    "shimmer"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 91,
+   "start_time": 205.533,
+   "end_time": 207.1,
+   "first_frame": 6166,
+   "frames": 47,
+   "anchor": "I raise my hand",
+   "environment": "office",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.5,
+     "action": "raise",
+     "expr": "determined",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": -0.1,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 92,
+   "start_time": 207.1,
+   "end_time": 208.9,
+   "first_frame": 6213,
+   "frames": 54,
+   "anchor": "\"Sir, with respect",
+   "environment": "office",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.5,
+     "action": "talk",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": -0.1,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 93,
+   "start_time": 208.9,
+   "end_time": 211.633,
+   "first_frame": 6267,
+   "frames": 82,
+   "anchor": "I think you can",
+   "environment": "office",
+   "camera": "TWO:mc+hargrove:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.4,
+     "action": "point",
+     "expr": "smirk",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "hargrove": "340000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 94,
+   "start_time": 211.633,
+   "end_time": 212.667,
+   "first_frame": 6349,
+   "frames": 31,
+   "anchor": "Dead silence",
+   "environment": "office",
+   "camera": "W:mc:still",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.4,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "shock",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "cover",
+     "expr": "fear",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "tick"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 95,
+   "start_time": 212.667,
+   "end_time": 215.4,
+   "first_frame": 6380,
+   "frames": 82,
+   "anchor": "Then he bursts out",
+   "environment": "office",
+   "camera": "C:hargrove:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.4,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "shock",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "cover",
+     "expr": "fear",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "laugh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 96,
+   "start_time": 215.4,
+   "end_time": 218.133,
+   "first_frame": 6462,
+   "frames": 82,
+   "anchor": "and signs the full",
+   "environment": "office",
+   "camera": "-",
+   "insert": "contract",
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.4,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "shock",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.9,
+     "z": -0.4,
+     "action": "cover",
+     "expr": "fear",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "pen",
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 97,
+   "start_time": 218.133,
+   "end_time": 220.067,
+   "first_frame": 6544,
+   "frames": 58,
+   "anchor": "Priya keeps her job",
+   "environment": "office",
+   "camera": "M:priya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.4,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 1.0,
+     "z": 0.1,
+     "action": "stand",
+     "expr": "shock",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "sparkle"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 98,
+   "start_time": 220.067,
+   "end_time": 222.5,
+   "first_frame": 6602,
+   "frames": 73,
+   "anchor": "Dalton asks how",
+   "environment": "office",
+   "camera": "TWO:dalton+mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.7,
+     "z": 0.35,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "doubt",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "dalton",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 99,
+   "start_time": 222.5,
+   "end_time": 224.3,
+   "first_frame": 6675,
+   "frames": 54,
+   "anchor": "and I shrug",
+   "environment": "office",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.7,
+     "z": 0.35,
+     "action": "shrug",
+     "expr": "smirk",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "doubt",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 100,
+   "start_time": 224.3,
+   "end_time": 225.167,
+   "first_frame": 6729,
+   "frames": 26,
+   "anchor": "\"Lucky guess",
+   "environment": "office",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.7,
+     "z": 0.35,
+     "action": "shrug",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "doubt",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 101,
+   "start_time": 225.167,
+   "end_time": 226.767,
+   "first_frame": 6755,
+   "frames": 48,
+   "anchor": "But I'm not lucky",
+   "environment": "office",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.7,
+     "z": 0.35,
+     "action": "stand",
+     "expr": "determined",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "doubt",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "tension_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 102,
+   "start_time": 226.767,
+   "end_time": 228.267,
+   "first_frame": 6803,
+   "frames": 45,
+   "anchor": "I'm dangerous",
+   "environment": "office",
+   "camera": "LOW:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.7,
+     "z": 0.35,
+     "action": "cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "dalton": {
+     "x": 0.5,
+     "z": 0.2,
+     "action": "talk",
+     "expr": "doubt",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "priya": {
+     "x": -1.6,
+     "z": -0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": 2.4,
+     "z": -0.6,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x6": {
+     "x": -2.9,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "hargrove": {
+     "x": 0.1,
+     "z": 0.1,
+     "action": "cheer",
+     "expr": "joy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "bass_hit"
+   ],
+   "speaker": null,
+   "effect": "red",
+   "transition": "cut"
+  }
+ ]
+}

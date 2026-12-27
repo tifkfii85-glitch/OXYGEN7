@@ -1,0 +1,2087 @@
+{
+ "scene_id": "scene_05",
+ "title": "The date",
+ "start_time": 228.267,
+ "end_time": 289.067,
+ "duration": 60.8,
+ "dialogue": [
+  {
+   "start": 230.885,
+   "end": 234.056,
+   "text": "Her name is Jess. Gorgeous smile, amazing laugh."
+  },
+  {
+   "start": 234.056,
+   "end": 237.48,
+   "text": "Her number, forty million dollars, which is weird"
+  },
+  {
+   "start": 237.48,
+   "end": 240.857,
+   "text": "for a waitress. Then her phone buzzes."
+  },
+  {
+   "start": 240.857,
+   "end": 243.25,
+   "text": "One single letter on the screen, V."
+  },
+  {
+   "start": 243.25,
+   "end": 246.547,
+   "text": "She flips it face down, leans in, and"
+  },
+  {
+   "start": 246.547,
+   "end": 248.689,
+   "text": "says, \"My cat is sick."
+  },
+  {
+   "start": 248.689,
+   "end": 251.493,
+   "text": "Could you lend me two hundred dollars?\""
+  },
+  {
+   "start": 251.493,
+   "end": 254.791,
+   "text": "And right there, her number ticks up, plus"
+  },
+  {
+   "start": 254.791,
+   "end": 255.615,
+   "text": "two hundred."
+  },
+  {
+   "start": 255.615,
+   "end": 258.912,
+   "text": "At the next table, an old man hands"
+  },
+  {
+   "start": 258.912,
+   "end": 261.224,
+   "text": "her a thick envelope, plus eighteen hundred."
+  },
+  {
+   "start": 261.224,
+   "end": 265.095,
+   "text": "Every time somebody feels sorry for her, she"
+  },
+  {
+   "start": 265.095,
+   "end": 268.392,
+   "text": "gets richer. She's not dating anybody. She's hunting."
+  },
+  {
+   "start": 268.392,
+   "end": 271.689,
+   "text": "So I stand up and say, loud enough"
+  },
+  {
+   "start": 271.689,
+   "end": 274.986,
+   "text": "for the whole restaurant to hear, \"Sir, in"
+  },
+  {
+   "start": 274.986,
+   "end": 278.284,
+   "text": "thirty seconds, she's going to ask to borrow"
+  },
+  {
+   "start": 278.284,
+   "end": 282.18,
+   "text": "money.\" Jess' smile dies. Her number flashes red."
+  },
+  {
+   "start": 282.18,
+   "end": 284.878,
+   "text": "She grabs her bag and sprints out the"
+  },
+  {
+   "start": 284.878,
+   "end": 286.799,
+   "text": "door. The restaurant applauds."
+  },
+  {
+   "start": 286.799,
+   "end": 288.811,
+   "text": "Best first date I've ever ruined."
+  },
+  {
+   "start": 288.811,
+   "end": 292.753,
+   "text": "Closing time. Maya locks the door behind me."
+  }
+ ],
+ "music": "romance",
+ "ambience": "cafe",
+ "environments": [
+  "restaurant"
+ ],
+ "characters": [
+  "jess",
+  "mc",
+  "oldman",
+  "x7",
+  "x9"
+ ],
+ "shots": [
+  {
+   "shot_id": 103,
+   "start_time": 228.267,
+   "end_time": 230.9,
+   "first_frame": 6848,
+   "frames": 79,
+   "anchor": "That afternoon",
+   "environment": "restaurant",
+   "camera": "W:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "happy",
+     "turn": -0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "THAT AFTERNOON",
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 104,
+   "start_time": 230.9,
+   "end_time": 232.4,
+   "first_frame": 6927,
+   "frames": 45,
+   "anchor": "Her name is Jess",
+   "environment": "restaurant",
+   "camera": "M:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit_talk",
+     "expr": "happy",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "JESS",
+   "sfx": null,
+   "speaker": "jess",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 105,
+   "start_time": 232.4,
+   "end_time": 233.033,
+   "first_frame": 6972,
+   "frames": 19,
+   "anchor": "Gorgeous smile",
+   "environment": "restaurant",
+   "camera": "C:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 106,
+   "start_time": 233.033,
+   "end_time": 234.233,
+   "first_frame": 6991,
+   "frames": 36,
+   "anchor": "amazing laugh",
+   "environment": "restaurant",
+   "camera": "C:jess:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit_cover",
+     "expr": "joy",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "giggle"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 107,
+   "start_time": 234.233,
+   "end_time": 236.567,
+   "first_frame": 7027,
+   "frames": 70,
+   "anchor": "Her number",
+   "environment": "restaurant",
+   "camera": "M:jess:tiltu",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "jess": "40000000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 108,
+   "start_time": 236.567,
+   "end_time": 238.9,
+   "first_frame": 7097,
+   "frames": 70,
+   "anchor": "which is weird",
+   "environment": "restaurant",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit_chin",
+     "expr": "doubt",
+     "turn": 0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 109,
+   "start_time": 238.9,
+   "end_time": 241.1,
+   "first_frame": 7167,
+   "frames": 66,
+   "anchor": "Then her phone buzzes",
+   "environment": "restaurant",
+   "camera": "TWO:mc+jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit_phone",
+     "expr": "surprised",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "buzz"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 110,
+   "start_time": 241.1,
+   "end_time": 243.267,
+   "first_frame": 7233,
+   "frames": 65,
+   "anchor": "One single letter",
+   "environment": "restaurant",
+   "camera": "-",
+   "insert": "phone_v",
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit_phone",
+     "expr": "surprised",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "notification"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 111,
+   "start_time": 243.267,
+   "end_time": 245.6,
+   "first_frame": 7298,
+   "frames": 70,
+   "anchor": "She flips it",
+   "environment": "restaurant",
+   "camera": "M:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit_slap",
+     "expr": "calm",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "slap"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 112,
+   "start_time": 245.6,
+   "end_time": 247.133,
+   "first_frame": 7368,
+   "frames": 46,
+   "anchor": "leans in",
+   "environment": "restaurant",
+   "camera": "C:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.62,
+     "z": 0.1,
+     "action": "sit",
+     "expr": "sad",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 113,
+   "start_time": 247.133,
+   "end_time": 249.0,
+   "first_frame": 7414,
+   "frames": 56,
+   "anchor": "\"My cat is sick",
+   "environment": "restaurant",
+   "camera": "C:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.62,
+     "z": 0.1,
+     "action": "sit_talk",
+     "expr": "sad",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "jess",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 114,
+   "start_time": 249.0,
+   "end_time": 251.5,
+   "first_frame": 7470,
+   "frames": 75,
+   "anchor": "Could you lend",
+   "environment": "restaurant",
+   "camera": "OTS:jess+mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.62,
+     "z": 0.1,
+     "action": "sit_offer",
+     "expr": "sad",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "jess",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 115,
+   "start_time": 251.5,
+   "end_time": 254.4,
+   "first_frame": 7545,
+   "frames": 87,
+   "anchor": "And right there",
+   "environment": "restaurant",
+   "camera": "M:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.62,
+     "z": 0.1,
+     "action": "sit",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "jess": "40000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 116,
+   "start_time": 254.4,
+   "end_time": 255.6,
+   "first_frame": 7632,
+   "frames": 36,
+   "anchor": "plus two hundred",
+   "environment": "restaurant",
+   "camera": "C:jess:tiltu",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.62,
+     "z": 0.1,
+     "action": "sit",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.35,
+     "z": -1.35,
+     "action": "sit",
+     "expr": "warm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "jess": [
+     "40000000",
+     "40000200"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash",
+    "sting"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 117,
+   "start_time": 255.6,
+   "end_time": 258.567,
+   "first_frame": 7668,
+   "frames": 89,
+   "anchor": "At the next table",
+   "environment": "restaurant",
+   "camera": "F:oldman+jess:panr",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.9,
+     "z": -0.1,
+     "action": "sit_offer",
+     "expr": "sad",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 118,
+   "start_time": 258.567,
+   "end_time": 260.167,
+   "first_frame": 7757,
+   "frames": 48,
+   "anchor": "hands her a thick",
+   "environment": "restaurant",
+   "camera": "-",
+   "insert": "envelope",
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.9,
+     "z": -0.1,
+     "action": "sit_offer",
+     "expr": "sad",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "paper"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 119,
+   "start_time": 260.167,
+   "end_time": 261.233,
+   "first_frame": 7805,
+   "frames": 32,
+   "anchor": "plus eighteen hundred",
+   "environment": "restaurant",
+   "camera": "M:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.9,
+     "z": -0.1,
+     "action": "sit_hold",
+     "expr": "happy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "jess": [
+     "40000200",
+     "40002000"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash",
+    "sting"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 120,
+   "start_time": 261.233,
+   "end_time": 264.733,
+   "first_frame": 7837,
+   "frames": 105,
+   "anchor": "Every time somebody",
+   "environment": "restaurant",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "determined",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.9,
+     "z": -0.1,
+     "action": "sit_hold",
+     "expr": "happy",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 121,
+   "start_time": 264.733,
+   "end_time": 265.7,
+   "first_frame": 7942,
+   "frames": 29,
+   "anchor": "she gets richer",
+   "environment": "restaurant",
+   "camera": "M:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "determined",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "evil",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "jess": [
+     "40002000",
+     "40004500"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 122,
+   "start_time": 265.7,
+   "end_time": 267.467,
+   "first_frame": 7971,
+   "frames": 53,
+   "anchor": "She's not dating",
+   "environment": "restaurant",
+   "camera": "TWO:mc+jess:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "angry",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "smirk",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 123,
+   "start_time": 267.467,
+   "end_time": 268.4,
+   "first_frame": 8024,
+   "frames": 28,
+   "anchor": "She's hunting",
+   "environment": "restaurant",
+   "camera": "X:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "angry",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "tension_hit"
+   ],
+   "speaker": null,
+   "effect": "red",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 124,
+   "start_time": 268.4,
+   "end_time": 270.6,
+   "first_frame": 8052,
+   "frames": 66,
+   "anchor": "So I stand up",
+   "environment": "restaurant",
+   "camera": "F:mc:tiltu",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "stand",
+     "expr": "determined",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "chair"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 125,
+   "start_time": 270.6,
+   "end_time": 274.3,
+   "first_frame": 8118,
+   "frames": 111,
+   "anchor": "loud enough",
+   "environment": "restaurant",
+   "camera": "W:mc:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "raise",
+     "expr": "determined",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 1.95,
+     "z": -0.9,
+     "action": "sit_offer",
+     "expr": "warm",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 126,
+   "start_time": 274.3,
+   "end_time": 276.133,
+   "first_frame": 8229,
+   "frames": 55,
+   "anchor": "\"Sir, in thirty",
+   "environment": "restaurant",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "point",
+     "expr": "determined",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.0,
+     "z": -0.9,
+     "action": "sit",
+     "expr": "surprised",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 127,
+   "start_time": 276.133,
+   "end_time": 278.833,
+   "first_frame": 8284,
+   "frames": 81,
+   "anchor": "she's going to ask",
+   "environment": "restaurant",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "point",
+     "expr": "smirk",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.0,
+     "z": -0.9,
+     "action": "sit",
+     "expr": "surprised",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "mc",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 128,
+   "start_time": 278.833,
+   "end_time": 280.3,
+   "first_frame": 8365,
+   "frames": 44,
+   "anchor": "Jess' smile dies",
+   "environment": "restaurant",
+   "camera": "X:jess:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "point",
+     "expr": "smirk",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "shock",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.0,
+     "z": -0.9,
+     "action": "sit",
+     "expr": "surprised",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "glitch"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 129,
+   "start_time": 280.3,
+   "end_time": 282.167,
+   "first_frame": 8409,
+   "frames": 56,
+   "anchor": "Her number flashes red",
+   "environment": "restaurant",
+   "camera": "C:jess:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "point",
+     "expr": "smirk",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 0.78,
+     "z": 0.0,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.0,
+     "z": -0.9,
+     "action": "sit",
+     "expr": "surprised",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "jess": "-40004500"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "alarm_short"
+   ],
+   "speaker": null,
+   "effect": "red",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 130,
+   "start_time": 282.167,
+   "end_time": 285.333,
+   "first_frame": 8465,
+   "frames": 95,
+   "anchor": "She grabs her bag",
+   "environment": "restaurant",
+   "camera": "F:jess:panr",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "point",
+     "expr": "smirk",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "jess": {
+     "x": 1.3,
+     "z": 0.5,
+     "action": "run",
+     "expr": "fear",
+     "turn": 0.95,
+     "vx": 1.9,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.0,
+     "z": -0.9,
+     "action": "sit",
+     "expr": "surprised",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.6,
+     "z": -1.5,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.6,
+     "z": 0.75,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "footsteps"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 131,
+   "start_time": 285.333,
+   "end_time": 286.967,
+   "first_frame": 8560,
+   "frames": 49,
+   "anchor": "The restaurant applauds",
+   "environment": "restaurant",
+   "camera": "W:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.0,
+     "z": -0.9,
+     "action": "clap",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.3,
+     "z": -1.0,
+     "action": "clap",
+     "expr": "joy",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.0,
+     "z": 0.3,
+     "action": "clap",
+     "expr": "joy",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "applause"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 132,
+   "start_time": 286.967,
+   "end_time": 289.067,
+   "first_frame": 8609,
+   "frames": 63,
+   "anchor": "Best first date",
+   "environment": "restaurant",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.85,
+     "z": 0.2,
+     "action": "shrug",
+     "expr": "smirk",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "oldman": {
+     "x": 2.0,
+     "z": -0.9,
+     "action": "clap",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x7": {
+     "x": -2.3,
+     "z": -1.0,
+     "action": "clap",
+     "expr": "joy",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x9": {
+     "x": -3.0,
+     "z": 0.3,
+     "action": "clap",
+     "expr": "joy",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  }
+ ]
+}

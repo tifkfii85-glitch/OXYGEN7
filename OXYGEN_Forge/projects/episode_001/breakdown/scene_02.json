@@ -1,0 +1,2166 @@
+{
+ "scene_id": "scene_02",
+ "title": "The power starts",
+ "start_time": 22.467,
+ "end_time": 77.3,
+ "duration": 54.833,
+ "dialogue": [
+  {
+   "start": 22.461,
+   "end": 25.077,
+   "text": "Tuesday morning, I open my eyes, and every"
+  },
+  {
+   "start": 25.077,
+   "end": 28.154,
+   "text": "single person on my bus has a number"
+  },
+  {
+   "start": 28.154,
+   "end": 30.962,
+   "text": "floating above their head, glowing green, glowing red."
+  },
+  {
+   "start": 30.962,
+   "end": 34.708,
+   "text": "I pinch myself. Not dreaming. Then it clicks."
+  },
+  {
+   "start": 34.708,
+   "end": 36.816,
+   "text": "Green means you're in the black."
+  },
+  {
+   "start": 36.816,
+   "end": 37.758,
+   "text": "Red means you're drowning."
+  },
+  {
+   "start": 37.758,
+   "end": 41.231,
+   "text": "It's net worth, everything you own minus everything"
+  },
+  {
+   "start": 41.231,
+   "end": 41.907,
+   "text": "you owe."
+  },
+  {
+   "start": 41.907,
+   "end": 44.763,
+   "text": "The sweet old lady knitting in the corner,"
+  },
+  {
+   "start": 44.763,
+   "end": 47.769,
+   "text": "plus two hundred and ninety thousand dollars."
+  },
+  {
+   "start": 47.769,
+   "end": 50.846,
+   "text": "The guy in the three-thousand-dollar suit talking loudly"
+  },
+  {
+   "start": 50.846,
+   "end": 53.923,
+   "text": "like he owns the bus, minus three hundred"
+  },
+  {
+   "start": 53.923,
+   "end": 55.462,
+   "text": "and ten thousand dollars."
+  },
+  {
+   "start": 55.462,
+   "end": 58.154,
+   "text": "He's just wearing his debt really well."
+  },
+  {
+   "start": 58.154,
+   "end": 59.164,
+   "text": "Rule one: it's real."
+  },
+  {
+   "start": 59.164,
+   "end": 61.615,
+   "text": "Rule two: it updates live."
+  },
+  {
+   "start": 61.615,
+   "end": 63.876,
+   "text": "Rule three: it never lies."
+  },
+  {
+   "start": 63.876,
+   "end": 66.615,
+   "text": "Then I look at my reflection in the"
+  },
+  {
+   "start": 66.615,
+   "end": 68.805,
+   "text": "bus window, and my stomach drops."
+  },
+  {
+   "start": 68.805,
+   "end": 71.615,
+   "text": "Every head has a number except mine."
+  },
+  {
+   "start": 71.615,
+   "end": 74.69200000000001,
+   "text": "Above my head, there are just three little"
+  },
+  {
+   "start": 74.69200000000001,
+   "end": 77.064,
+   "text": "question marks, pulsing, waiting. Remember that."
+  },
+  {
+   "start": 77.064,
+   "end": 78.454,
+   "text": "I need coffee immediately."
+  }
+ ],
+ "music": "wonder",
+ "ambience": "bus",
+ "environments": [
+  "bedroom",
+  "bus"
+ ],
+ "characters": [
+  "lady",
+  "mc",
+  "minus",
+  "x0",
+  "x3",
+  "x5"
+ ],
+ "shots": [
+  {
+   "shot_id": 10,
+   "start_time": 22.467,
+   "end_time": 23.467,
+   "first_frame": 674,
+   "frames": 30,
+   "anchor": "Tuesday morning",
+   "environment": "bedroom",
+   "camera": "C:mc:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": -0.55,
+     "action": "stand",
+     "expr": "tired",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "TUESDAY  7:02 AM",
+   "sfx": [
+    "alarm"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 11,
+   "start_time": 23.467,
+   "end_time": 24.467,
+   "first_frame": 704,
+   "frames": 30,
+   "anchor": "I open my eyes",
+   "environment": "bedroom",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": -0.55,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 12,
+   "start_time": 24.467,
+   "end_time": 27.067,
+   "first_frame": 734,
+   "frames": 78,
+   "anchor": "and every single person",
+   "environment": "bus",
+   "camera": "W:mc:panr",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 13,
+   "start_time": 27.067,
+   "end_time": 29.467,
+   "first_frame": 812,
+   "frames": 72,
+   "anchor": "has a number floating",
+   "environment": "bus",
+   "camera": "F:mc+minus:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "minus": "-310000",
+    "x5": "56000",
+    "mc": "???"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "pop"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 14,
+   "start_time": 29.467,
+   "end_time": 30.2,
+   "first_frame": 884,
+   "frames": 22,
+   "anchor": "glowing green",
+   "environment": "bus",
+   "camera": "M:lady:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "lady": "290000",
+    "x0": "4200"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 15,
+   "start_time": 30.2,
+   "end_time": 31.167,
+   "first_frame": 906,
+   "frames": 29,
+   "anchor": "glowing red",
+   "environment": "bus",
+   "camera": "M:minus:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "minus": "-310000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "trombone"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 16,
+   "start_time": 31.167,
+   "end_time": 32.333,
+   "first_frame": 935,
+   "frames": 35,
+   "anchor": "I pinch myself",
+   "environment": "bus",
+   "camera": "C:mc:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "chin",
+     "expr": "pain",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 17,
+   "start_time": 32.333,
+   "end_time": 33.433,
+   "first_frame": 970,
+   "frames": 33,
+   "anchor": "Not dreaming",
+   "environment": "bus",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "shock",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "bass_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 18,
+   "start_time": 33.433,
+   "end_time": 34.9,
+   "first_frame": 1003,
+   "frames": 44,
+   "anchor": "Then it clicks",
+   "environment": "bus",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "ding"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 19,
+   "start_time": 34.9,
+   "end_time": 36.867,
+   "first_frame": 1047,
+   "frames": 59,
+   "anchor": "Green means",
+   "environment": "bus",
+   "camera": "M:lady:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "happy",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "lady": "290000"
+   },
+   "on_screen_text": "GREEN = IN THE BLACK",
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 20,
+   "start_time": 36.867,
+   "end_time": 37.967,
+   "first_frame": 1106,
+   "frames": 33,
+   "anchor": "Red means",
+   "environment": "bus",
+   "camera": "M:minus:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "happy",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "minus": "-310000"
+   },
+   "on_screen_text": "RED = DROWNING",
+   "sfx": [
+    "trombone"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 21,
+   "start_time": 37.967,
+   "end_time": 42.2,
+   "first_frame": 1139,
+   "frames": 127,
+   "anchor": "It's net worth",
+   "environment": "bus",
+   "camera": "-",
+   "insert": "formula",
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "happy",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 22,
+   "start_time": 42.2,
+   "end_time": 44.833,
+   "first_frame": 1266,
+   "frames": 79,
+   "anchor": "The sweet old lady",
+   "environment": "bus",
+   "camera": "F:lady:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 23,
+   "start_time": 44.833,
+   "end_time": 47.767,
+   "first_frame": 1345,
+   "frames": 88,
+   "anchor": "plus two hundred and ninety",
+   "environment": "bus",
+   "camera": "C:lady:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "lady": "290000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 24,
+   "start_time": 47.767,
+   "end_time": 50.033,
+   "first_frame": 1433,
+   "frames": 68,
+   "anchor": "The guy in the",
+   "environment": "bus",
+   "camera": "F:minus:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "talk",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "minus",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 25,
+   "start_time": 50.033,
+   "end_time": 52.5,
+   "first_frame": 1501,
+   "frames": 74,
+   "anchor": "talking loudly",
+   "environment": "bus",
+   "camera": "M:minus:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "minus",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 26,
+   "start_time": 52.5,
+   "end_time": 55.467,
+   "first_frame": 1575,
+   "frames": 89,
+   "anchor": "minus three hundred and ten",
+   "environment": "bus",
+   "camera": "C:minus:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "raise",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "phone",
+     "expr": "smirk",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "minus": "-310000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "trombone"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 27,
+   "start_time": 55.467,
+   "end_time": 58.167,
+   "first_frame": 1664,
+   "frames": 81,
+   "anchor": "He's just wearing",
+   "environment": "bus",
+   "camera": "TWO:mc+minus:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "cross",
+     "expr": "doubt",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "minus": "-310000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 28,
+   "start_time": 58.167,
+   "end_time": 59.333,
+   "first_frame": 1745,
+   "frames": 35,
+   "anchor": "Rule one",
+   "environment": "bus",
+   "camera": "-",
+   "insert": "rules1",
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "cross",
+     "expr": "doubt",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "ding"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 29,
+   "start_time": 59.333,
+   "end_time": 61.6,
+   "first_frame": 1780,
+   "frames": 68,
+   "anchor": "Rule two",
+   "environment": "bus",
+   "camera": "-",
+   "insert": "rules2",
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "cross",
+     "expr": "doubt",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "ding"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 30,
+   "start_time": 61.6,
+   "end_time": 64.067,
+   "first_frame": 1848,
+   "frames": 74,
+   "anchor": "Rule three",
+   "environment": "bus",
+   "camera": "-",
+   "insert": "rules3",
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "cross",
+     "expr": "doubt",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "ding"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 31,
+   "start_time": 64.067,
+   "end_time": 67.333,
+   "first_frame": 1922,
+   "frames": 98,
+   "anchor": "Then I look at my reflection",
+   "environment": "bus",
+   "camera": "OTS:mc+x5:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 32,
+   "start_time": 67.333,
+   "end_time": 69.033,
+   "first_frame": 2020,
+   "frames": 51,
+   "anchor": "and my stomach drops",
+   "environment": "bus",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "bass_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 33,
+   "start_time": 69.033,
+   "end_time": 70.533,
+   "first_frame": 2071,
+   "frames": 45,
+   "anchor": "Every head has a number",
+   "environment": "bus",
+   "camera": "W:mc:panl",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "lady": "290000",
+    "minus": "-310000",
+    "x0": "4200",
+    "x3": "-18000",
+    "x5": "56000",
+    "mc": "???"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "pop"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 34,
+   "start_time": 70.533,
+   "end_time": 71.6,
+   "first_frame": 2116,
+   "frames": 32,
+   "anchor": "except mine",
+   "environment": "bus",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "mc": "???"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "heartbeat"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 35,
+   "start_time": 71.6,
+   "end_time": 75.267,
+   "first_frame": 2148,
+   "frames": 110,
+   "anchor": "Above my head",
+   "environment": "bus",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "chin",
+     "expr": "doubt",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "mc": "???"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 36,
+   "start_time": 75.267,
+   "end_time": 76.3,
+   "first_frame": 2258,
+   "frames": 31,
+   "anchor": "pulsing, waiting",
+   "environment": "bus",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "mc": "???"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "heartbeat"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 37,
+   "start_time": 76.3,
+   "end_time": 77.3,
+   "first_frame": 2289,
+   "frames": 30,
+   "anchor": "Remember that",
+   "environment": "bus",
+   "camera": "-",
+   "insert": "question",
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.15,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "lady": {
+     "x": -1.65,
+     "z": -0.85,
+     "action": "sit_knit",
+     "expr": "warm",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 1.45,
+     "z": -0.55,
+     "action": "raise",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x0": {
+     "x": -2.65,
+     "z": -0.85,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 2.45,
+     "z": -0.85,
+     "action": "sit_phone",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x5": {
+     "x": 0.55,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "bass_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  }
+ ]
+}

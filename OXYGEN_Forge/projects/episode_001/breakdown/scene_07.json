@@ -1,0 +1,970 @@
+{
+ "scene_id": "scene_07",
+ "title": "The escape",
+ "start_time": 380.0,
+ "end_time": 438.533,
+ "duration": 58.533,
+ "dialogue": [
+  {
+   "start": 380.0,
+   "end": 383.03,
+   "text": "We bolt through the back door. Rain."
+  },
+  {
+   "start": 383.03,
+   "end": 384.793,
+   "text": "Footsteps right behind us."
+  },
+  {
+   "start": 384.793,
+   "end": 386.925,
+   "text": "We need a ride, fast."
+  },
+  {
+   "start": 386.925,
+   "end": 389.064,
+   "text": "I scan every cab."
+  },
+  {
+   "start": 389.064,
+   "end": 391.336,
+   "text": "Cab number one, plus fourteen million dollars."
+  },
+  {
+   "start": 391.336,
+   "end": 393.494,
+   "text": "He can't be bought. Skip."
+  },
+  {
+   "start": 393.494,
+   "end": 396.448,
+   "text": "Cab number two, minus sixty thousand."
+  },
+  {
+   "start": 396.448,
+   "end": 399.37,
+   "text": "Tired eyes, empty wallet. Desperate people say yes."
+  },
+  {
+   "start": 399.37,
+   "end": 403.373,
+   "text": "And right then, I learn rule four the"
+  },
+  {
+   "start": 403.373,
+   "end": 406.836,
+   "text": "hard way: every time I focus on a"
+  },
+  {
+   "start": 406.836,
+   "end": 408.567,
+   "text": "number, it costs me."
+  },
+  {
+   "start": 408.567,
+   "end": 411.597,
+   "text": "A warm drop runs down my lip."
+  },
+  {
+   "start": 411.597,
+   "end": 413.133,
+   "text": "Blood from my nose."
+  },
+  {
+   "start": 413.133,
+   "end": 416.791,
+   "text": "I wipe it, slap five hundred dollars on"
+  },
+  {
+   "start": 416.791,
+   "end": 418.955,
+   "text": "the dashboard and yell, \"Drive!\""
+  },
+  {
+   "start": 418.955,
+   "end": 422.418,
+   "text": "In the back seat, Maya stares at me."
+  },
+  {
+   "start": 422.418,
+   "end": 425.186,
+   "text": "\"You can see our numbers?\" I nod."
+  },
+  {
+   "start": 425.186,
+   "end": 427.966,
+   "text": "Then she looks out the rear window."
+  },
+  {
+   "start": 427.966,
+   "end": 430.882,
+   "text": "Voss isn't chasing us anymore."
+  },
+  {
+   "start": 430.882,
+   "end": 434.104,
+   "text": "He's just standing in the street, staring right"
+  },
+  {
+   "start": 434.104,
+   "end": 437.567,
+   "text": "at me, like he knows exactly what I"
+  },
+  {
+   "start": 437.567,
+   "end": 438.37,
+   "text": "am."
+  }
+ ],
+ "music": "chase",
+ "ambience": "rain",
+ "environments": [
+  "alley",
+  "street_night",
+  "taxi"
+ ],
+ "characters": [
+  "driver",
+  "maya",
+  "mc",
+  "voss",
+  "x3"
+ ],
+ "shots": [
+  {
+   "shot_id": 168,
+   "start_time": 380.0,
+   "end_time": 382.533,
+   "first_frame": 11400,
+   "frames": 76,
+   "anchor": "We bolt through",
+   "environment": "alley",
+   "camera": "W:mc:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": -2.6,
+     "action": "run",
+     "expr": "determined",
+     "turn": 0.15,
+     "vx": 0.0,
+     "vz": 1.3
+    },
+    "maya": {
+     "x": 0.45,
+     "z": -3.0,
+     "action": "run",
+     "expr": "fear",
+     "turn": 0.15,
+     "vx": 0.0,
+     "vz": 1.3
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "door",
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 169,
+   "start_time": 382.533,
+   "end_time": 383.033,
+   "first_frame": 11476,
+   "frames": 15,
+   "anchor": "Rain",
+   "environment": "alley",
+   "camera": "HI:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.2,
+     "action": "run",
+     "expr": "determined",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.15
+    },
+    "maya": {
+     "x": 0.45,
+     "z": -0.2,
+     "action": "run",
+     "expr": "fear",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.15
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "thunder"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 170,
+   "start_time": 383.033,
+   "end_time": 384.933,
+   "first_frame": 11491,
+   "frames": 57,
+   "anchor": "Footsteps right behind",
+   "environment": "alley",
+   "camera": "F:maya:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.45,
+     "z": 0.5,
+     "action": "run",
+     "expr": "fear",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.45,
+     "z": 0.2,
+     "action": "run",
+     "expr": "fear",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "voss": {
+     "x": 0.0,
+     "z": -6.0,
+     "action": "walk",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.5
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "footsteps"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 171,
+   "start_time": 384.933,
+   "end_time": 386.933,
+   "first_frame": 11548,
+   "frames": 60,
+   "anchor": "We need a ride",
+   "environment": "alley",
+   "camera": "M:mc:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.3,
+     "z": 0.5,
+     "action": "run",
+     "expr": "determined",
+     "turn": 0.85,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.7,
+     "z": 0.2,
+     "action": "run",
+     "expr": "fear",
+     "turn": 0.85,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "siren"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 172,
+   "start_time": 386.933,
+   "end_time": 389.267,
+   "first_frame": 11608,
+   "frames": 70,
+   "anchor": "I scan every cab",
+   "environment": "street_night",
+   "camera": "W:mc:panr",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 1.4,
+     "action": "point",
+     "expr": "determined",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.5,
+     "z": 1.6,
+     "action": "stand",
+     "expr": "fear",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "scan"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 173,
+   "start_time": 389.267,
+   "end_time": 391.6,
+   "first_frame": 11678,
+   "frames": 70,
+   "anchor": "Cab number one",
+   "environment": "street_night",
+   "camera": "F:cab1:push",
+   "insert": null,
+   "characters": {
+    "driver": {
+     "x": -3.75,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "driver": "14000000"
+   },
+   "on_screen_text": "CAB #1",
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 174,
+   "start_time": 391.6,
+   "end_time": 392.9,
+   "first_frame": 11748,
+   "frames": 39,
+   "anchor": "He can't be bought",
+   "environment": "street_night",
+   "camera": "M:driver:push",
+   "insert": null,
+   "characters": {
+    "driver": {
+     "x": -3.75,
+     "z": -0.3,
+     "action": "cross",
+     "expr": "calm",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "driver": "14000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 175,
+   "start_time": 392.9,
+   "end_time": 393.667,
+   "first_frame": 11787,
+   "frames": 23,
+   "anchor": "Skip",
+   "environment": "street_night",
+   "camera": "C:mc:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.6,
+     "z": 1.4,
+     "action": "shrug",
+     "expr": "calm",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 176,
+   "start_time": 393.667,
+   "end_time": 396.433,
+   "first_frame": 11810,
+   "frames": 83,
+   "anchor": "Cab number two",
+   "environment": "street_night",
+   "camera": "F:cab2:push",
+   "insert": null,
+   "characters": {
+    "x3": {
+     "x": 2.45,
+     "z": -0.3,
+     "action": "phone",
+     "expr": "tired",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "x3": "-60000"
+   },
+   "on_screen_text": "CAB #2",
+   "sfx": [
+    "trombone"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 177,
+   "start_time": 396.433,
+   "end_time": 397.9,
+   "first_frame": 11893,
+   "frames": 44,
+   "anchor": "Tired eyes",
+   "environment": "street_night",
+   "camera": "C:x3:push",
+   "insert": null,
+   "characters": {
+    "x3": {
+     "x": 2.45,
+     "z": -0.3,
+     "action": "stand",
+     "expr": "tired",
+     "turn": -0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "x3": "-60000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 178,
+   "start_time": 397.9,
+   "end_time": 399.467,
+   "first_frame": 11937,
+   "frames": 47,
+   "anchor": "Desperate people",
+   "environment": "street_night",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.2,
+     "z": 1.2,
+     "action": "chin",
+     "expr": "determined",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 179,
+   "start_time": 399.467,
+   "end_time": 404.367,
+   "first_frame": 11984,
+   "frames": 147,
+   "anchor": "And right then",
+   "environment": "street_night",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.2,
+     "z": 1.2,
+     "action": "stand",
+     "expr": "pain",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "heartbeat"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 180,
+   "start_time": 404.367,
+   "end_time": 408.567,
+   "first_frame": 12131,
+   "frames": 126,
+   "anchor": "every time I focus",
+   "environment": "street_night",
+   "camera": "-",
+   "insert": "rules4",
+   "characters": {
+    "mc": {
+     "x": -0.2,
+     "z": 1.2,
+     "action": "stand",
+     "expr": "pain",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "ding"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 181,
+   "start_time": 408.567,
+   "end_time": 413.367,
+   "first_frame": 12257,
+   "frames": 144,
+   "anchor": "A warm drop",
+   "environment": "street_night",
+   "camera": "X:mc:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.2,
+     "z": 1.2,
+     "action": "stand",
+     "expr": "pain",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "drip",
+    "heartbeat"
+   ],
+   "speaker": null,
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 182,
+   "start_time": 413.367,
+   "end_time": 414.133,
+   "first_frame": 12401,
+   "frames": 23,
+   "anchor": "I wipe it",
+   "environment": "street_night",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.2,
+     "z": 1.2,
+     "action": "wipe",
+     "expr": "pain",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 183,
+   "start_time": 414.133,
+   "end_time": 418.667,
+   "first_frame": 12424,
+   "frames": 136,
+   "anchor": "slap five hundred",
+   "environment": "street_night",
+   "camera": "-",
+   "insert": "cash500",
+   "characters": {
+    "mc": {
+     "x": -0.2,
+     "z": 1.2,
+     "action": "wipe",
+     "expr": "pain",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "slap",
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 184,
+   "start_time": 418.667,
+   "end_time": 419.067,
+   "first_frame": 12560,
+   "frames": 12,
+   "anchor": "\"Drive",
+   "environment": "taxi",
+   "camera": "C:mc:shake",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.15,
+     "action": "sit_point",
+     "expr": "angry",
+     "turn": 0.1,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "tires"
+   ],
+   "speaker": "mc",
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 185,
+   "start_time": 419.067,
+   "end_time": 422.433,
+   "first_frame": 12572,
+   "frames": 101,
+   "anchor": "In the back seat",
+   "environment": "taxi",
+   "camera": "TWO:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.15,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.6,
+     "z": -0.15,
+     "action": "sit",
+     "expr": "fear",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 186,
+   "start_time": 422.433,
+   "end_time": 424.433,
+   "first_frame": 12673,
+   "frames": 60,
+   "anchor": "\"You can see",
+   "environment": "taxi",
+   "camera": "C:maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.15,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.6,
+     "z": -0.15,
+     "action": "sit_talk",
+     "expr": "surprised",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 187,
+   "start_time": 424.433,
+   "end_time": 425.333,
+   "first_frame": 12733,
+   "frames": 27,
+   "anchor": "I nod",
+   "environment": "taxi",
+   "camera": "C:mc:tiltd",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.15,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.6,
+     "z": -0.15,
+     "action": "sit_talk",
+     "expr": "surprised",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": "nose",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 188,
+   "start_time": 425.333,
+   "end_time": 428.133,
+   "first_frame": 12760,
+   "frames": 84,
+   "anchor": "Then she looks out",
+   "environment": "taxi",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": -0.55,
+     "z": -0.15,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 0.6,
+     "z": -0.15,
+     "action": "sit",
+     "expr": "fear",
+     "turn": 0.85,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 189,
+   "start_time": 428.133,
+   "end_time": 431.1,
+   "first_frame": 12844,
+   "frames": 89,
+   "anchor": "Voss isn't chasing",
+   "environment": "street_night",
+   "camera": "W:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -0.8,
+     "action": "stand",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "low_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 190,
+   "start_time": 431.1,
+   "end_time": 433.167,
+   "first_frame": 12933,
+   "frames": 62,
+   "anchor": "He's just standing",
+   "environment": "street_night",
+   "camera": "F:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -0.8,
+     "action": "stand",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 191,
+   "start_time": 433.167,
+   "end_time": 434.8,
+   "first_frame": 12995,
+   "frames": 49,
+   "anchor": "staring right at me",
+   "environment": "street_night",
+   "camera": "C:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -0.8,
+     "action": "stand",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": "90700000000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "sting"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 192,
+   "start_time": 434.8,
+   "end_time": 438.533,
+   "first_frame": 13044,
+   "frames": 112,
+   "anchor": "like he knows",
+   "environment": "street_night",
+   "camera": "X:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -0.8,
+     "action": "stand",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "bass_hit"
+   ],
+   "speaker": null,
+   "effect": "red",
+   "transition": "cut"
+  }
+ ]
+}

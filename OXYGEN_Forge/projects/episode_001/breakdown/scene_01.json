@@ -1,0 +1,606 @@
+{
+ "scene_id": "scene_01",
+ "title": "Cold open",
+ "start_time": 0.0,
+ "end_time": 22.467,
+ "duration": 22.467,
+ "dialogue": [
+  {
+   "start": 0.0,
+   "end": 1.339,
+   "text": "This is Maya."
+  },
+  {
+   "start": 1.339,
+   "end": 4.566,
+   "text": "She makes minimum wage plus tips pouring coffee"
+  },
+  {
+   "start": 4.566,
+   "end": 7.887,
+   "text": "in a tiny corner cafe, and she is"
+  },
+  {
+   "start": 7.887,
+   "end": 10.569,
+   "text": "worth four point eight billion dollars."
+  },
+  {
+   "start": 10.569,
+   "end": 12.176,
+   "text": "Four point eight billion."
+  },
+  {
+   "start": 12.176,
+   "end": 15.358,
+   "text": "So why is a billionaire handing me a"
+  },
+  {
+   "start": 15.358,
+   "end": 15.774,
+   "text": "latte?"
+  },
+  {
+   "start": 15.774,
+   "end": 19.094,
+   "text": "Thirty minutes ago, I didn't even know I"
+  },
+  {
+   "start": 19.094,
+   "end": 22.461,
+   "text": "could see this. Let me back up."
+  }
+ ],
+ "music": "tension",
+ "ambience": "cafe",
+ "environments": [
+  "bedroom",
+  "cafe"
+ ],
+ "characters": [
+  "maya",
+  "mc",
+  "x1",
+  "x2"
+ ],
+ "shots": [
+  {
+   "shot_id": 0,
+   "start_time": 0.0,
+   "end_time": 1.6,
+   "first_frame": 0,
+   "frames": 48,
+   "anchor": "This is Maya",
+   "environment": "cafe",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "hold",
+     "expr": "warm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.15,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "shock",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "cup"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 1,
+   "start_time": 1.6,
+   "end_time": 4.567,
+   "first_frame": 48,
+   "frames": 89,
+   "anchor": "She makes minimum wage",
+   "environment": "cafe",
+   "camera": "F:maya+mc:panr",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "offer",
+     "expr": "warm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 2,
+   "start_time": 4.567,
+   "end_time": 7.067,
+   "first_frame": 137,
+   "frames": 75,
+   "anchor": "in a tiny corner cafe",
+   "environment": "cafe",
+   "camera": "W:maya:pull",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "offer",
+     "expr": "warm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 3,
+   "start_time": 7.067,
+   "end_time": 8.267,
+   "first_frame": 212,
+   "frames": 36,
+   "anchor": "and she is worth",
+   "environment": "cafe",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "hold",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 4,
+   "start_time": 8.267,
+   "end_time": 10.733,
+   "first_frame": 248,
+   "frames": 74,
+   "anchor": "four point eight billion dollars",
+   "environment": "cafe",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "hold",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "maya": "4812000000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "record_scratch",
+    "bass_hit"
+   ],
+   "speaker": null,
+   "effect": "flash",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 5,
+   "start_time": 10.733,
+   "end_time": 12.3,
+   "first_frame": 322,
+   "frames": 47,
+   "anchor": "Four point eight billion",
+   "environment": "cafe",
+   "camera": "X:mc:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "hold",
+     "expr": "calm",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 6,
+   "start_time": 12.3,
+   "end_time": 15.367,
+   "first_frame": 369,
+   "frames": 92,
+   "anchor": "So why is a billionaire",
+   "environment": "cafe",
+   "camera": "OTS:maya+mc:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "offer",
+     "expr": "warm",
+     "turn": -0.35,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "shock",
+     "expr": "shock",
+     "turn": 0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "maya": "4812000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 7,
+   "start_time": 15.367,
+   "end_time": 15.767,
+   "first_frame": 461,
+   "frames": 12,
+   "anchor": "latte",
+   "environment": "cafe",
+   "camera": "M:maya+mc:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "offer",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -0.95,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "shock",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "maya": "4812000000"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": "freeze",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 8,
+   "start_time": 15.767,
+   "end_time": 20.767,
+   "first_frame": 473,
+   "frames": 150,
+   "anchor": "Thirty minutes ago",
+   "environment": "cafe",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.0,
+     "z": -1.25,
+     "action": "offer",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -0.95,
+     "z": 0.25,
+     "action": "shrug",
+     "expr": "doubt",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -2.35,
+     "z": 1.0,
+     "action": "sit",
+     "expr": "calm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x2": {
+     "x": 2.45,
+     "z": 0.4,
+     "action": "sit",
+     "expr": "calm",
+     "turn": -0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "30 MINUTES EARLIER",
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": "flashback",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 9,
+   "start_time": 20.767,
+   "end_time": 22.467,
+   "first_frame": 623,
+   "frames": 51,
+   "anchor": "Let me back up",
+   "environment": "bedroom",
+   "camera": "F:mc:pull",
+   "insert": null,
+   "characters": {
+    "mc": {
+     "x": 0.0,
+     "z": 0.4,
+     "action": "point",
+     "expr": "smirk",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "rewind"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  }
+ ]
+}

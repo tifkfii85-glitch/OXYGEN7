@@ -1,0 +1,1562 @@
+{
+ "scene_id": "scene_06",
+ "title": "Maya's secret and the villain",
+ "start_time": 289.067,
+ "end_time": 380.0,
+ "duration": 90.933,
+ "dialogue": [
+  {
+   "start": 292.753,
+   "end": 296.505,
+   "text": "Then somebody knocks on the glass, a man"
+  },
+  {
+   "start": 296.505,
+   "end": 298.024,
+   "text": "in a torn coat."
+  },
+  {
+   "start": 298.024,
+   "end": 302.2,
+   "text": "His number, plus eleven dollars. Maya doesn't hesitate."
+  },
+  {
+   "start": 302.2,
+   "end": 305.891,
+   "text": "She hands him soup and a sandwich."
+  },
+  {
+   "start": 305.891,
+   "end": 309.17,
+   "text": "The richest woman in the country, feeding a"
+  },
+  {
+   "start": 309.17,
+   "end": 310.861,
+   "text": "man with eleven dollars."
+  },
+  {
+   "start": 310.861,
+   "end": 314.799,
+   "text": "My dad used to say, \"Money is a"
+  },
+  {
+   "start": 314.799,
+   "end": 318.082,
+   "text": "tool. Don't let it become a personality.\""
+  },
+  {
+   "start": 318.082,
+   "end": 321.261,
+   "text": "And then she tells me everything."
+  },
+  {
+   "start": 321.261,
+   "end": 323.764,
+   "text": "\"My father built Calder Industries."
+  },
+  {
+   "start": 323.764,
+   "end": 326.995,
+   "text": "When he died, a man named Voss took"
+  },
+  {
+   "start": 326.995,
+   "end": 327.464,
+   "text": "control."
+  },
+  {
+   "start": 327.464,
+   "end": 331.216,
+   "text": "The money is mine, but it's frozen until"
+  },
+  {
+   "start": 331.216,
+   "end": 334.381,
+   "text": "the shareholder vote tomorrow at nine AM."
+  },
+  {
+   "start": 334.381,
+   "end": 336.376,
+   "text": "And Voss is desperate."
+  },
+  {
+   "start": 336.376,
+   "end": 339.19100000000003,
+   "text": "His empire is drowning in debt."
+  },
+  {
+   "start": 339.19100000000003,
+   "end": 342.51,
+   "text": "If he doesn't control Calder's cash by then,"
+  },
+  {
+   "start": 342.51,
+   "end": 346.696,
+   "text": "the banks take everything, and a drowning man"
+  },
+  {
+   "start": 346.696,
+   "end": 349.51,
+   "text": "is the most dangerous man alive.\""
+  },
+  {
+   "start": 349.51,
+   "end": 351.856,
+   "text": "Then the door chime rings."
+  },
+  {
+   "start": 351.856,
+   "end": 355.608,
+   "text": "A man in a long coat steps inside,"
+  },
+  {
+   "start": 355.608,
+   "end": 358.892,
+   "text": "and above his head, ninety-one billion dollars."
+  },
+  {
+   "start": 358.892,
+   "end": 362.569,
+   "text": "But the number is dropping, ninety point nine,"
+  },
+  {
+   "start": 362.569,
+   "end": 363.466,
+   "text": "ninety point eight."
+  },
+  {
+   "start": 363.466,
+   "end": 367.384,
+   "text": "And right behind him, a familiar face, Mr."
+  },
+  {
+   "start": 367.384,
+   "end": 369.177,
+   "text": "Minus Three Ten."
+  },
+  {
+   "start": 369.177,
+   "end": 372.867,
+   "text": "His number just jumped fifty thousand dollars."
+  },
+  {
+   "start": 372.867,
+   "end": 376.247,
+   "text": "Apparently, that's exactly what it costs to sell"
+  },
+  {
+   "start": 376.247,
+   "end": 380.0,
+   "text": "out a billionaire. Maya whispers one word, \"Voss.\""
+  }
+ ],
+ "music": "mystery",
+ "ambience": "rain",
+ "environments": [
+  "cafe_night",
+  "tower"
+ ],
+ "characters": [
+  "father",
+  "maya",
+  "mc",
+  "minus",
+  "stranger",
+  "voss",
+  "x1",
+  "x3",
+  "x8"
+ ],
+ "shots": [
+  {
+   "shot_id": 133,
+   "start_time": 289.067,
+   "end_time": 290.0,
+   "first_frame": 8672,
+   "frames": 28,
+   "anchor": "Closing time",
+   "environment": "cafe_night",
+   "camera": "W:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 2.6,
+     "z": -0.2,
+     "action": "walk",
+     "expr": "calm",
+     "turn": 0.7,
+     "vx": 0.25,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -0.6,
+     "z": 0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "CLOSING TIME",
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 134,
+   "start_time": 290.0,
+   "end_time": 292.767,
+   "first_frame": 8700,
+   "frames": 83,
+   "anchor": "Maya locks the door",
+   "environment": "cafe_night",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 2.7,
+     "z": -1.6,
+     "action": "offer",
+     "expr": "determined",
+     "turn": 0.8,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -0.6,
+     "z": 0.4,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "lock"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 135,
+   "start_time": 292.767,
+   "end_time": 296.2,
+   "first_frame": 8783,
+   "frames": 103,
+   "anchor": "Then somebody knocks",
+   "environment": "cafe_night",
+   "camera": "C:mc:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 2.7,
+     "z": -1.6,
+     "action": "offer",
+     "expr": "determined",
+     "turn": 0.8,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -0.6,
+     "z": 0.4,
+     "action": "stand",
+     "expr": "surprised",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "knock"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 136,
+   "start_time": 296.2,
+   "end_time": 298.2,
+   "first_frame": 8886,
+   "frames": 60,
+   "anchor": "a man in a torn",
+   "environment": "cafe_night",
+   "camera": "F:stranger:push",
+   "insert": null,
+   "characters": {
+    "stranger": {
+     "x": 2.75,
+     "z": -1.7,
+     "action": "stand",
+     "expr": "sad",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 1.6,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "warm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "door"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 137,
+   "start_time": 298.2,
+   "end_time": 300.467,
+   "first_frame": 8946,
+   "frames": 68,
+   "anchor": "His number",
+   "environment": "cafe_night",
+   "camera": "C:stranger:push",
+   "insert": null,
+   "characters": {
+    "stranger": {
+     "x": 2.75,
+     "z": -1.7,
+     "action": "stand",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 1.6,
+     "z": -0.7,
+     "action": "stand",
+     "expr": "warm",
+     "turn": 0.65,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "stranger": "11"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "coin"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 138,
+   "start_time": 300.467,
+   "end_time": 302.3,
+   "first_frame": 9014,
+   "frames": 55,
+   "anchor": "Maya doesn't hesitate",
+   "environment": "cafe_night",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "stranger": {
+     "x": 2.75,
+     "z": -1.7,
+     "action": "stand",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 1.6,
+     "z": -0.7,
+     "action": "talk",
+     "expr": "warm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 139,
+   "start_time": 302.3,
+   "end_time": 305.9,
+   "first_frame": 9069,
+   "frames": 108,
+   "anchor": "She hands him soup",
+   "environment": "cafe_night",
+   "camera": "-",
+   "insert": "soup",
+   "characters": {
+    "stranger": {
+     "x": 2.75,
+     "z": -1.7,
+     "action": "stand",
+     "expr": "tired",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 1.6,
+     "z": -0.7,
+     "action": "talk",
+     "expr": "warm",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "slide"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 140,
+   "start_time": 305.9,
+   "end_time": 308.7,
+   "first_frame": 9177,
+   "frames": 84,
+   "anchor": "The richest woman",
+   "environment": "cafe_night",
+   "camera": "TWO:maya+stranger:push",
+   "insert": null,
+   "characters": {
+    "stranger": {
+     "x": 2.7,
+     "z": -1.4,
+     "action": "hold",
+     "expr": "happy",
+     "turn": -0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 1.75,
+     "z": -1.0,
+     "action": "offer",
+     "expr": "warm",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "maya": "4812000000",
+    "stranger": "11"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 141,
+   "start_time": 308.7,
+   "end_time": 311.033,
+   "first_frame": 9261,
+   "frames": 70,
+   "anchor": "feeding a man",
+   "environment": "cafe_night",
+   "camera": "M:stranger:push",
+   "insert": null,
+   "characters": {
+    "stranger": {
+     "x": 2.7,
+     "z": -1.4,
+     "action": "hold",
+     "expr": "joy",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "maya": {
+     "x": 1.75,
+     "z": -1.0,
+     "action": "offer",
+     "expr": "warm",
+     "turn": 0.6,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "stranger": "11"
+   },
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 142,
+   "start_time": 311.033,
+   "end_time": 313.333,
+   "first_frame": 9331,
+   "frames": 69,
+   "anchor": "My dad used to say",
+   "environment": "cafe_night",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "chin",
+     "expr": "warm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 143,
+   "start_time": 313.333,
+   "end_time": 315.6,
+   "first_frame": 9400,
+   "frames": 68,
+   "anchor": "\"Money is a tool",
+   "environment": "cafe_night",
+   "camera": "-",
+   "insert": "quote",
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "chin",
+     "expr": "warm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "father",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 144,
+   "start_time": 315.6,
+   "end_time": 318.067,
+   "first_frame": 9468,
+   "frames": 74,
+   "anchor": "Don't let it become",
+   "environment": "tower",
+   "camera": "F:father+x8:push",
+   "insert": null,
+   "characters": {
+    "father": {
+     "x": -0.3,
+     "z": -0.2,
+     "action": "talk",
+     "expr": "warm",
+     "turn": 0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x8": {
+     "x": 0.65,
+     "z": 0.2,
+     "action": "stand",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "father",
+   "effect": "flashback",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 145,
+   "start_time": 318.067,
+   "end_time": 321.5,
+   "first_frame": 9542,
+   "frames": 103,
+   "anchor": "And then she tells",
+   "environment": "cafe_night",
+   "camera": "TWO:mc+maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 146,
+   "start_time": 321.5,
+   "end_time": 323.967,
+   "first_frame": 9645,
+   "frames": 74,
+   "anchor": "\"My father built",
+   "environment": "tower",
+   "camera": "W:father:pull",
+   "insert": null,
+   "characters": {
+    "father": {
+     "x": 0.0,
+     "z": -1.6,
+     "action": "talk",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -1.6,
+     "z": -1.2,
+     "action": "clap",
+     "expr": "happy",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 1.6,
+     "z": -1.2,
+     "action": "clap",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "CALDER INDUSTRIES",
+   "sfx": [
+    "whoosh"
+   ],
+   "speaker": "maya",
+   "effect": "flashback",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 147,
+   "start_time": 323.967,
+   "end_time": 325.0,
+   "first_frame": 9719,
+   "frames": 31,
+   "anchor": "When he died",
+   "environment": "tower",
+   "camera": "-",
+   "insert": "memorial",
+   "characters": {
+    "father": {
+     "x": 0.0,
+     "z": -1.6,
+     "action": "talk",
+     "expr": "happy",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x1": {
+     "x": -1.6,
+     "z": -1.2,
+     "action": "clap",
+     "expr": "happy",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "x3": {
+     "x": 1.6,
+     "z": -1.2,
+     "action": "clap",
+     "expr": "happy",
+     "turn": -0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": "flashback",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 148,
+   "start_time": 325.0,
+   "end_time": 327.467,
+   "first_frame": 9750,
+   "frames": 74,
+   "anchor": "a man named Voss took",
+   "environment": "tower",
+   "camera": "LOW:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 0.0,
+     "z": -0.4,
+     "action": "cross",
+     "expr": "evil",
+     "turn": 0.0,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": "VOSS",
+   "sfx": [
+    "tension_hit"
+   ],
+   "speaker": null,
+   "effect": "flashback",
+   "transition": "cut"
+  },
+  {
+   "shot_id": 149,
+   "start_time": 327.467,
+   "end_time": 329.2,
+   "first_frame": 9824,
+   "frames": 52,
+   "anchor": "The money is mine",
+   "environment": "cafe_night",
+   "camera": "C:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "talk",
+     "expr": "determined",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 150,
+   "start_time": 329.2,
+   "end_time": 334.567,
+   "first_frame": 9876,
+   "frames": 161,
+   "anchor": "but it's frozen",
+   "environment": "cafe_night",
+   "camera": "-",
+   "insert": "frozen",
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "talk",
+     "expr": "determined",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "freeze_ice"
+   ],
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 151,
+   "start_time": 334.567,
+   "end_time": 336.367,
+   "first_frame": 10037,
+   "frames": 54,
+   "anchor": "And Voss is desperate",
+   "environment": "cafe_night",
+   "camera": "M:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "talk",
+     "expr": "fear",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 152,
+   "start_time": 336.367,
+   "end_time": 339.2,
+   "first_frame": 10091,
+   "frames": 85,
+   "anchor": "His empire is drowning",
+   "environment": "cafe_night",
+   "camera": "-",
+   "insert": "debt",
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "talk",
+     "expr": "fear",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "low_hit"
+   ],
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 153,
+   "start_time": 339.2,
+   "end_time": 342.733,
+   "first_frame": 10176,
+   "frames": 106,
+   "anchor": "If he doesn't control",
+   "environment": "cafe_night",
+   "camera": "OTS:maya+mc:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "talk",
+     "expr": "determined",
+     "turn": -0.45,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 154,
+   "start_time": 342.733,
+   "end_time": 344.933,
+   "first_frame": 10282,
+   "frames": 66,
+   "anchor": "the banks take everything",
+   "environment": "cafe_night",
+   "camera": "C:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "shrug",
+     "expr": "sad",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 155,
+   "start_time": 344.933,
+   "end_time": 349.5,
+   "first_frame": 10348,
+   "frames": 137,
+   "anchor": "and a drowning man",
+   "environment": "cafe_night",
+   "camera": "X:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "stand",
+     "expr": "fear",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "low_hit"
+   ],
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 156,
+   "start_time": 349.5,
+   "end_time": 351.867,
+   "first_frame": 10485,
+   "frames": 71,
+   "anchor": "Then the door chime",
+   "environment": "cafe_night",
+   "camera": "C:mc:shake",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "stand",
+     "expr": "fear",
+     "turn": -0.15,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "shock",
+     "turn": 0.85,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "chime"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 157,
+   "start_time": 351.867,
+   "end_time": 355.6,
+   "first_frame": 10556,
+   "frames": 112,
+   "anchor": "A man in a long coat",
+   "environment": "cafe_night",
+   "camera": "F:voss:tiltu",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 2.55,
+     "z": -1.5,
+     "action": "walk",
+     "expr": "evil",
+     "turn": -0.55,
+     "vx": -0.12,
+     "vz": 0.08
+    },
+    "minus": {
+     "x": 3.4,
+     "z": -2.0,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "door",
+    "low_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 158,
+   "start_time": 355.6,
+   "end_time": 358.9,
+   "first_frame": 10668,
+   "frames": 99,
+   "anchor": "and above his head",
+   "environment": "cafe_night",
+   "camera": "M:voss:tiltu",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 2.2,
+     "z": -1.25,
+     "action": "stand",
+     "expr": "evil",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 3.3,
+     "z": -1.95,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": "91000000000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "bass_hit"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 159,
+   "start_time": 358.9,
+   "end_time": 361.0,
+   "first_frame": 10767,
+   "frames": 63,
+   "anchor": "But the number is dropping",
+   "environment": "cafe_night",
+   "camera": "C:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 2.2,
+     "z": -1.25,
+     "action": "stand",
+     "expr": "evil",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 3.3,
+     "z": -1.95,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": [
+     "91000000000",
+     "90900000000"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "tick"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 160,
+   "start_time": 361.0,
+   "end_time": 363.633,
+   "first_frame": 10830,
+   "frames": 79,
+   "anchor": "ninety point nine",
+   "environment": "cafe_night",
+   "camera": "X:voss:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 2.2,
+     "z": -1.25,
+     "action": "stand",
+     "expr": "evil",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 3.3,
+     "z": -1.95,
+     "action": "stand",
+     "expr": "calm",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "voss": [
+     "90900000000",
+     "90800000000"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "tick"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 161,
+   "start_time": 363.633,
+   "end_time": 366.533,
+   "first_frame": 10909,
+   "frames": 87,
+   "anchor": "And right behind him",
+   "environment": "cafe_night",
+   "camera": "F:voss+minus:panr",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 1.9,
+     "z": -1.2,
+     "action": "cross",
+     "expr": "evil",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 3.0,
+     "z": -1.5,
+     "action": "stand",
+     "expr": "smirk",
+     "turn": -0.3,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 162,
+   "start_time": 366.533,
+   "end_time": 369.4,
+   "first_frame": 10996,
+   "frames": 86,
+   "anchor": "Mr. Minus Three Ten",
+   "environment": "cafe_night",
+   "camera": "M:minus:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 1.9,
+     "z": -1.2,
+     "action": "cross",
+     "expr": "evil",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 3.0,
+     "z": -1.5,
+     "action": "hips",
+     "expr": "smirk",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "minus": "-310000"
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "sting"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 163,
+   "start_time": 369.4,
+   "end_time": 373.033,
+   "first_frame": 11082,
+   "frames": 109,
+   "anchor": "His number just jumped",
+   "environment": "cafe_night",
+   "camera": "C:minus:tiltu",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 1.9,
+     "z": -1.2,
+     "action": "cross",
+     "expr": "evil",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 3.0,
+     "z": -1.5,
+     "action": "hips",
+     "expr": "smirk",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": {
+    "minus": [
+     "-310000",
+     "-260000"
+    ]
+   },
+   "on_screen_text": null,
+   "sfx": [
+    "cash"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 164,
+   "start_time": 373.033,
+   "end_time": 375.667,
+   "first_frame": 11191,
+   "frames": 79,
+   "anchor": "Apparently",
+   "environment": "cafe_night",
+   "camera": "M:mc:push",
+   "insert": null,
+   "characters": {
+    "voss": {
+     "x": 1.9,
+     "z": -1.2,
+     "action": "cross",
+     "expr": "evil",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 3.0,
+     "z": -1.5,
+     "action": "hips",
+     "expr": "smirk",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "cross",
+     "expr": "angry",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 165,
+   "start_time": 375.667,
+   "end_time": 377.767,
+   "first_frame": 11270,
+   "frames": 63,
+   "anchor": "to sell out a billionaire",
+   "environment": "cafe_night",
+   "camera": "-",
+   "insert": "bribe",
+   "characters": {
+    "voss": {
+     "x": 1.9,
+     "z": -1.2,
+     "action": "cross",
+     "expr": "evil",
+     "turn": -0.2,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "minus": {
+     "x": 3.0,
+     "z": -1.5,
+     "action": "hips",
+     "expr": "smirk",
+     "turn": -0.25,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "cross",
+     "expr": "angry",
+     "turn": 0.7,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "paper"
+   ],
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 166,
+   "start_time": 377.767,
+   "end_time": 379.467,
+   "first_frame": 11333,
+   "frames": 51,
+   "anchor": "Maya whispers",
+   "environment": "cafe_night",
+   "camera": "C:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "cover",
+     "expr": "fear",
+     "turn": 0.5,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": null,
+   "speaker": null,
+   "effect": null,
+   "transition": "cut"
+  },
+  {
+   "shot_id": 167,
+   "start_time": 379.467,
+   "end_time": 380.0,
+   "first_frame": 11384,
+   "frames": 16,
+   "anchor": "\"Voss",
+   "environment": "cafe_night",
+   "camera": "X:maya:push",
+   "insert": null,
+   "characters": {
+    "maya": {
+     "x": 0.1,
+     "z": -0.05,
+     "action": "stand",
+     "expr": "fear",
+     "turn": 0.4,
+     "vx": 0.0,
+     "vz": 0.0
+    },
+    "mc": {
+     "x": -1.0,
+     "z": 0.25,
+     "action": "stand",
+     "expr": "calm",
+     "turn": 0.55,
+     "vx": 0.0,
+     "vz": 0.0
+    }
+   },
+   "net_worth": null,
+   "on_screen_text": null,
+   "sfx": [
+    "bass_hit"
+   ],
+   "speaker": "maya",
+   "effect": null,
+   "transition": "cut"
+  }
+ ]
+}

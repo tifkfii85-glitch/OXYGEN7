@@ -1,0 +1,70 @@
+name: render_production
+on:
+  workflow_dispatch:
+  push:
+    branches: ['forge/**']
+    paths: ['OXYGEN_Forge/.production-request']
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: OXYGEN_Forge
+env:
+  SEG: OXYGEN_Forge/work/episode_001/full/segments
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: {chunk: [0, 1, 2, 3, 4, 5, 6, 7]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libfontconfig1 fonts-dejavu-core fonts-noto-core
+          mkdir -p ~/.fonts && curl -fsSL -o ~/.fonts/Poppins-Bold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf && fc-cache -f
+          pip install -r requirements-production.txt
+      - run: python pipeline/produce.py --stage check
+      - uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.SEG }}
+          key: seg-${{ matrix.chunk }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: seg-${{ matrix.chunk }}-
+      - name: Render (resumes; stops itself before the job limit)
+        run: python pipeline/produce.py --stage render --chunk ${{ matrix.chunk }} --chunks 8 --budget 160
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ${{ env.SEG }}
+          key: seg-${{ matrix.chunk }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'segments-${{ matrix.chunk }}', path: '${{ env.SEG }}', overwrite: true}
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libegl-mesa0 libgl1-mesa-dri libfontconfig1
+          pip install -r requirements-production.txt
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'segments-*', merge-multiple: true, path: '${{ env.SEG }}'}
+      - run: |
+          for s in plan audio assemble validate; do python pipeline/produce.py --stage $s; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: episode_001-final-720p30
+          path: |
+            OXYGEN_Forge/work/episode_001/full/*.mp4
+            OXYGEN_Forge/work/episode_001/full/*.srt
+            OXYGEN_Forge/work/episode_001/full/validation.json
+            OXYGEN_Forge/work/episode_001/full/breakdown
