@@ -716,8 +716,8 @@
    "insert": null,
    "characters": {
     "mc": {
-     "x": -0.4,
-     "z": 1.2,
+     "x": 0.15,
+     "z": -3.9,
      "action": "back",
      "expr": "calm",
      "turn": 0.0,

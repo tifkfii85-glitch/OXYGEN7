@@ -2504,9 +2504,9 @@
      "vz": 0.0
     },
     "mc": {
-     "x": -2.3,
-     "z": -0.25,
-     "action": "point",
+     "x": -2.0,
+     "z": -0.9,
+     "action": "stand",
      "expr": "angry",
      "turn": 0.65,
      "vx": 0.0,
@@ -2604,9 +2604,9 @@
      "vz": 0.0
     },
     "mc": {
-     "x": -2.3,
-     "z": -0.25,
-     "action": "point",
+     "x": -2.0,
+     "z": -0.9,
+     "action": "stand",
      "expr": "angry",
      "turn": 0.65,
      "vx": 0.0,

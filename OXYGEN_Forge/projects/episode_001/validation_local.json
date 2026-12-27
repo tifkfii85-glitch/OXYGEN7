@@ -1,0 +1,17 @@
+{
+ "passed": true,
+ "errors": [],
+ "warnings": [],
+ "frames": 17030,
+ "seconds": 567.666667,
+ "voice_seconds": 562.6775,
+ "resolution": "1280x720",
+ "fps": "30/1",
+ "voice_offset_ms": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "shots": 269,
+ "size_bytes": 103285486
+}
