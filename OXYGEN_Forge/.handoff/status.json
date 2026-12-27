@@ -1,16 +1,38 @@
 {
- "status": "final_complete",
+ "project_status": "refinement pass complete; awaiting user review",
  "project": "episode_001",
- "scene": "scene_01",
- "quality": "preview",
- "fps": "12fps",
- "phase": "09_final_complete",
- "last_checkpoint": "09_final_complete",
- "frames_done": 251,
- "frames_total": 251,
- "last_completed_frame": 250,
+ "current_phase": "review",
+ "current_task": "user review of corrected video",
+ "completed_tasks": [
+  "full production render",
+  "visual refinement pass: 33 shots corrected, assembled, validated locally"
+ ],
+ "incomplete_tasks": [
+  "CI render of the refinement commit (not run)",
+  "optional: relax elbows-out rest pose (global rig change, needs near-full rerender; ask user first)"
+ ],
+ "files_being_modified": [],
+ "last_checkpoint": "all 269 shot segments current",
+ "current_video": "episode_001",
+ "current_scene": null,
+ "current_shot": null,
+ "timeline_position": "00:00-09:27.67",
+ "render_status": "complete",
+ "validation": "local PASSED: 17030 frames, 567.67s, 1280x720, 30fps",
+ "last_successful_frame": 17029,
  "next_frame": null,
- "next_task": "Review reports/contact.png and the MP4, then continue with the task in PROJECT_HANDOFF.md",
- "last_error": null,
- "updated": "2026-12-27 14:51 UTC"
+ "workflow_run": "52177606625 succeeded for 97b05f9 (before corrections)",
+ "next_exact_task": "Wait for user review; apply visible fixes in projects/episode_001/corrections.py",
+ "known_errors": [
+  "elbows-out rest pose",
+  "taxi seated legs float slightly",
+  "lip sync approximate"
+ ],
+ "do_not_delete": [
+  "any pre-existing repository file",
+  "OXYGEN_Forge/work/episode_001/full/segments (local checkpoints)"
+ ],
+ "required_commands": [
+  "python3 pipeline/produce.py --stage check|plan|render|audio|assemble|validate (from OXYGEN_Forge/)"
+ ]
 }

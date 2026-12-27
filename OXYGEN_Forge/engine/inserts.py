@@ -249,7 +249,7 @@ def draw_insert(cv, kind, t, dur):
     elif kind == "memorial":
         backdrop(cv, "#6E5A48", t)
         rrect(cv, 410, 80, 460, 540, 20, "#C9A24C", 10); rrect(cv, 445, 115, 390, 470, 8, "#E9DCC3", 6)
-        cv.save(); cv.translate(640, 640); cv.clipRect(skia.Rect.MakeLTRB(-195, -525, 195, -55))
+        cv.save(); cv.translate(640, 640); cv.clipRect(skia.Rect.MakeLTRB(-195, -525, 195, -55)); cv.translate(0, 8); cv.scale(.78, .78)
         from engine.cast import CAST
         chars.draw(cv, CAST["father"], dict(t=0.3 + t * .3, action="stand", expr="warm", turn=0)); cv.restore()
         cv.drawLine(780, 90, 865, 175, line("#14141E", 46))
@@ -269,10 +269,10 @@ def draw_insert(cv, kind, t, dur):
         text(cv, "VOSS HOLDINGS", 640, 110, 58, "#FFFFFF", outline=INK)
         for i in range(5):
             cv.drawLine(180, 200 + i * 95, 1100, 200 + i * 95, line("#6A5A80", 3))
-        pts = [(190, 230), (330, 260), (460, 250), (590, 340), (720, 360), (850, 470), (960, 520), (1080, 640)]
+        pts = [(190, 640), (330, 610), (460, 620), (590, 530), (720, 510), (850, 400), (960, 350), (1080, 230)]
         n = max(2, int(2 + ease(t / (dur * .8)) * 6))
         cv.drawPath(path(pts[:n], False), line(INK, 26)); cv.drawPath(path(pts[:n], False), line("#FF4D6A", 14))
-        text(cv, "DEBT UP", 1000, 250, 56, "#FF8095", outline=INK)
+        text(cv, "DEBT UP", 330, 250, 56, "#FF8095", outline=INK)
     elif kind == "bribe":
         backdrop(cv, "#453A52", t)
         sleeve_hand(cv, 380, 370, 0, "#1B1B28", "hold", 3.0)
@@ -370,6 +370,8 @@ def money(v):
     return f"{'+' if v > 0 else '-' if v < 0 else ''}${abs(int(v)):,}"
 
 def label_half_width(spec):
+    if isinstance(spec, str) and spec.startswith("red:"):
+        spec = spec[4:]
     if spec in ("???", "inf"):
         return 90
     v = float(spec[1] if isinstance(spec, (tuple, list)) else spec)
@@ -380,6 +382,9 @@ def label(cv, spec, x, y, age, scale=1.0):
     """Floating net-worth tag above a head. spec: str number, (from,to), '???', 'inf'."""
     bobbing = math.sin(age * 3) * 4
     k = pop(age / .28) * scale
+    red = isinstance(spec, str) and spec.startswith("red:")
+    if red:
+        spec = spec[4:]
     if isinstance(spec, (tuple, list)):
         a, b = float(spec[0]), float(spec[1])
         v = a + (b - a) * ease((age - .15) / .9)
@@ -396,6 +401,8 @@ def label(cv, spec, x, y, age, scale=1.0):
     color = "#FFD84A" if ref is None or abs(ref) >= 1e8 else "#5CFF8F" if ref > 0 else "#FF5468"
     if spec == "inf":
         color = "#FFFFFF"
+    if red:
+        color = "#FF5468"
     size = 104 if spec == "inf" else 46 if ref is None or abs(ref) < 1e9 else 56
     f = font(size, "DejaVu Sans" if spec == "inf" else "Poppins")
     w = f.measureText(s)

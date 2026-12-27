@@ -32,6 +32,9 @@ class Run:
         s.voice_seconds = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(s.files["voiceover"])]))
         s.gaps = srt.silences(str(s.files["voiceover"]), db=-35, dur=.18)
         s.shots, s.cues, s.spoken, s.direction = timeline.build(s.project, str(s.files["srt"]), s.voice_seconds, s.gaps)
+        f = s.project / "corrections.py"
+        if f.is_file():
+            ns = {}; exec(f.read_text(), ns); ns["apply"](s.shots, s.spoken, FPS)
         s.code = render.code_hash()
         s.keys = [render.shot_key(x, [s.code, x["talk"]]) for x in s.shots]
         s.total = s.shots[-1]["f1"]

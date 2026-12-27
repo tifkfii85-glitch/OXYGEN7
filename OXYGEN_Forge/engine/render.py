@@ -107,6 +107,8 @@ class Frames:
             e = s.env[min(frame, len(s.env) - 1)]
             if e > .16:
                 vis = ["a", "e", "o", "a", "m", "e"][int(t * 11 + seed % 5) % 6] if e > .3 else "m"
+        if shot.get("mouth") is not None and not any(x <= frame < y for x, y in shot["mouth"]):
+            vis = "rest"
         action = a["action"]
         return dict(t=t, action=action, expr=a["expr"], turn=max(-1, min(1, a["turn"] if action != "back" else 0)),
                     back=action == "back", viseme=vis, blink=blink, tilt=2.5 * math.sin(t * 7) if vis != "rest" else 0)
@@ -199,15 +201,17 @@ class Frames:
                 if cid not in anchors or not -150 < anchors[cid][0] < W + 150:
                     continue
                 x, y = anchors[cid]
-                half = inserts.label_half_width(spec)
+                k = shot.get("tag_scale", 1.0)
+                half = inserts.label_half_width(spec) * k
                 x, y = min(max(x, half + 8), W - half - 8), min(max(y, 180 if spec == "inf" else 96), H - 120)
                 for _ in range(5):   # stack tags that would overlap
-                    hit = [q for q in tags if abs(q[0] - x) < q[2] + half and abs(q[1] - y) < 84]
+                    hit = [q for q in tags if abs(q[0] - x) < q[2] + half and abs(q[1] - y) < 84 * k]
                     if not hit:
                         break
-                    y = min(q[1] for q in hit) - 86 if min(q[1] for q in hit) - 86 > 70 else max(q[1] for q in hit) + 86
+                    top = min(q[1] for q in hit) - 86 * k
+                    y = top if top > 70 * k else max(q[1] for q in hit) + 86 * k
                 tags.append((x, y, half))
-                inserts.label(cv, spec, x, y, lt)
+                inserts.label(cv, spec, x, y, lt, k)
             if fx == "nose" and "mc" in anchors and visible.get("mc"):
                 s.nose(cv, shot, lt, dur, punch_at is not None and i >= punch_at, t)
         if fx in ("freeze", "flashback"):
