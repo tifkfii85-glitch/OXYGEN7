@@ -1,0 +1,13 @@
+{
+  "name": "OXYGEN Forge Base Character v0.4",
+  "rendering": "2.5D character for compositing into 3D environments",
+  "colors": {
+    "eyes": "#260A68",
+    "brows": "#321078",
+    "eye_outline": "#260A68",
+    "highlight": "#FFFFFF",
+    "head": "#EAF5F8",
+    "face_outline": "#493080"
+  },
+  "note": "Face Outline updated from #8295A5 to #493080 (purple)."
+}
