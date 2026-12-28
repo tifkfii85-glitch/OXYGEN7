@@ -3,15 +3,11 @@
 Read this, `.handoff/status.json` and `QUALITY_FIX_TASKS.md`. Do not rebuild. Do not touch `main`.
 
 ## State
-- Branch `forge/quality-critical-fixes`, engine commit `5439af7`
-- NOT on GitHub: access returned 403 "Your account was suspended". Last pushed work: `cc1fdfe` on `forge/full-production-recovery`
-- Local render: 17030 frames, 1280x720, 30 fps, 567.67 s, validation PASSED
-- GitHub Actions render of this work: not run
+- Repository `tifkfii85-glitch/OXYGEN7`, branch `forge/quality-critical-fixes` (main holds the original uploads; do not modify)
+- Final render runs in GitHub Actions `render_production` (artifact `episode_001-final-720p30`); it starts when `OXYGEN_Forge/.production-request` changes on a `forge/**` branch
 
 ## Next exact action
-1. Restore GitHub access.
-2. `git push -u origin forge/quality-critical-fixes`. The changed `.production-request` should trigger `render_production` (8 chunks + assemble).
-3. Confirm the run succeeded and download artifact `episode_001-final-720p30`.
+Check the run for the head commit, download the artifact, watch it with sound, then fix what is visible or audible.
 
 ## Engine rules added
 `engine/contact.py` (seats), `engine/staging.py` (spacing, framing), check with `python3 tests/test_quality.py`.

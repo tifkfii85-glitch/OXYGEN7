@@ -2,6 +2,7 @@
 import subprocess, wave
 import numpy as np
 from audio import mix as old
+from engine import soundscape
 
 SR = 48000
 rng = np.random.default_rng(11)
@@ -123,28 +124,50 @@ def build(voice_path, shots, direction, out_wav, fps=30):
     total = shots[-1]["f1"] / fps
     r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(voice_path), "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True)
     voice = np.frombuffer(r.stdout, np.float32)
-    bus = np.zeros(int(round(total * SR)))
-    bus[:len(voice)] += voice
-    fx = np.zeros_like(bus)
+    m = int(round(total * SR))
     voice_end = len(voice) / SR
+    speech = np.zeros(m); speech[:len(voice)] += voice[:m]
+    under = np.zeros((m, 2))               # ambience + music, ducked under the voice
+    fx = np.zeros((m, 2))                  # action sounds, ducked lightly
+    live = [s for s in shots if s["ins"] != "endcard"]
+    run = []
+    for i, s in enumerate(live):           # one continuous bed per stretch in the same location
+        run.append(s)
+        if i + 1 == len(live) or live[i + 1]["set"] != s["set"]:
+            a, b = run[0]["f0"] / fps, run[-1]["f1"] / fps
+            soundscape.add(under, soundscape.bed(run[0]["set"], b - a + .25, 100 + run[0]["id"]), a)
+            run = []
     for sc in direction.SCENES:
-        own = [s for s in shots if s["scene"] == sc["n"] and s["ins"] != "endcard"]
+        own = [s for s in live if s["scene"] == sc["n"]]
         a, b = own[0]["f0"] / fps, own[-1]["f1"] / fps
-        add(fx, ambience(sc["ambience"], b - a) * .7, a)
-        add(fx, music(sc["music"], b - a) * .8, a)
+        mus = music(sc["music"], b - a) * 1.15
+        lag = int(.012 * SR)               # a few ms between ears widens the pad
+        soundscape.add(under, np.stack([mus, np.concatenate([np.zeros(lag), mus[:-lag]])], 1), a)
     hush = [s for s in shots if s["fx"] == "hush"]
-    if hush:   # script: cut to silence on the infinity symbol
-        i = int(hush[0]["f0"] / fps * SR); fx[i:int(voice_end * SR)] *= .08
+    if hush:                               # script: cut to silence on the infinity symbol
+        under[int(hush[0]["f0"] / fps * SR):int(voice_end * SR)] *= .08
     for s in shots:
+        at = s["f0"] / fps + .02
+        p = float(np.clip(next(iter(s["cast"].values()))["x"] / 4, -.5, .5)) if s["cast"] else 0.0
         for k, name in enumerate(s["sfx"] or []):
-            add(fx, sfx(name) * .55, s["f0"] / fps + .02 + .12 * k)
+            if name == "applause":
+                soundscape.add(fx, soundscape.applause(s["id"]) * .9, at)
+            elif name == "crowd":
+                soundscape.add(fx, soundscape.crowd(s["id"]) * .9, at)
+            else:
+                soundscape.add(fx, soundscape.pan(sfx(name) * .55, p), at + .12 * k)
         if s["w"]:
-            add(fx, sfx("pop") * .3, s["f0"] / fps)
-    add(fx, music("warm", total - voice_end) * 1.6, voice_end)
-    bus += fx
-    peak = np.abs(bus).max()
-    bus *= min(1.0, .97 / peak)
+            soundscape.add(fx, soundscape.pan(sfx("pop") * .3, p), s["f0"] / fps)
+    soundscape.add(under, soundscape.pan(music("warm", total - voice_end) * 2.2, 0), voice_end)
+    g = soundscape.duck(speech)[:, None]
+    mix = speech[:, None] * 1.0 + under * g + fx * (.35 + .65 * g)
+    # loudness: bring speech to about -16 LUFS, then a soft limiter so nothing clips
+    active = speech[np.abs(speech) > .01]
+    mix *= min(3.0, .15 / (np.sqrt(np.mean(active ** 2)) + 1e-9))
+    over = np.abs(mix) > .7
+    mix[over] = np.sign(mix[over]) * (.7 + .18 * np.tanh((np.abs(mix[over]) - .7) / .18))
+    peak = float(np.abs(mix).max())
     with wave.open(str(out_wav), "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
-        w.writeframes((bus * 32767).astype("<i2").tobytes())
-    return dict(seconds=len(bus) / SR, voice_seconds=voice_end, peak=float(peak))
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((mix * 32767).astype("<i2").tobytes())
+    return dict(seconds=m / SR, voice_seconds=voice_end, peak=peak, channels=2)

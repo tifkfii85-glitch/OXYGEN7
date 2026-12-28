@@ -98,7 +98,10 @@ class Set:
         keep, s.out = s.out, []
         build()
         def model(t):
-            m = np.eye(4, dtype="f4"); m[:3, 3] = fn(t); return m
+            v = fn(t)
+            if isinstance(v, np.ndarray):
+                return v.astype("f4")
+            m = np.eye(4, dtype="f4"); m[:3, 3] = v; return m
         s.movers.append((s.out, model)); s.out = keep
 
     def meshes(s):
@@ -167,19 +170,58 @@ class Set:
     def cup(s, x, y, z, color="#FFFFFF"):
         s.cyl(x, y, z, .04, .11, color, 10, r2=.055)
 
+    def disc(s, x, y, z, r, depth, color, n=20):
+        """Wheel-shaped cylinder whose axis runs along z."""
+        for i in range(n):
+            a, b = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+            pa, pb = (x + math.cos(a) * r, y + math.sin(a) * r), (x + math.cos(b) * r, y + math.sin(b) * r)
+            for dz, nz in ((depth / 2, 1), (-depth / 2, -1)):
+                s.tri(((x, y, z + dz), (*pa, z + dz), (*pb, z + dz)), color, 0, ((0, 0, nz),) * 3)
+            na, nb = (math.cos(a), math.sin(a), 0), (math.cos(b), math.sin(b), 0)
+            q = [(*pa, z - depth / 2), (*pb, z - depth / 2), (*pb, z + depth / 2), (*pa, z + depth / 2)]
+            s.tri((q[0], q[1], q[2]), color, 0, (na, nb, nb)); s.tri((q[0], q[2], q[3]), color, 0, (na, nb, na))
+
     def car(s, x, z, color, ry=0.0, taxi=False):
-        c, sn = math.cos(ry), math.sin(ry)
-        at = lambda dx, dz: (x + dx * c + dz * sn, z - dx * sn + dz * c)
-        s.box(x, .3, z, 3.4, .6, 1.6, color, ry=ry)
-        px, pz = at(-.2, 0)
-        s.box(px, .9, pz, 1.9, .55, 1.5, color, ry=ry)
-        s.box(px, .98, pz, 1.7, .4, 1.53, "#7FA9D6", .25, ry=ry)
-        for dx in (-1.15, 1.15):
-            for dz in (-.82, .82):
-                wx, wz = at(dx, dz)
-                s.ball(wx, .32, wz, .32, "#1C1C26", n=8)
+        """Rounded saloon along x: body, sloped cabin, glass, wheels with hubs, lamps, bumpers."""
+        def prism(pts, depth, col, e=0.0):          # side profile (x, y) extruded along z
+            f = [(x + px, py, z + depth / 2) for px, py in pts]
+            bk = [(x + px, py, z - depth / 2) for px, py in pts]
+            for i in range(1, len(pts) - 1):
+                s.tri((f[0], f[i], f[i + 1]), col, e, ((0, 0, 1),) * 3); s.tri((bk[0], bk[i + 1], bk[i]), col, e, ((0, 0, -1),) * 3)
+            for i in range(len(pts)):
+                j = (i + 1) % len(pts)
+                dx, dy = pts[j][0] - pts[i][0], pts[j][1] - pts[i][1]
+                l = math.hypot(dx, dy) or 1
+                s.quad(f[i], bk[i], bk[j], f[j], col, e)
+        prism([(-1.72, .38), (-1.6, .26), (1.6, .26), (1.72, .42), (1.68, .76), (1.1, .9), (-1.55, .9), (-1.72, .72)], 1.56, color)
+        prism([(-1.15, .9), (.82, .9), (.42, 1.42), (-.78, 1.45)], 1.44, color)
+        for pts in ([(-1.0, .96), (-.26, .96), (-.26, 1.35), (-.75, 1.36)], [(-.14, .96), (.66, .96), (.36, 1.34), (-.14, 1.35)]):
+            prism(pts, 1.47, "#9CCBEF", .35)
+        for wx in (-1.1, 1.1):
+            for dz in (-.74, .74):
+                side = 1 if dz > 0 else -1
+                s.disc(x + wx, .33, z + dz, .33, .26, "#1A1A24")
+                s.disc(x + wx, .33, z + dz + side * .135, .17, .02, "#D9DDE6")
+                s.disc(x + wx, .33, z + dz + side * .15, .06, .02, "#6A7080")
+        for dz in (-.5, .5):
+            s.box(x + 1.71, .55, z + dz, .04, .13, .3, "#FFF3C4", .9)
+            s.box(x - 1.72, .58, z + dz, .04, .12, .3, "#FF4A4A", .8)
+        s.box(x + 1.68, .3, z, .12, .12, 1.5, "#2A2C36"); s.box(x - 1.68, .3, z, .12, .12, 1.5, "#2A2C36")
         if taxi:
-            s.box(px, 1.45, pz, .6, .2, .3, "#FFF2B0", .9, ry=ry)
+            s.box(x - .2, 1.44, z, .55, .2, .34, "#FFF2B0", .9)
+            s.box(x, .6, z + .79, 2.2, .09, .01, "#1A1A24")
+
+    # ---- moving life ----------------------------------------------------------------
+    def steam(s, x, y, z, n=4, seed=0):
+        for k in range(n):
+            s.mover(lambda: s.ball(x, y, z, .022 + .006 * k, "#F4F6FA", n=6, e=.5),
+                    lambda t, k=k: (math.sin(t * 1.7 + k * 2 + seed) * .03, ((t * .16 + k / n) % 1) * .34, 0))
+
+    def cloud(s, x, y, z, sc=1.0, speed=.25, seed=0):
+        def puff():
+            for dx, dy, r in ((-.9, 0, .6), (0, .25, .85), (.95, .02, .65), (.3, -.05, .7)):
+                s.ball(x + dx * sc, y + dy * sc, z, r * sc, "#FFFFFF", .6, 9, .85)
+        s.mover(puff, lambda t: (((t * speed + seed * 3) % 14) - 7, 0, 0))
 
 def room(s, wall, floor, w=8, back=-2.6, h=3.6, side=True):
     s.floor(floor, -w / 2, w / 2, back, 9)
@@ -217,6 +259,7 @@ def cafe(night=False):
         s.box(-2.25 + i * .47, .06, -.47, .05, .68, .02, "#5F3826")
     s.box(-1.9, .84, -.78, .55, .5, .4, "#C9CED8"); s.box(-1.9, 1.34, -.78, .6, .08, .45, "#8A909C")
     s.cup(-1.82, .84, -.52); s.cup(-1.98, .84, -.52, "#F2C14E")
+    s.steam(-1.82, .98, -.52); s.steam(-1.98, .98, -.52, seed=2)
     s.box(1.35, .84, -.72, .32, .06, .26, "#2A2F3D"); s.box(1.35, .90, -.78, .26, .2, .04, "#3B4256"); s.box(1.35, .93, -.755, .2, .12, .01, "#7FE0B0", 1)
     for k, c in enumerate(["#E8743B", "#C94F6D", "#F2C14E"]):
         s.ball(-1.0 + k * .13, .90, -.6, .06, c, n=7)
@@ -250,6 +293,9 @@ def cafe_ext(night=False):
     for x in (-3.0, 3.1):
         s.lamp(x, -2.6, night)
     s.tree(-6.5, -3.2); s.tree(6.6, -3.2)
+    s.mover(lambda: s.car(0, -1.35, "#3D7BD9"), lambda t: (((t * 3.2) % 34) - 17, 0, 0))
+    for k, (cx, cy) in enumerate(((-5, 7.5), (4, 8.6))):
+        s.cloud(cx, cy, -12, 1.1, seed=k)
     return s
 
 def bedroom():
@@ -328,6 +374,8 @@ def restaurant():
     for x, z in ((-2.7, -1.5), (2.7, -1.5), (-3.7, .7), (3.7, .7)):
         s.table(x, z, .9, .7, cloth="#C94343"); s.chair(x - .65, z, "#8A5A38"); s.chair(x + .65, z, "#8A5A38"); s.cup(x, .73, z)
     s.plant(-5, -2.6, 2.0); s.plant(5, -2.6, 2.0)
+    for x in (-2.7, 2.7):
+        s.steam(x, .86, -1.5, 3, x)
     return s
 
 def alley():

@@ -24,6 +24,8 @@ void main(){
   vec3 light = mix(ambgnd, ambsky, N.y*0.5+0.5) + suncol*max(dot(N,sundir),0.)*sh;
   for(int i=0;i<4;i++){ vec3 d=lpos[i]-wp; float r=length(d); light += lcol[i]*max(dot(N,d/r),0.15)/(1.0+r*r*0.35); }
   vec3 col = mix(base*light, base, clamp(ve,0.,1.));
+  float lum = dot(col, vec3(0.299,0.587,0.114));       // livelier, sunnier set colours (characters are not graded)
+  col = clamp(mix(vec3(lum), col, 1.17) * vec3(1.05,1.015,0.97), 0.0, 1.0);
   float f = 1.0-exp(-fogd*max(0.,length(wp-eye)-6.0));
   o = vec4(mix(col,fogcol,f), 1);
 }"""

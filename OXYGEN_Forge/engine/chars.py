@@ -366,8 +366,8 @@ def draw(cv, ch, st):
             tgt, ang, hs = targets(arm_action, t, s, phase)
             if sitting and arm_action == "stand":
                 tgt, ang = (8, 146), 100          # hands rest on the thighs
-            if act and since < .4 and arm_action != "stand":   # ease into the gesture
-                k = since / .4; k = k * k * (3 - 2 * k)
+            if act and since < .5 and arm_action != "stand":   # ease into the gesture
+                k = since / .5 - 1; k = 1 + 2.4 * k ** 3 + 1.4 * k ** 2      # ease out with a small overshoot, then settle
                 rt = targets("stand", t, s, phase)[0]
                 tgt = (rt[0] + (tgt[0] - rt[0]) * k, rt[1] + (tgt[1] - rt[1]) * k)
         wr = (sh[0] + s * tgt[0] * (1 - .2 * side_view), sh[1] + tgt[1])

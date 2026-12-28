@@ -127,3 +127,18 @@ Engine commit: `5439af7`. 'Visual' means sampled still frames, not watched in mo
 - Test shots: 12
 - Validation: no full audit
 - Commit: n/a
+
+---
+# Reference-inspired pass (2026-12-28)
+
+| ID | Pri | Task | Status | Change | Files | Test |
+|---|---|---|---|---|---|---|
+| R01 | P0 | Soundscape per location | done, not listened to | Stereo layered synthesized beds with random events | engine/soundscape.py, audio.py | mix measured |
+| R02 | P0 | Applause / crowd | done, not listened to | Per-person tempo, tone, position, swell and decay | engine/soundscape.py | - |
+| R03 | P0 | Mix | done | Ducking, limiter, about -16 LUFS, stereo | engine/audio.py | ebur128 |
+| R04 | P0 | Environment life | partial | Coffee steam, passing car and clouds outside the cafe | engine/sets.py | all shots draw |
+| R05 | P0 | Vehicles | done | Sloped cabin, glass, round wheels with hubs, lamps, bumpers | engine/sets.py | stills |
+| R06 | P0 | Colour and light | done | Set colours more saturated and warmer; characters untouched | engine/gl.py | stills |
+| R07 | P0 | Smooth gestures | partial | Gesture ease-out with small overshoot | engine/chars.py | not reviewed in motion |
+| R08 | P0 | Hair | not changed | No defect found in sampled stills | - | - |
+| R09 | P1 | Editing pace / camera | not changed | References cut about every 1.6 s, ours 2.1 s | - | - |

@@ -1,9 +1,7 @@
 {
- "project_status": "quality pass rendered and validated LOCALLY; NOT pushed; GitHub Actions render NOT run",
- "blocker": "GitHub returned 403 'Your account was suspended' (git and API), seen 2026-12-28",
+ "project_status": "reference-inspired pass pushed; GitHub Actions render_production is the final render",
  "current_branch": "forge/quality-critical-fixes",
  "engine_commit": "5439af7",
- "last_pushed_commit": "cc1fdfe (forge/full-production-recovery)",
  "completed_tasks": [
   "MC palette",
   "seating contact system",
@@ -13,17 +11,17 @@
   "full local render 17030 frames"
  ],
  "incomplete_tasks": [
-  "push to GitHub",
-  "GitHub Actions full render and artifact",
+  "listen to audio and watch motion",
   "7 shots with head overlap: 215 216 225 229 241 242 243",
-  "group-shot pose variety",
-  "standing ground contact",
-  "motion review and audio listening",
-  "compare palette with the reference image (never received)"
+  "more environment motion (restaurant, office, street)",
+  "editing pace and camera",
+  "group pose variety",
+  "compare palette with a reference image (never received)"
  ],
  "affected_shots": "all non-insert shots",
  "last_successful_test": "tests/test_quality.py PASS; validate PASSED",
- "render_status": "local complete; CI not started",
- "next_exact_task": "Restore GitHub access, push the branch, watch render_production",
- "next_exact_command": "git push -u origin forge/quality-critical-fixes"
+ "render_status": "see the latest render_production run",
+ "next_exact_task": "Check the run on the head commit; download artifact episode_001-final-720p30; watch and listen",
+ "next_exact_command": "gh run list --workflow render_production",
+ "repository": "tifkfii85-glitch/OXYGEN7"
 }
