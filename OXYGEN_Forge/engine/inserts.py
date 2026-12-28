@@ -2,6 +2,7 @@
 import math, random, re
 import skia
 from engine import chars
+from engine.cast import CAST
 from engine.chars import col, fill, line, path, smooth, shape, oval, hand, INK
 
 W, H = 1280, 720
@@ -250,7 +251,6 @@ def draw_insert(cv, kind, t, dur):
         backdrop(cv, "#6E5A48", t)
         rrect(cv, 410, 80, 460, 540, 20, "#C9A24C", 10); rrect(cv, 445, 115, 390, 470, 8, "#E9DCC3", 6)
         cv.save(); cv.translate(640, 640); cv.clipRect(skia.Rect.MakeLTRB(-195, -525, 195, -55)); cv.translate(0, 8); cv.scale(.78, .78)
-        from engine.cast import CAST
         chars.draw(cv, CAST["father"], dict(t=0.3 + t * .3, action="stand", expr="warm", turn=0)); cv.restore()
         cv.drawLine(780, 90, 865, 175, line("#14141E", 46))
     elif kind == "frozen":
@@ -345,7 +345,6 @@ def draw_insert(cv, kind, t, dur):
         rrect(cv, 290, -20, 700, 760, 30, "#D6ECF7", 22, "#8A6F3A")
         for x in (360, 420):
             cv.drawLine(x, 640, x + 190, 40, line("#FFFFFF", 22))
-        from engine.cast import CAST
         cv.save(); cv.translate(640, 1080); cv.scale(1.42, 1.42)
         chars.draw(cv, CAST["mc"], dict(t=2 + t, action="stand", expr="surprised" if kind != "mirror_num" else "warm", turn=0)); cv.restore()
         if kind == "mirror_change" and int(t * 14) % 2:

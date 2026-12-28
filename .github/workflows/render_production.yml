@@ -30,6 +30,9 @@ jobs:
           mkdir -p ~/.fonts && curl -fsSL -o ~/.fonts/Poppins-Bold.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Bold.ttf && fc-cache -f
           pip install -r requirements-production.txt
       - run: python pipeline/produce.py --stage check
+      - name: Contact and staging rules
+        if: matrix.chunk == 0
+        run: python tests/test_quality.py
       - uses: actions/cache/restore@v4
         with:
           path: ${{ env.SEG }}
@@ -59,6 +62,14 @@ jobs:
         with: {pattern: 'segments-*', merge-multiple: true, path: '${{ env.SEG }}'}
       - run: |
           for s in plan audio assemble validate; do python pipeline/produce.py --stage $s; done
+      - name: Run summary
+        if: always()
+        run: |
+          {
+            echo "commit: $GITHUB_SHA"; echo "run: $GITHUB_RUN_ID"; echo "episode: episode_001 (all frames)"
+            echo "artifact: episode_001-final-720p30"
+            cat work/episode_001/full/validation.json
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

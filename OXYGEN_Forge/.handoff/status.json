@@ -1,38 +1,29 @@
 {
- "project_status": "refinement pass complete; awaiting user review",
- "project": "episode_001",
- "current_phase": "review",
- "current_task": "user review of corrected video",
+ "project_status": "quality pass rendered and validated LOCALLY; NOT pushed; GitHub Actions render NOT run",
+ "blocker": "GitHub returned 403 'Your account was suspended' (git and API), seen 2026-12-28",
+ "current_branch": "forge/quality-critical-fixes",
+ "engine_commit": "5439af7",
+ "last_pushed_commit": "cc1fdfe (forge/full-production-recovery)",
  "completed_tasks": [
-  "full production render",
-  "visual refinement pass: 33 shots corrected, assembled, validated locally"
+  "MC palette",
+  "seating contact system",
+  "cup/phone props",
+  "view-depth sort",
+  "body acting and micro-motion",
+  "full local render 17030 frames"
  ],
  "incomplete_tasks": [
-  "CI render of the refinement commit (not run)",
-  "optional: relax elbows-out rest pose (global rig change, needs near-full rerender; ask user first)"
+  "push to GitHub",
+  "GitHub Actions full render and artifact",
+  "7 shots with head overlap: 215 216 225 229 241 242 243",
+  "group-shot pose variety",
+  "standing ground contact",
+  "motion review and audio listening",
+  "compare palette with the reference image (never received)"
  ],
- "files_being_modified": [],
- "last_checkpoint": "all 269 shot segments current",
- "current_video": "episode_001",
- "current_scene": null,
- "current_shot": null,
- "timeline_position": "00:00-09:27.67",
- "render_status": "complete",
- "validation": "local PASSED: 17030 frames, 567.67s, 1280x720, 30fps",
- "last_successful_frame": 17029,
- "next_frame": null,
- "workflow_run": "52177606625 succeeded for 97b05f9 (before corrections)",
- "next_exact_task": "Wait for user review; apply visible fixes in projects/episode_001/corrections.py",
- "known_errors": [
-  "elbows-out rest pose",
-  "taxi seated legs float slightly",
-  "lip sync approximate"
- ],
- "do_not_delete": [
-  "any pre-existing repository file",
-  "OXYGEN_Forge/work/episode_001/full/segments (local checkpoints)"
- ],
- "required_commands": [
-  "python3 pipeline/produce.py --stage check|plan|render|audio|assemble|validate (from OXYGEN_Forge/)"
- ]
+ "affected_shots": "all non-insert shots",
+ "last_successful_test": "tests/test_quality.py PASS; validate PASSED",
+ "render_status": "local complete; CI not started",
+ "next_exact_task": "Restore GitHub access, push the branch, watch render_production",
+ "next_exact_command": "git push -u origin forge/quality-critical-fixes"
 }

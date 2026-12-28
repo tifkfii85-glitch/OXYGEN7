@@ -1,20 +1,21 @@
 # OXYGEN Forge - Handoff
 
-Read this and `.handoff/status.json` first. Do not rebuild the engine. Do not touch `main`.
+Read this, `.handoff/status.json` and `QUALITY_FIX_TASKS.md`. Do not rebuild. Do not touch `main`.
 
 ## State
-- Branch: `forge/full-production-recovery`
-- Video: episode_001, 1280x720, 30 fps, 567.67 s, 17030 frames, 269 shots
-- Refinement pass done: 33 shots fixed via `projects/episode_001/corrections.py`; rendered, assembled, validated locally
-- Local final: `work/episode_001/full/episode_001_720p30.mp4` (gitignored)
-- CI: last successful run 52177606625 predates the corrections
+- Branch `forge/quality-critical-fixes`, engine commit `5439af7`
+- NOT on GitHub: access returned 403 "Your account was suspended". Last pushed work: `cc1fdfe` on `forge/full-production-recovery`
+- Local render: 17030 frames, 1280x720, 30 fps, 567.67 s, validation PASSED
+- GitHub Actions render of this work: not run
 
-## Next
-User review. For new visible errors, add a `fix(...)` entry in `corrections.py`, then run
-`python3 pipeline/produce.py --stage render`, `audio`, `assemble`, `validate`.
-Note: editing `engine/{chars,cast,sets,gl,inserts,render}.py` marks every shot stale.
-In this pass, unchanged shots were proven pixel-identical by frame sampling and their segment keys re-stamped to avoid a full rerender.
-On a fresh clone there are no segments, so a full render is required.
+## Next exact action
+1. Restore GitHub access.
+2. `git push -u origin forge/quality-critical-fixes`. The changed `.production-request` should trigger `render_production` (8 chunks + assemble).
+3. Confirm the run succeeded and download artifact `episode_001-final-720p30`.
 
-## Known limitations
-Elbows-out rest pose (global rig; ask before changing), taxi legs float slightly, approximate lip sync, synthesized SFX/music.
+## Engine rules added
+`engine/contact.py` (seats), `engine/staging.py` (spacing, framing), check with `python3 tests/test_quality.py`.
+New seat types: add `s.seats.append(contact.seat(kind, x, z))` in the set. MC colours: `MC_OUTFIT` in `engine/cast.py`.
+
+## Open
+Overlaps in shots 215, 216, 225, 229, 241, 242, 243. No group pose variety. Palette not compared with the reference image (never received). Stills checked only; motion and audio not reviewed.

@@ -26,6 +26,17 @@ def overlaps(shot, cast):
     return sum(np.hypot(a[0] - b[0], a[1] - b[1]) < .72 * (a[2] + b[2]) for i, a in enumerate(heads) for b in heads[i + 1:])
 
 errors, before, after, seated, moved, left = [], 0, 0, 0, [], []
+import numpy as _np, skia
+from engine import inserts
+for s in r.shots:                              # every insert must draw
+    if s["ins"]:
+        buf = _np.zeros((720, 1280, 4), _np.uint8)
+        surf = skia.Surface(buf, colorType=skia.kRGBA_8888_ColorType)
+        try:
+            for lt in (0.0, .5, 2.0):
+                inserts.draw_insert(surf.getCanvas(), s["ins"], lt, (s["f1"] - s["f0"]) / 30)
+        except Exception as e:
+            errors.append(f"shot {s['id']}: insert {s['ins']} failed: {e!r}")
 for s in r.shots:
     if s["ins"]:
         continue
