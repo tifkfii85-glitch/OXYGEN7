@@ -3,7 +3,7 @@ import hashlib, json, math, os, subprocess, zlib
 from pathlib import Path
 import numpy as np
 import skia
-from engine import chars, inserts, sets, gl
+from engine import chars, contact, inserts, sets, gl, staging
 from engine.cast import CAST
 from engine.timeline import FPS
 
@@ -12,7 +12,7 @@ ENGINE = Path(__file__).parent
 
 def code_hash():
     h = hashlib.sha256()
-    for n in ("chars.py", "cast.py", "sets.py", "gl.py", "inserts.py", "render.py"):
+    for n in ("chars.py", "cast.py", "sets.py", "gl.py", "inserts.py", "render.py", "contact.py", "staging.py"):
         h.update((ENGINE / n).read_bytes())
     return h.hexdigest()[:12]
 
@@ -30,8 +30,9 @@ def step_height(shot, z):
 def head_y(cid, a):
     ch = CAST[cid]
     sitting = a["action"].startswith("sit")
-    units = (130 if sitting else 215) * ch.get("legs", 1.0) + 165 + 108
-    return units * ch["height"] / 600, ch["height"] / 600
+    upm = ch["height"] / 600
+    hip = (a["seat_top"] + contact.PELVIS) / upm if "seat_top" in a else (130 if sitting else 215) * ch.get("legs", 1.0)
+    return (hip + 165 + 108) * upm, upm
 
 FRAMING = {  # visible height (m), aim point below head centre (m), camera height offset, yaw deg
     "W": (3.7, .75, .75, 8), "F": (2.35, .55, .25, -7), "M": (1.55, .22, .08, 6), "C": (1.08, .05, .03, -5),
@@ -58,7 +59,7 @@ def camera(shot, lt, dur, punch):
         vis = max(vis, (spread + .9) * 9 / 16)
     if kind == "OTS":
         aim = np.array(pts[0])
-    aim = aim - np.array([0, drop, 0])
+    aim = aim - np.array([0, drop - shot.get("lift", 0.0), 0])
     if punch:
         vis *= .78
         aim[1] += (pts[0][1] - aim[1]) * .35
@@ -90,12 +91,33 @@ def camera(shot, lt, dur, punch):
 # ------------------------------------------------------------ one frame
 class Frames:
     def __init__(s, envelope):
-        s.gl, s.env, s.sets = gl.Renderer(), envelope, {}
+        s.gl, s.env, s.sets, s.staged = gl.Renderer(), envelope, {}, {}
 
     def set(s, name):
         if name not in s.sets:
             s.sets[name] = sets.SETS[name]()
         return s.sets[name]
+
+    def stage(s, shot, punch):
+        """Apply the contact and staging rules to a shot (cached; the input shot is not modified)."""
+        k = (shot["id"], punch)
+        if k not in s.staged:
+            cast, chairs = contact.resolve(shot["cast"], s.set(shot["set"]).seats)
+            sh = dict(shot, cast=cast)
+            dur = (shot["f1"] - shot["f0"]) / FPS
+            eye, tgt, fov, _ = camera(sh, dur / 2, dur, punch)
+            vp = gl.perspective(fov, W / H) @ gl.look_at(eye, tgt)
+            def project(p):
+                q = vp @ np.array([*p, 1.0])
+                return None if q[3] <= .05 else ((q[0] / q[3] + 1) / 2 * W, (1 - q[1] / q[3]) / 2 * H)
+            def head_point(sh_, cid, a):
+                x, z = actor_pos(a, dur / 2)
+                hy, upm = head_y(cid, a)
+                return np.array([x, hy + step_height(sh_, z), z]), upm
+            focus = shot["cam"].split(":")[1].split("+")
+            cast, lift = staging.solve(sh, focus, camera, head_point, project, W, H)
+            s.staged[k] = dict(sh, cast=cast, lift=lift), chairs
+        return s.staged[k]
 
     def state(s, shot, cid, a, t, lt, frame):
         """Rig state for one character at one frame."""
@@ -110,11 +132,21 @@ class Frames:
         if shot.get("mouth") is not None and not any(x <= frame < y for x, y in shot["mouth"]):
             vis = "rest"
         action = a["action"]
-        return dict(t=t, action=action, expr=a["expr"], turn=max(-1, min(1, a["turn"] if action != "back" else 0)),
+        hip = (a["seat_top"] + contact.PELVIS) * 600 / CAST[cid]["height"] if "seat_top" in a else None
+        turn = a["turn"]
+        extra = {}
+        if shot.get("acting"):          # opt-in body acting / micro-motion
+            bg = cid.startswith("x")
+            ph = seed % 628 / 100
+            extra = dict(acting=.45 if bg else 1.0, since=lt)
+            if bg:
+                turn += .14 * max(-1, min(1, 3 * math.sin(t * .45 + ph)))
+        return dict(hip=hip, prop=a.get("prop"), **extra, t=t, action=action, expr=a["expr"], turn=max(-1, min(1, turn if action != "back" else 0)),
                     back=action == "back", viseme=vis, blink=blink, tilt=2.5 * math.sin(t * 7) if vis != "rest" else 0)
 
     def world(s, shot, t, lt, dur, frame, punch):
         st = s.set(shot["set"])
+        shot, chairs = s.stage(shot, punch)
         cam = camera(shot, lt, dur, punch)
         eye, tgt, fov, _ = cam
         vp = gl.perspective(fov, W / H) @ gl.look_at(eye, tgt)
@@ -155,7 +187,8 @@ class Frames:
             (cn, _) = pr(base + [0, hy, 0])
             visible[cid] = bool(cn is not None and abs(cn[0]) < 1 and abs(cn[1]) < 1)
         # soft contact shadows are drawn by the sun shadow map for props; characters get a blob
-        img, vp = s.gl.render(shot["set"], st, cam, t, sprites)
+        extra = [(f"seat:{c['kind']}", sets.chair_prop(c["kind"]), (c["x"], 0, c["z"])) for c in chairs]
+        img, vp = s.gl.render(shot["set"], st, cam, t, sprites, extra)
         return img, anchors, hashes, visible
 
     def frame(s, shot, i, punch_at):

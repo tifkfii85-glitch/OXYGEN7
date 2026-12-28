@@ -2,12 +2,14 @@
 import math, random
 import numpy as np
 import skia
+from engine import contact
 
 def rgb(h):
     return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 class Set:
     def __init__(s, **env):
+        s.seats = []
         s.static, s.signs, s.movers = [], [], []
         s.env = dict(sundir=(.45, .8, .55), suncol=rgb("#8E7E62"), ambsky=rgb("#A9B4CC"), ambgnd=rgb("#8C7A70"),
                      sky_top=rgb("#3F8FE0"), sky_bot=rgb("#CBEBFA"), fogcol=rgb("#CBEBFA"), fog=0.0, lights=[],
@@ -155,6 +157,7 @@ class Set:
                 s.box(x + dx * (w / 2 - .06), 0, z + dz * (d / 2 - .06), .06, h - .05, .06, leg)
 
     def chair(s, x, z, color="#D9822B", face=1):
+        s.seats.append(contact.seat("chair", x, z, face=1))
         s.box(x, .4, z, .46, .06, .44, color)
         s.box(x, .46, z - face * .2, .46, .55, .06, color)
         for dx in (-.19, .19):
@@ -284,6 +287,7 @@ def bus():
         s.cyl(x, 0, -.95, .028, 2.7, "#F2B632", 8)
     s.box(0, 2.3, -.95, 7, .05, .05, "#F2B632")
     for x in (-2.6, -1.65, 1.5, 2.45):
+        s.seats.append(contact.seat("vehicle", x, -1.05, top=.58, depth=.62))
         s.box(x, .0, -1.05, .7, .48, .6, "#3A3F55"); s.box(x, .48, -1.05, .75, .1, .62, "#C2454E"); s.box(x, .55, -1.38, .75, .75, .12, "#C2454E")
     s.sign(-.1, 2.7, -1.53, 2.0, .28, "LINE 12 · DOWNTOWN", "#16314F", "#FFD861")
     for sx in (-3.9, 3.9):
@@ -383,6 +387,8 @@ def taxi():
     s.box(0, 1.56, -.82, 3.0, .05, .06, "#8A86A8"); s.box(0, .86, -.78, 3.0, .06, .08, "#8A86A8")
     for x in (-1.5, 0, 1.5):
         s.box(x, .8, -.95, .26, .9, .2, "#2A2438")
+    for x in (-.55, .6):
+        s.seats.append(contact.seat("vehicle", x, -.6, top=.42, depth=.55))
     for x in (-.8, .8):
         s.box(x, .42, -.78, .75, .5, .18, "#6E4C68")
     for sx in (-1.75, 1.75):
@@ -474,6 +480,16 @@ def tower():
     for x in (-3.4, 3.4):
         s.tree(x, -3.5, 1.1, "#C9822F")
     return s
+
+def chair_prop(kind):
+    """Chair mesh at the origin, used when a seated character has no seat in the set."""
+    if kind not in _PROPS:
+        s = Set(**INDOOR)
+        s.chair(0, 0, "#8A5A38")
+        _PROPS[kind] = s
+    return _PROPS[kind]
+
+_PROPS = {}
 
 SETS = {
     "cafe": cafe, "cafe_night": lambda: cafe(True), "cafe_ext": cafe_ext, "cafe_ext_night": lambda: cafe_ext(True),

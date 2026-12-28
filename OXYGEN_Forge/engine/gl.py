@@ -86,7 +86,7 @@ class Renderer:
             items.append((vao, dvao, t, mover))
         return items
 
-    def render(s, key, scene, cam, t, sprites):
+    def render(s, key, scene, cam, t, sprites, extra=()):
         """cam=(eye,target,fov,roll). sprites: list of (rgba, corners[4], tint, alpha, key)."""
         if key not in s.scenes:
             s.scenes[key] = s.upload(scene)
@@ -97,6 +97,12 @@ class Renderer:
         focus = np.array([target[0], 0, target[2]], "f4")
         lvp = ortho(14, 1, 90) @ look_at(focus + sun * 40, focus + np.array([0, 0, 1e-3], "f4"))
         models = [np.eye(4, dtype="f4") if m is None else m(t) for *_, m in items]
+        for ekey, escene, at in extra:            # per-shot furniture
+            if ekey not in s.scenes:
+                s.scenes[ekey] = s.upload(escene)
+            move = np.eye(4, dtype="f4"); move[:3, 3] = at
+            items = items + s.scenes[ekey]
+            models += [move] * len(s.scenes[ekey])
         ctx.enable_only(moderngl.DEPTH_TEST)
         s.sfbo.use(); ctx.clear(); s.dprog["lightvp"].write(tb(lvp))
         for (vao, dvao, tex, mover), m in zip(items, models):
@@ -126,7 +132,8 @@ class Renderer:
             vao.render()
         ctx.enable(moderngl.BLEND); ctx.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA
         s.bprog["vp"].write(tb(vp))
-        order = sorted(sprites, key=lambda q: -np.linalg.norm(np.mean(q[1], axis=0) - np.array(eye)))
+        view = fwd / np.linalg.norm(fwd)          # far to near along the view axis
+        order = sorted(sprites, key=lambda q: -float(np.dot(np.mean(q[1], axis=0) - np.array(eye), view)))
         for rgba, corners, tint, alpha, tkey in order:
             size = (rgba.shape[1], rgba.shape[0])
             tex = s.textures.get(tkey)

@@ -46,3 +46,6 @@ def apply(shots, quote_spans, fps):
         if "mouth" in f:
             s["mouth"] = [] if f["mouth"] == "none" else [[round(a * fps), round(b * fps)] for a, b in quote_spans
                                                           if b * fps > s["f0"] and a * fps < s["f1"]]
+
+# Props attached to hands (quality pass)
+fix([1, 2, 6, 7, 8, 65], "offered cup was missing from the hand", cast={"maya": {"prop": "cup"}})

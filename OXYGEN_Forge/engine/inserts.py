@@ -42,12 +42,12 @@ def backdrop(cv, c, t):
         x, y, r = rnd.uniform(0, W), rnd.uniform(0, H), rnd.uniform(18, 70)
         oval(cv, x + math.sin(t * .7 + r) * 18, y - t * (6 + r / 6), r, r, fill("#FFFFFF", 1, 22))
 
-def sleeve_hand(cv, x, y, ang, sleeve, shape_="hold", scale=3.2, flip=1):
+def sleeve_hand(cv, x, y, ang, sleeve, shape_="hold", scale=3.2, flip=1, edge=None):
     """Arm entering from off-screen ending in the cartoon glove."""
     a = math.radians(ang)
     sx, sy = x - math.cos(a) * 700, y - math.sin(a) * 700
-    chars.tube(cv, [(sx, sy), (x, y)], 44 * scale, sleeve, 9 * scale * .7)
-    cv.drawLine(x - math.cos(a) * 46, y - math.sin(a) * 46, x, y, line(sleeve, 52 * scale, .72))
+    chars.tube(cv, [(sx, sy), (x, y)], 44 * scale, sleeve, 9 * scale * .7, edge)
+    cv.drawLine(x - math.cos(a) * 46, y - math.sin(a) * 46, x, y, line(edge or sleeve, 52 * scale, 1.0 if edge else .72))
     cv.save(); cv.translate(x, y); cv.scale(scale * .8, scale * .8); hand(cv, (0, 0), ang, shape_, flip); cv.restore()
 
 def phone(cv, x, y, w=360, h=640):
@@ -297,7 +297,7 @@ def draw_insert(cv, kind, t, dur):
             p = ease((t - i * .08) / .3)
             cv.save(); cv.translate(520 + i * 55, 520 - 300 * (1 - p)); cv.rotate(-20 + i * 9)
             rrect(cv, -140, -65, 280, 130, 10, "#7FCB8F", 6); text(cv, "$100", 0, 22, 62, "#1F5E36"); cv.restore()
-        sleeve_hand(cv, 860, 330 + 90 * ease(t / .3), 145, "#1463F3", "open", 2.8, -1)
+        sleeve_hand(cv, 860, 330 + 90 * ease(t / .3), 145, CAST["mc"]["top"], "open", 2.8, -1, edge=CAST["mc"]["trim"])
     elif kind == "clock900" or kind == "hale11":
         backdrop(cv, "#7A5236", t)
         big = kind == "clock900"

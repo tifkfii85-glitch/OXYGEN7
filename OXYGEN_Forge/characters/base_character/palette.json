@@ -7,7 +7,11 @@
     "eye_outline": "#260A68",
     "highlight": "#FFFFFF",
     "head": "#EAF5F8",
-    "face_outline": "#493080"
+    "face_outline": "#493080",
+    "upper_clothing": "#231A30",
+    "clothing_trim": "#C43BEA",
+    "clothing_accent": "#4FE3F5",
+    "lower_clothing": "#1B1626"
   },
   "note": "Face Outline updated from #8295A5 to #493080 (purple)."
 }

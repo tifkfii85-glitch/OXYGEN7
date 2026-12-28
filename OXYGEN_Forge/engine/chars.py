@@ -42,9 +42,9 @@ def smooth(pts, close=True):
     p.close()
     return p
 
-def tube(cv, pts, w, color, ow=9):
+def tube(cv, pts, w, color, ow=9, edge=None):
     p = path(pts, False)
-    cv.drawPath(p, line(INK, w + ow))
+    cv.drawPath(p, line(edge or INK, w + ow))
     cv.drawPath(p, line(color, w, .82))
     cv.save(); cv.translate(-w * .12, -w * .05)
     cv.drawPath(p, line(color, w * .62))
@@ -278,12 +278,27 @@ def targets(action, t, side, phase):
         return ((6, 118 + s(t * 2) * 3), 150, "fist")
     return rest
 
+def held(cv, item, wrist, ang):
+    """Prop attached to a hand: positioned from the wrist, so it follows every pose."""
+    x, y = wrist[0] + math.cos(math.radians(ang)) * 30, wrist[1] + math.sin(math.radians(ang)) * 30
+    box = lambda w, h, dy, c: shape(cv, path([(x - w, y + dy - h), (x + w, y + dy - h), (x + w, y + dy + h), (x - w, y + dy + h)]), fill(c), 5)
+    if item == "phone":
+        box(21, 36, -24, "#262B3A"); box(14, 27, -24, "#7FC8F8")
+    elif item == "cup":
+        shape(cv, path([(x - 27, y - 62), (x + 27, y - 62), (x + 19, y + 2), (x - 19, y + 2)]), fill("#FFFFFF"), 5)
+        box(23, 11, -28, "#B5763E"); box(30, 5, -66, "#F4E2C0")
+    elif item == "paper":
+        box(30, 40, -28, "#FFFFFF")
+    elif item == "money":
+        box(36, 19, -16, "#6FBF73"); oval(cv, x, y - 16, 10, 10, fill("#E4F5E0"), 3)
+
 def draw(cv, ch, st):
     """Draw character `ch` (design) in state `st` (action, expr, viseme, blink, turn, t)."""
     t, action, turn = st["t"], st.get("action", "stand"), st.get("turn", 0.0)
     back = st.get("back", False)
     phase = zlib.crc32(ch["id"].encode()) % 628 / 100
     top, pants, shoe = ch["top"], ch.get("pants", "#25204A"), ch.get("shoe", "#F4F3FF")
+    trim = ch.get("trim")               # coloured garment edges (keeps dark clothing readable)
     kind = ch.get("kind", "hoodie")
     build, legk = ch.get("build", 1.0), ch.get("legs", 1.0)
     walking, running, sitting = action in ("walk", "run"), action == "run", action.startswith("sit")
@@ -291,22 +306,40 @@ def draw(cv, ch, st):
     freq = 16 if running else 9
     cyc = t * freq + phase
     bob = (abs(math.sin(cyc)) * (-22 if running else -10)) if walking else math.sin(t * 2.3 + phase) * 3.5
-    hip_y = -215 * legk if not sitting else -130 * legk
+    hip_y = -215 * legk if not sitting else -(st.get("hip") or 130 * legk)
+    act, since = st.get("acting", 0), st.get("since", 9)
     hip_y += bob * (1 if walking else 0)
     lean = (16 if running else 5) * (1 if turn >= 0 else -1) * min(1, abs(turn) * 1.5) if walking else math.sin(t * 1.1 + phase) * 1.3
     sh_y = hip_y - 165 + (0 if walking else bob)
+    if act and not walking:            # breathing and a slow weight shift; feet stay planted
+        lean += math.sin(t * .7 + phase) * 1.6 * act
+        sh_y += math.sin(t * 2.0 + phase) * 3 * act
     side_view = min(1.0, abs(turn))
+    nod = 0.0
+    if act:                             # emotional reaction at the start of the shot, then settle
+        hit = math.sin(min(1.0, since / .5) * math.pi) * act
+        expr = st.get("expr", "neutral")
+        if expr in ("surprised", "shocked", "shock"):
+            sh_y -= 12 * hit; lean -= 3 * hit
+        elif expr == "angry":
+            nod = 7 * hit; sh_y += 4 * act
+        elif expr == "sad":
+            nod = 4 * act; sh_y += 8 * act
     wsh = (80 - 22 * side_view) * build
     whip = (60 - 16 * side_view) * build
     sx0 = math.sin(math.radians(lean)) * 165
-    head_c = (sx0 * 1.15 + turn * 8, sh_y - 108 + (0 if walking else math.sin(t * 2.3 + phase - .6) * 1.5))
+    head_c = (sx0 * 1.15 + turn * 8, sh_y - 108 + nod + (0 if walking else math.sin(t * 2.3 + phase - .6) * 1.5))
 
     def leg(s):
         hx = s * (30 - 14 * side_view) * build
         hip = (hx, hip_y)
         if sitting:
-            knee = (hx + s * 30 + turn * 70, hip_y + 34)
-            ankle = (hx + s * 36 + turn * 70, -16)
+            # front view of a seated leg: the thigh comes toward the camera (a short, wide lap),
+            # then the shin drops to the floor, or dangles from a high seat
+            knee = (hx + s * 44 + turn * 70, hip_y + 46)
+            ankle = (knee[0] + s * 2, min(-16, knee[1] + 118))
+            tube(cv, [knee, ankle], 36 * build, pants)
+            thigh = [(hx - s * 6, hip_y - 4), knee]
         elif walking:
             ph = cyc + (0 if s < 0 else math.pi)
             swing = math.sin(ph) * (105 if running else 66) * turn
@@ -316,7 +349,10 @@ def draw(cv, ch, st):
         else:
             knee = (hx + s * 4, hip_y + 104 * legk)
             ankle = (hx + s * 8, -16)
-        tube(cv, [hip, knee, ankle], 40 * build, pants)
+        if sitting:
+            lap.append(thigh)
+        else:
+            tube(cv, [hip, knee, ankle], 40 * build, pants)
         fx = ankle[0] + turn * 18 + (0 if side_view > .4 else s * 6)
         shape(cv, smooth([(fx - 30, ankle[1] - 4), (fx + 22 + 14 * turn, ankle[1] - 6), (fx + 42 + 12 * turn, ankle[1] + 17), (fx - 38 + 12 * turn, ankle[1] + 18)]), shaded(shoe, fx - 40, fx + 42))
 
@@ -328,13 +364,22 @@ def draw(cv, ch, st):
             ang, hs = (40 if running else 80), ("fist" if running else "relaxed")
         else:
             tgt, ang, hs = targets(arm_action, t, s, phase)
+            if sitting and arm_action == "stand":
+                tgt, ang = (8, 146), 100          # hands rest on the thighs
+            if act and since < .4 and arm_action != "stand":   # ease into the gesture
+                k = since / .4; k = k * k * (3 - 2 * k)
+                rt = targets("stand", t, s, phase)[0]
+                tgt = (rt[0] + (tgt[0] - rt[0]) * k, rt[1] + (tgt[1] - rt[1]) * k)
         wr = (sh[0] + s * tgt[0] * (1 - .2 * side_view), sh[1] + tgt[1])
         bend = -s if tgt[1] > -40 else s
         el, wr = ik(sh, wr, 98, 92, bend)
-        tube(cv, [sh, el, wr], 44 * build, ch.get("sleeve", top))
+        tube(cv, [sh, el, wr], 44 * build, ch.get("sleeve", top), edge=trim)
         cuff = (wr[0] + (el[0] - wr[0]) * .16, wr[1] + (el[1] - wr[1]) * .16)
-        cv.drawLine(*cuff, *wr, line(ch.get("sleeve", top), 50 * build, .72))
+        cv.drawLine(*cuff, *wr, line(trim or ch.get("sleeve", top), 50 * build, 1.0 if trim else .72))
         a = ang if s > 0 else 180 - ang
+        item = st.get("prop") or ("phone" if arm_action == "phone" else None)
+        if item and s > 0:
+            held(cv, item, wr, a)          # drawn under the hand, so the fingers close on it
         hand(cv, wr, a, hs, 1 if s > 0 else -1)
         if ch["id"] == "dalton" and s < 0:
             oval(cv, wr[0], wr[1] + 34, 13, 13, fill("#F6C445"), 4)
@@ -342,24 +387,25 @@ def draw(cv, ch, st):
 
     # order: far limbs behind the body when turned
     far = -1 if turn >= 0 else 1
+    lap = []
     leg(far); leg(-far)
     if side_view > .45:
         arm(far)
     if kind == "hoodie" and not back:
-        oval(cv, sx0 - turn * 34, sh_y + 4, 86 * build, 42, fill(top, .62), 5.5)
+        oval(cv, sx0 - turn * 34, sh_y + 4, 86 * build, 42, fill(top, .62), 5.5, trim or INK)
     cx = sx0
     hem = hip_y + 12 + (64 if kind in ("coat", "torn", "dress") else 0)
     hw = whip * (1.4 if kind == "dress" else 1.12 if kind in ("coat", "torn") else 1)
     torso = [(cx - 40, sh_y - 8), (cx - wsh, sh_y + 14), (-hw - 4, hem - 14), (-hw + 8, hem), (hw - 8, hem), (hw + 4, hem - 14), (cx + wsh, sh_y + 14), (cx + 40, sh_y - 8)]
     cv.drawLine(sx0, sh_y - 14, head_c[0], head_c[1] + 90, line(INK, 46)); cv.drawLine(sx0, sh_y - 14, head_c[0], head_c[1] + 90, line("#C9DCE9", 36))
     body = path(torso)
-    shape(cv, body, shaded(top, cx - wsh, cx + wsh), 7)
+    shape(cv, body, shaded(top, cx - wsh, cx + wsh), 7, trim or INK)
     cv.save(); cv.clipPath(body, True)
     cx += turn * 30
     if not back:
         if kind == "hoodie":
-            shape(cv, path([(cx - 40, hem - 92), (cx + 40, hem - 92), (cx + 56, hem - 40), (cx - 56, hem - 40)]), fill(top, .84), 4)
-            cv.drawLine(-hw - 10, hem - 16, hw + 10, hem - 16, line(top, 20, .72))
+            shape(cv, path([(cx - 40, hem - 92), (cx + 40, hem - 92), (cx + 56, hem - 40), (cx - 56, hem - 40)]), fill(top, .84), 4, trim or INK)
+            cv.drawLine(-hw - 10, hem - 16, hw + 10, hem - 16, line(trim or top, 20 if not trim else 12, 1.0 if trim else .72))
             for s in (-1, 1):
                 sw = math.sin(t * 3 + phase + s) * 4
                 p = [(cx + s * 17, sh_y + 14), (cx + s * 24 + sw, sh_y + 48), (cx + s * 22 + sw, sh_y + 74)]
@@ -392,12 +438,16 @@ def draw(cv, ch, st):
             cv.drawPath(smooth_arc((cx - 34, sh_y - 10), (cx, sh_y + 24), (cx + 34, sh_y - 10)), line(top, 16, .7))
             cv.drawLine(-hw - 6, hem - 12, hw + 6, hem - 12, line(top, 14, .75))
     cv.restore()
+    for thigh in lap:                      # thighs sit in front of the torso: this is what reads as "seated"
+        cloth = top if kind == "dress" else pants          # a skirt covers the lap
+        tube(cv, thigh, 50 * build, cloth)
+        oval(cv, thigh[1][0], thigh[1][1], 25 * build, 24 * build, shaded(cloth, thigh[1][0] - 25, thigh[1][0] + 25))
     if side_view <= .45:
         arm(-1); arm(1)
     head(cv, head_c[0], head_c[1], ch, st.get("expr", "neutral"), st.get("viseme", "rest"), st.get("blink", False),
-         turn, back, st.get("tilt", 0) + math.sin(t * 1.9 + phase) * 1.4)
+         turn, back, st.get("tilt", 0) + math.sin(t * 1.9 + phase) * 1.4 + act * 2.2 * math.sin(t * .8 + phase * 2))
     if kind == "hoodie" and back:
-        shape(cv, smooth([(sx0 - 70, sh_y - 16), (sx0 + 70, sh_y - 16), (sx0 + 52, sh_y + 62), (sx0, sh_y + 82), (sx0 - 52, sh_y + 62)]), shaded(top, sx0 - 70, sx0 + 70))
+        shape(cv, smooth([(sx0 - 70, sh_y - 16), (sx0 + 70, sh_y - 16), (sx0 + 52, sh_y + 62), (sx0, sh_y + 82), (sx0 - 52, sh_y + 62)]), shaded(top, sx0 - 70, sx0 + 70), 5.5, trim or INK)
     if side_view > .45:
         arm(-far)
 

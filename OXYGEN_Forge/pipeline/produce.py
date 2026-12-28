@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OXYGEN Forge full production.   python pipeline/produce.py [--stage check|plan|render|audio|assemble|validate|all]
 Resumable at shot level: rerunning skips every finished shot. State: work/<project>/full/state.json"""
-import argparse, json, os, subprocess, sys, time
+import os, argparse, json, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -23,6 +23,7 @@ class Run:
         s.a = a
         s.project = ROOT / a.project
         cfg = json.loads((s.project / "config.json").read_text())["full"]
+        s.cfg = cfg
         s.files = {k: (s.project / cfg[k]).resolve() for k in ("script", "srt", "voiceover")}
         for k, f in s.files.items():
             if not f.is_file():
@@ -35,6 +36,9 @@ class Run:
         f = s.project / "corrections.py"
         if f.is_file():
             ns = {}; exec(f.read_text(), ns); ns["apply"](s.shots, s.spoken, FPS)
+        if os.environ.get("FORGE_ACTING") or getattr(s, "cfg", {}).get("acting"):
+            for q in s.shots:
+                q["acting"] = True
         s.code = render.code_hash()
         s.keys = [render.shot_key(x, [s.code, x["talk"]]) for x in s.shots]
         s.total = s.shots[-1]["f1"]
