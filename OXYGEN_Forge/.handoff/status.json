@@ -20,8 +20,10 @@
  ],
  "affected_shots": "all non-insert shots",
  "last_successful_test": "tests/test_quality.py PASS; validate PASSED",
- "render_status": "see the latest render_production run",
- "next_exact_task": "Check the run on the head commit; download artifact episode_001-final-720p30; watch and listen",
- "next_exact_command": "gh run list --workflow render_production",
- "repository": "tifkfii85-glitch/OXYGEN7"
+ "render_status": "run 52243003215 (commit 7e43556) SUCCESS incl. assemble/validate; artifact episode_001-final-720p30 (id 18027934976, expires 2027-03-28); not downloaded or watched by Claude",
+ "next_exact_task": "User downloads the artifact, watches with sound, reports timestamps to fix",
+ "next_exact_command": "https://github.com/tifkfii85-glitch/OXYGEN7/actions/runs/52243003215",
+ "repository": "tifkfii85-glitch/OXYGEN7",
+ "workflow_run": "52243003215",
+ "current_commit": "7e43556"
 }
