@@ -72,6 +72,8 @@ def murmur(r, bus, d, voices, gain):
 def bed(kind, d, seed):
     r = np.random.default_rng(seed); m = _n(d)
     bus = np.zeros((m, 2))
+    kind = {"kitchen": "cafe_night", "kitchen_night": "cafe_night", "school_gate": "lobby", "cafeteria": "restaurant", "academy": "boardroom",
+            "car_cabin": "taxi", "porch": "rooftop", "living_night": "living"}.get(kind, kind)
     def tone(lo, hi, g):
         for c in range(2):                     # independent noise per ear = width
             bus[:, c] += _band(r, m, lo, hi) * _drift(r, m, .4) * g
@@ -90,6 +92,8 @@ def bed(kind, d, seed):
         if kind == "office":
             events(r, bus, d, key, 1.6, .03, .7, clusters=6)
         events(r, bus, d, rustle, .12, .016); events(r, bus, d, scrape, .05, .012)
+    elif kind == "arena":
+        tone(90, 900, .035); murmur(r, bus, d, 18, .030); events(r, bus, d, step, .5, .02, clusters=4)
     elif kind == "bus":
         tone(25, 160, .11); tone(300, 2500, .006); events(r, bus, d, passby, .18, .05); events(r, bus, d, clink, .2, .004)
         bus += pan(np.sin(2 * np.pi * np.cumsum(47 * _drift(r, m, .5) ** .25) / SR) * .02, 0)

@@ -6,6 +6,7 @@ from engine.cast import CAST
 from engine.chars import col, fill, line, path, smooth, shape, oval, hand, INK
 
 W, H = 1280, 720
+END_LINES = (("Whose number would YOU check first?", 58, "#FFFFFF", .1), ("Comment below.", 52, "#7BFFC0", 1.0), ("Part 2 if this hits 100K likes.", 48, "#FFD861", 1.9))
 _FACE = {}
 
 def font(size, name="Poppins"):
@@ -357,9 +358,11 @@ def draw_insert(cv, kind, t, dur):
             cv.save(); cv.translate(640, 160); cv.scale(k, k); text(cv, "? ? ?", 0, 0, 110, "#FFD861", outline=INK, ow=18); cv.restore()
     elif kind == "endcard":
         backdrop(cv, "#141238", t)
-        for i, (ln, size, c, at) in enumerate((("Whose number would YOU check first?", 58, "#FFFFFF", .1), ("Comment below.", 52, "#7BFFC0", 1.0), ("Part 2 if this hits 100K likes.", 48, "#FFD861", 1.9))):
+        for i, (ln, size, c, at) in enumerate(END_LINES):
             if t > at:
                 text(cv, ln, 640, 240 + i * 140 + 24 * (1 - ease((t - at) / .4)), size, c, outline=INK, ow=12, maxw=1180)
+    elif kind.startswith("e2_"):
+        story(cv, kind[3:], t)
     else:
         raise ValueError(f"unknown insert {kind}")
     cv.restore()
@@ -420,3 +423,107 @@ def caption(cv, s, age):
     x = -w - 60 + (w + 104) * k
     rrect(cv, x - 20, 618, w + 40, 62, 16, "#FFFDF4", 5)
     cv.drawString(s, x, 661, f, fill("#1B1150"))
+
+# ---------------------------------------------------------------- episode 002
+def flying(cv, item, x, y, k, t):
+    cv.save(); cv.translate(x, y); cv.scale(k, k)
+    if item == "sheet":
+        w = math.sin(t * 7) * 30
+        cv.scale(.5, .5)
+        shape(cv, smooth([(-190, -80 + w), (0, -130 - w), (190, -70 + w), (160, 110 - w), (0, 70 + w), (-170, 120 - w)]), fill("#BFE3FF"), 8)
+    elif item == "cat":
+        cv.drawPath(path([(70, 0), (120, -30), (112, -90)], False), line("#E8873A", 26))
+        oval(cv, 0, 0, 82, 54, fill("#F29A4A"), 8); oval(cv, -74, -38, 46, 40, fill("#F29A4A"), 8)
+        for sx in (-104, -54):
+            shape(cv, path([(sx - 16, -64), (sx + 4, -102), (sx + 20, -66)]), fill("#F29A4A"), 7)
+        for ex in (-90, -62):
+            oval(cv, ex, -42, 7, 9, fill("#260A68"))
+    elif item == "drop":
+        shape(cv, smooth([(0, -30), (20, 4), (0, 26), (-20, 4)]), fill("#F2913D"), 5)
+    elif item == "books":
+        cv.rotate(t * 260)
+        for i, c in enumerate(("#3F6FB0", "#C2452F", "#2FBF71")):
+            rrect(cv, -60, -52 + i * 34, 120, 30, 6, c, 6)
+    else:
+        cv.rotate(t * 420 if item not in ("bowl",) else math.sin(t * 9) * 8)
+        chars.held(cv, item, (-30, 20), 0)
+    cv.restore()
+
+def story(cv, what, t):
+    k = pop(t / .3)
+    if what == "title":
+        backdrop(cv, "#3A1F5C", t)
+        cv.save(); cv.translate(640, 320); cv.scale(k, k)
+        text(cv, "YOUR \"WEAK\" DAD", 0, -40, 96, "#FFD861", outline=INK, ow=18)
+        text(cv, "trained you for 10 years", 0, 70, 58, "#FFFFFF", outline=INK, ow=12); cv.restore()
+    elif what in ("rule1", "rule2", "rule3"):
+        n = int(what[-1])
+        backdrop(cv, ["", "#2E8C7E", "#3A68B8", "#B5364A"][n], t)
+        cv.save(); cv.translate(640, 360); cv.scale(k, k); cv.rotate(-2)
+        paper(cv, -470, -200, 940, 400)
+        text(cv, f"RULE {n}", 0, -55, 100, "#C0283C")
+        text(cv, ["", "NEVER HIT FIRST.", "WALK AWAY WHEN YOU CAN.", "NEVER FIGHT FOR A CAMERA."][n], 0, 90, 66, "#1B1150", maxw=860)
+        cv.restore()
+    elif what == "mask":
+        backdrop(cv, "#2B2F45", t)
+        rrect(cv, 250, 60, 780, 600, 30, "#3B3148", 10)
+        shape(cv, smooth([(500, 170), (640, 120), (780, 170), (760, 360), (640, 440), (520, 360)]), chars.shaded("#9AA3B8", 500, 780), 10)
+        for sx in (-1, 1):
+            shape(cv, smooth([(640 + sx * 30, 260), (640 + sx * 112, 232), (640 + sx * 84, 300)]), fill("#20182E"), 7)
+        shape(cv, path([(612, 320), (668, 320), (640, 420)]), fill("#F2A33A"), 8)
+        rrect(cv, 320, 500, 640, 90, 24, "#4A2F22", 9); rrect(cv, 560, 480, 160, 130, 30, "#F2C14E", 9)
+        text(cv, "GRAY HERON", 640, 645, 42, "#FFD861", outline=INK)
+    elif what == "phones":
+        backdrop(cv, "#4B2F6F", t)
+        for i, x in enumerate((140, 460, 780)):
+            if t < i * .25:
+                continue
+            cv.save(); cv.translate(x + 180, 380); cv.rotate((-7, 2, 8)[i]); cv.scale(pop((t - i * .25) / .3), pop((t - i * .25) / .3))
+            phone(cv, -140, -260, 280, 520)
+            text(cv, "APRON DAD", 0, -40, 40, "#C0283C"); text(cv, "GETS DESTROYED", 0, 10, 28, "#1B1150")
+            shape(cv, path([(-30, 60), (40, 100), (-30, 140)]), fill("#E5484D"), 6)
+            cv.restore()
+    elif what == "views":
+        backdrop(cv, "#1F3C6B", t)
+        v = int(2_000_000 * ease(t / 1.3))
+        cv.save(); cv.translate(640, 330); cv.scale(k, k)
+        text(cv, f"{v:,}", 0, 0, 150, "#7BFFC0", outline=INK, ow=20); text(cv, "VIEWS", 0, 110, 70, "#FFFFFF", outline=INK, ow=12); cv.restore()
+    elif what == "ring":
+        backdrop(cv, "#27305C", t)
+        cv.save(); cv.translate(640, 360); cv.rotate(math.sin(t * 38) * 4)
+        phone(cv, -170, -310, 340, 620); text(cv, "UNKNOWN", 0, -90, 46, "#1B1150"); text(cv, "incoming call", 0, -30, 30, "#5A5480")
+        oval(cv, -60, 170, 48, 48, fill("#E5484D"), 6); oval(cv, 60, 170, 48, 48, fill("#2FBF71"), 6); cv.restore()
+    elif what == "pull":
+        backdrop(cv, "#201B33", t)
+        rrect(cv, 390, 40, 500, 700, 18, "#7A2F35", 12); rrect(cv, 790, 360, 40, 120, 18, "#E9C46A", 7)
+        text(cv, "KANE ACADEMY", 640, 170, 54, "#E9C46A", outline=INK)
+        cv.save(); cv.translate(640, 380); cv.scale(k, k); rrect(cv, -130, -66, 260, 132, 16, "#FFFDF4", 9); text(cv, "PULL", 0, 30, 84, "#1B1150"); cv.restore()
+    elif what == "mugfall":
+        backdrop(cv, "#4A3A5C", t)
+        y = 90 + min(1, (t / 1.0) ** 2) * 500
+        cv.save(); cv.translate(640, y); cv.rotate(t * 260); cv.scale(2.6, 2.6); chars.held(cv, "mug", (-30, 24), 0); cv.restore()
+    elif what == "mugsmash":
+        backdrop(cv, "#5C2F4A", t)
+        rnd = random.Random(9)
+        for _ in range(22):
+            a, r = rnd.uniform(math.pi, 2 * math.pi), rnd.uniform(90, 420)
+            p = ease(t / .45)
+            cv.save(); cv.translate(640 + math.cos(a) * r * p, 560 + math.sin(a) * r * p * .7 + 200 * max(0, t - .35) ** 2); cv.rotate(rnd.uniform(0, 360) + t * 90)
+            shape(cv, path([(-24, -16), (26, -8), (4, 24)]), fill("#3FC1C9"), 6); cv.restore()
+    elif what == "glue":
+        backdrop(cv, "#3B2F52", t)
+        cv.save(); cv.translate(640, 440); cv.scale(3.4 * (1 + .02 * t), 3.4 * (1 + .02 * t)); chars.held(cv, "mug_glued", (-30, 0), 0); cv.restore()
+        sleeve_hand(cv, 500, 440, 10, "#6FA8C9", "hold", 2.4)
+    elif what == "nine":
+        backdrop(cv, "#232048", t)
+        for i in range(9):
+            lit = i < 2 and t > i * .2
+            rrect(cv, 420, 620 - i * 68, 440, 54, 14, "#7BFFC0" if lit else "#4A4578", 6)
+            text(cv, f"LEVEL {i + 1}", 640, 660 - i * 68, 32, "#1B1150" if lit else "#C9C6F0")
+        text(cv, "DAD QUIT HERE", 1060, 565, 36, "#FFD861", outline=INK)
+    elif what in ("knock1", "knock2"):
+        backdrop(cv, "#17132E", t)
+        rrect(cv, 440, 40, 400, 700, 14, "#6B3F2A", 12); oval(cv, 790, 400, 20, 20, fill("#E9C46A"), 6)
+        text(cv, "KNOCK", 640 + math.sin(t * 60) * 8 * max(0, 1 - t * 3), 330, 110 if what == "knock1" else 140, "#FFFFFF", outline=INK, ow=18)
+    else:
+        raise ValueError(f"unknown insert e2_{what}")

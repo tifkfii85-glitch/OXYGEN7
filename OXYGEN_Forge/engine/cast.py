@@ -32,3 +32,18 @@ for i in range(16):  # background people: varied age, size, hair, clothes
     CAST[f"x{i}"] = C(f"x{i}", [1.72, 1.6, 1.8, 1.5, 1.66, 1.76][i % 6], _TOP[i % 8], kind=["sweater", "suit", "hoodie", "coat"][(i // 2) % 4],
                       hair=_HAIR[(i * 3) % 8], hair_color=_HC[i % 6], build=[1, .9, 1.15, .85][i % 4], pants=["#2E3252", "#4A4038", "#25204A"][i % 3],
                       glasses="#2A2040" if i % 5 == 0 else None)
+
+# ---- episode 002: "Your WEAK dad trained you for 10 years"
+for _c in [
+    C("gary", 1.76, "#6FA8C9", kind="apron", apron="#FF78B0", hair="short", hair_color="#7A4A2A", glasses="#3A2A55", mustache="#7A4A2A", pants="#5A6B8C", shoe="#7A4A32", build=1.02),
+    C("victor", 1.86, "#2A1F2E", kind="coat", hair="slick", hair_color="#C9CBD8", beard="#8D8A99", pants="#221C2A", build=1.14, legs=1.06, shoe="#141018"),
+    C("brock", 1.76, "#C23B3B", kind="hoodie", hair="short", hair_color="#E2B04A", pants="#343A52", build=1.18, shoe="#F4F3FF"),
+    C("leo", 1.68, "#F0A030", kind="sweater", hair="curly", hair_color="#3A2418", glasses="#2A2040", pants="#3B4A6B", build=.9, shoe="#E5484D"),
+    C("ivy", 1.64, "#2FA89A", kind="sweater", hair="ponytail", hair_color="#241A33", pants="#3A3560", build=.9, shoe="#F4F3FF"),
+    C("mom", 1.66, "#8C4BB5", kind="sweater", hair="long", hair_color="#5A2A1E", pants="#3A3560", build=.95, shoe="#5A2A40"),
+    C("titan", 2.08, "#2E6B4F", kind="sweater", hair="flat", hair_color="#1C1A2A", beard="#1C1A2A", pants="#22252F", build=1.5, legs=1.08, shoe="#D9D9E4"),
+    C("ref", 1.74, "#F1F1F8", kind="suit", tie="#15151F", hair="short", hair_color="#2A1E18", pants="#20222E"),
+    C("lunch", 1.62, "#D97F8F", kind="apron", apron="#F4F3FF", hair="bun", hair_color="#8A5A3A", pants="#4D4570", build=1.15),
+    C("grandma", 1.50, "#A33A55", kind="sweater", hair="bun", hair_color="#F1F1F6", glasses="#B98A2A", pants="#43304A", legs=.82),
+]:
+    CAST[_c["id"]] = _c

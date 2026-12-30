@@ -11,7 +11,8 @@ defaults:
     shell: bash
     working-directory: OXYGEN_Forge
 env:
-  SEG: OXYGEN_Forge/work/episode_001/full/segments
+  FORGE_PROJECT: projects/episode_002
+  SEG: OXYGEN_Forge/work/episode_002/full/segments
 jobs:
   render:
     runs-on: ubuntu-24.04
@@ -36,15 +37,15 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: ${{ env.SEG }}
-          key: seg-${{ matrix.chunk }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: seg-${{ matrix.chunk }}-
+          key: ep2-seg-${{ matrix.chunk }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ep2-seg-${{ matrix.chunk }}-
       - name: Render (resumes; stops itself before the job limit)
         run: python pipeline/produce.py --stage render --chunk ${{ matrix.chunk }} --chunks 8 --budget 160
       - uses: actions/cache/save@v4
         if: always()
         with:
           path: ${{ env.SEG }}
-          key: seg-${{ matrix.chunk }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: ep2-seg-${{ matrix.chunk }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'segments-${{ matrix.chunk }}', path: '${{ env.SEG }}', overwrite: true}
@@ -66,16 +67,16 @@ jobs:
         if: always()
         run: |
           {
-            echo "commit: $GITHUB_SHA"; echo "run: $GITHUB_RUN_ID"; echo "episode: episode_001 (all frames)"
-            echo "artifact: episode_001-final-720p30"
-            cat work/episode_001/full/validation.json
+            echo "commit: $GITHUB_SHA"; echo "run: $GITHUB_RUN_ID"; echo "episode: episode_002 (all frames)"
+            echo "artifact: episode_002-final-720p30"
+            cat work/episode_002/full/validation.json
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: episode_001-final-720p30
+          name: episode_002-final-720p30
           path: |
-            OXYGEN_Forge/work/episode_001/full/*.mp4
-            OXYGEN_Forge/work/episode_001/full/*.srt
-            OXYGEN_Forge/work/episode_001/full/validation.json
-            OXYGEN_Forge/work/episode_001/full/breakdown
+            OXYGEN_Forge/work/episode_002/full/*.mp4
+            OXYGEN_Forge/work/episode_002/full/*.srt
+            OXYGEN_Forge/work/episode_002/full/validation.json
+            OXYGEN_Forge/work/episode_002/full/breakdown

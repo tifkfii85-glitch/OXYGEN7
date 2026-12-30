@@ -7,7 +7,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "pipeline")]
 import produce
 from engine import contact, gl, render, sets
 
-r = produce.Run(argparse.Namespace(project=str(ROOT / "projects/episode_001")))
+r = produce.Run(argparse.Namespace(project=str(ROOT / __import__("os").environ.get("FORGE_PROJECT", "projects/episode_002"))))
 fr = render.Frames.__new__(render.Frames)      # staging needs no GPU
 fr.sets, fr.staged = {}, {}
 

@@ -111,6 +111,7 @@ EXPR = {
     "doubt": (6, -2, 0, .9, .42, "side"), "pain": (-12, 6, -2, .25, .5, "wavy"),
     "evil": (16, -10, -2, .9, .5, "smirk"), "warm": (-4, 1, 6, 1.0, .2, "smile"),
     "tired": (-6, 6, -2, .9, .55, "flat"), "determined": (11, -7, -3, 1.0, .3, "flat"),
+    "cry": (-13, 7, 2, .7, .35, "wavy"),
 }
 VISEMES = ("rest", "a", "e", "o", "m")
 
@@ -195,6 +196,10 @@ def head(cv, cx, cy, ch, expr, viseme, blink, turn, back=False, tilt=0, gaze=0.0
             shape(cv, smooth([(mx - 36, my - 4), (mx, my - 18), (mx + 36, my - 4), (mx + 18, my + 2), (mx, my - 6), (mx - 18, my + 2)]), fill(ch["mustache"]), 3)
         if ch.get("beard"):
             shape(cv, smooth([(-R + 8 + turn * 20, 36), (mx - 34, my + 20), (mx, my + 24), (mx + 34, my + 20), (R - 8 + turn * 20, 36), (62, 104), (0, 120), (-62, 104)]), shaded(ch["beard"], -90, 90), 4)
+        if expr == "cry":
+            for s in (-1, 1):
+                k = (s * .5 + .5 + gaze * 0 + tilt * 0) * 0
+                oval(cv, fx + s * 52, 44 + k, 7, 13, fill("#69D3FF"), 3)
         cv.drawPath(smooth_arc((R * .62, R * .66), (R * .86, R * .42), (R * .9, R * .08)), line("#FFFFFF", 6))
     # hair over the head
     if hair:
@@ -207,7 +212,7 @@ def head(cv, cx, cy, ch, expr, viseme, blink, turn, back=False, tilt=0, gaze=0.0
         elif hair == "curly":
             for i in range(19):
                 a = math.pi * (1.0 + i / 18 * 1.0)
-                for rr, sz in ((108, 34), (78, 36)):
+                for rr, sz in ((100, 25), (80, 30)):
                     oval(cv, math.cos(a) * rr, math.sin(a) * rr - 6, sz, sz, shaded(hc, math.cos(a) * rr - sz, math.cos(a) * rr + sz), 4)
         elif hair == "flat":
             shape(cv, smooth([(-112, -34), (-100, -150), (-88, -166), (88, -166), (102, -150), (112, -34), (84, -78), (0, -84), (-84, -78)]), shaded(hc, -110, 110))
@@ -276,6 +281,17 @@ def targets(action, t, side, phase):
         return ((-52 + 20 * abs(s(t * 11)), 62), -150, "open")
     if action == "brief":
         return ((24, 170), 88, "fist")
+    if action == "punch":
+        k = max(0, s(t * 7.5)) ** .6
+        return ((40 + 138 * k, 30 - 24 * k), -6, "fist") if r else ((-20, 34), -110, "fist")
+    if action == "guard":
+        return ((-30 + s(t * 6 + side) * 6, 18 + s(t * 7 + side) * 7), -105, "fist")
+    if action == "catch":
+        return ((104 + s(t * 2) * 3, -8), -42, "hold") if r else rest
+    if action == "throw":
+        k = s(t * 5.5); return ((78 + 52 * k, -60 + 70 * k), -50 + 60 * k, "open") if r else rest
+    if action == "behind":
+        return ((-52, 132 + s(t * 2 + side)), 150, "relaxed")
     if action == "hips":
         return ((6, 118 + s(t * 2) * 3), 150, "fist")
     return rest
@@ -289,6 +305,26 @@ def held(cv, item, wrist, ang):
     elif item == "cup":
         shape(cv, path([(x - 27, y - 62), (x + 27, y - 62), (x + 19, y + 2), (x - 19, y + 2)]), fill("#FFFFFF"), 5)
         box(23, 11, -28, "#B5763E"); box(30, 5, -66, "#F4E2C0")
+    elif item == "bowl":
+        shape(cv, smooth([(x - 52, y - 34), (x + 52, y - 34), (x + 34, y + 6), (x - 34, y + 6)]), fill("#FFFFFF"), 5)
+        oval(cv, x, y - 33, 50, 13, fill("#F2913D"), 4)
+        for k in (-18, 14):
+            cv.drawPath(smooth_arc((x + k, y - 52), (x + k + 14, y - 72), (x + k, y - 92)), line("#FFFFFF", 7))
+    elif item in ("egg", "apple", "ball"):
+        oval(cv, x, y - 14, 19, 24 if item == "egg" else 21, fill({"egg": "#FFF3DC", "apple": "#E5383B", "ball": "#F2B632"}[item]), 5)
+    elif item in ("mug", "mug_glued"):
+        box(25, 29, -28, "#3FC1C9"); oval(cv, x + 34, y - 30, 12, 15, fill("#3FC1C9", 1, 0), 8)
+        if item == "mug_glued":
+            cv.drawPath(path([(x - 22, y - 50), (x - 2, y - 30), (x - 14, y - 16), (x + 6, y - 2)], False), line("#FFE08A", 6))
+    elif item == "bottle":
+        box(15, 38, -34, "#2FBF71"); box(7, 12, -82, "#2FBF71")
+    elif item == "broom":
+        cv.drawLine(x, y - 190, x, y + 90, line("#B5763E", 14))
+        shape(cv, path([(x - 20, y + 78), (x + 20, y + 78), (x + 44, y + 140), (x - 44, y + 140)]), fill("#E9B44C"), 5)
+    elif item == "sheet":
+        shape(cv, smooth([(x - 96, y - 34), (x, y - 48), (x + 74, y - 30), (x + 60, y + 96), (x - 4, y + 78), (x - 86, y + 100)]), fill("#BFE3FF"), 5)
+    elif item == "camera":
+        box(40, 28, -26, "#22222E"); oval(cv, x + 8, y - 26, 17, 17, fill("#7FC8F8"), 6); oval(cv, x - 24, y - 46, 6, 6, fill("#FF3B4E"))
     elif item == "paper":
         box(30, 40, -28, "#FFFFFF")
     elif item == "money":
@@ -309,6 +345,10 @@ def draw(cv, ch, st):
     cyc = t * freq + phase
     bob = (abs(math.sin(cyc)) * (-22 if running else -10)) if walking else math.sin(t * 2.3 + phase) * 3.5
     hip_y = -215 * legk if not sitting else -(st.get("hip") or 130 * legk)
+    kneeling = action.startswith("kneel")
+    if kneeling:
+        hip_y = -118 * legk
+        arm_action = action[6:] if "_" in action else "hold"
     act, since = st.get("acting", 0), st.get("since", 9)
     hip_y += bob * (1 if walking else 0)
     lean = (16 if running else 5) * (1 if turn >= 0 else -1) * min(1, abs(turn) * 1.5) if walking else math.sin(t * 1.1 + phase) * 1.3
@@ -343,6 +383,9 @@ def draw(cv, ch, st):
             ankle = (knee[0] + s * 2, min(-16, knee[1] + 118))
             tube(cv, [knee, ankle], 36 * build, pants)
             thigh = [(hx - s * 6, hip_y - 4), knee]
+        elif kneeling:
+            knee = (hx + s * 26 + turn * 40, -26)
+            ankle = (hx + s * 2 - turn * 40, -16)
         elif walking:
             ph = cyc + (0 if s < 0 else math.pi)
             swing = math.sin(ph) * (105 if running else 66) * turn

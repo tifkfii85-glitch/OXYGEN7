@@ -39,6 +39,8 @@ class Run:
         if os.environ.get("FORGE_ACTING") or getattr(s, "cfg", {}).get("acting"):
             for q in s.shots:
                 q["acting"] = True
+        from engine import inserts
+        inserts.END_LINES = getattr(s.direction, "END_LINES", inserts.END_LINES)
         s.code = render.code_hash()
         s.keys = [render.shot_key(x, [s.code, x["talk"]]) for x in s.shots]
         s.total = s.shots[-1]["f1"]
@@ -144,7 +146,7 @@ class Run:
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--project", default="projects/episode_001")
+    p.add_argument("--project", default=os.environ.get("FORGE_PROJECT", "projects/episode_002"))
     p.add_argument("--stage", default="all", choices="check plan render audio assemble validate all".split())
     p.add_argument("--chunk", type=int, default=0); p.add_argument("--chunks", type=int, default=1)
     p.add_argument("--shots", help="a-b: only these shot ids")

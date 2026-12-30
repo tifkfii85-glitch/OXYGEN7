@@ -192,7 +192,15 @@ class Frames:
             ppu = round(ppu * 20) / 20
             rgba = chars.sprite(CAST[cid], state, ppu)
             L, Tp, R, B = chars.BOX
-            P = lambda ux, uy: tuple(base + right * ux * upm + np.array([0, -uy * upm, 0]))
+            if a["action"].startswith("down"):       # knocked down: the whole figure tips over and lands
+                k = min(1.0, lt / .45)
+                ang = math.radians(78 * k * k) * (1 if a["turn"] >= 0 else -1)
+                c_, s_ = math.cos(ang), math.sin(ang)
+                P = lambda ux, uy: tuple(base + right * (ux * c_ - uy * s_) * upm + np.array([0, max(.02, -uy * c_ - ux * s_ + 70 * k) * upm, 0]))
+                hy_top = 60 * upm
+                top = base + [0, hy_top, 0]
+            else:
+                P = lambda ux, uy: tuple(base + right * ux * upm + np.array([0, -uy * upm, 0]))
             sprites.append((rgba, [P(L, B), P(R, B), P(L, Tp), P(R, Tp)], st.env["tint"], 1.0, cid))
             hashes[cid] = zlib.crc32(rgba.tobytes())
             head = base + [0, hy + 135 * upm, 0]
@@ -237,6 +245,21 @@ class Frames:
                     img, anchors, hashes, visible = s.world(shot, wt, wlt, dur, frame, punch)
                     surf = skia.Surface(img, colorType=skia.kRGBA_8888_ColorType)
         cv = surf.getCanvas()
+        if not shot["ins"] and shot.get("fly"):
+            staged = s.stage(shot, punch_at is not None and i >= punch_at)[0]
+            eye, tgt, fov, _ = camera(staged, lt, dur, punch_at is not None and i >= punch_at)
+            vp = gl.perspective(fov, W / H) @ gl.look_at(eye, tgt)
+            for item, a_, b_, t0, d_, arc in shot["fly"]:
+                k = (lt - t0) / d_
+                if k < 0 or (k > 1 and item not in ("sheet", "bowl")):
+                    continue
+                k = min(1.0, k)
+                p = np.array(a_) + (np.array(b_) - np.array(a_)) * k + np.array([0, arc * 4 * k * (1 - k), 0])
+                q = vp @ np.array([*p, 1.0])
+                if q[3] <= .1:
+                    continue
+                scale = H / 2 / (q[3] * math.tan(math.radians(fov) / 2)) / 300
+                inserts.flying(cv, item, (q[0] / q[3] + 1) / 2 * W, (1 - q[1] / q[3]) / 2 * H, scale, lt)
         if not shot["ins"]:
             env = s.set(shot["set"]).env
             if env["rain"]:

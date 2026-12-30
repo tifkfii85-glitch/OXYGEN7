@@ -544,3 +544,127 @@ SETS = {
     "bedroom": bedroom, "bus": bus, "office": office, "restaurant": restaurant, "alley": alley,
     "street_night": street, "taxi": taxi, "rooftop": rooftop, "boardroom": boardroom, "elevator": elevator, "lobby": lobby, "tower": tower,
 }
+
+# ---------------------------------------------------------------- episode 002
+def kitchen(night=False):
+    env = dict(NIGHT, lights=[((0, 2.6, .4), rgb("#C98A4A"))], tint=(.93, .86, .9)) if night else dict(INDOOR, suncol=rgb("#8C7048"), tint=(1.0, .98, .96))
+    s = Set(**env)
+    room(s, "#F2C879" if not night else "#8A6E6A", "#C98A5A", w=9, back=-2.8)
+    s.checker("#F1E3C8", "#6FB7A8", -4.5, 4.5, -2.8, 6, .7)
+    s.window(0, 1.15, -2.69, 1.8, 1.4, "#1D2A55" if night else "#AEDFF7", "#FFFFFF", .8)
+    for x, w in ((-2.7, 2.6), (2.5, 2.2)):
+        s.box(x, 0, -2.45, w, .9, .6, "#2F8F83"); s.box(x, .9, -2.45, w + .1, .06, .66, "#F4E2C0")
+        s.box(x, 1.75, -2.6, w, .8, .35, "#2F8F83")
+    s.box(-3.0, .96, -2.4, .55, .06, .45, "#22222E"); s.cyl(-3.0, 1.02, -2.4, .18, .22, "#C9CED8"); s.steam(-3.0, 1.26, -2.4, 4)
+    s.box(3.9, 0, -2.4, .8, 1.9, .65, "#F4F6FA"); s.box(3.55, .9, -2.06, .05, .6, .04, "#8A909C")
+    s.sign(-1.55, 1.9, -2.67, .8, .5, "SOUP\nIS LIFE", "#FFF6DA", "#C0283C", .25)
+    s.table(2.6, .3, 1.1, .75, cloth="#E5686F"); s.chair(1.8, .3); s.chair(3.4, .3); s.cup(2.6, .73, .3)
+    s.plant(-4.0, -1.7, 1.5)
+    return s
+
+def garage():
+    s = Set(**dict(NIGHT, suncol=rgb("#3A3A58"), ambsky=rgb("#666A96"), tint=(.86, .84, .98), lights=[((0, 2.3, -.4), rgb("#E8B058"))]))
+    room(s, "#6A6478", "#54505F", w=8, back=-2.8)
+    for y in (1.0, 1.7, 2.4):
+        s.box(-2.9, y, -2.55, 1.6, .06, .4, "#8A5A38")
+        for i in range(4):
+            s.box(-3.5 + i * .4, y + .06, -2.55, .28, .22 + i % 2 * .12, .28, ["#C2543D", "#3A68B8", "#C99A2E"][i % 3])
+    s.box(1.5, 1.3, -2.68, 1.5, 1.5, .06, "#3B3148")
+    s.ball(1.5, 2.35, -2.55, .27, "#9AA3B8", 1.1); s.box(1.5, 2.06, -2.5, .12, .22, .1, "#F2A33A")
+    s.box(1.5, 1.55, -2.6, 1.1, .16, .05, "#4A2F22"); s.ball(1.5, 1.63, -2.55, .15, "#F2C14E", .9)
+    s.cyl(0, 2.6, -.4, .006, 1.0, "#222230", 6); s.ball(0, 2.58, -.4, .11, "#FFE9B0", e=1)
+    s.box(3.1, 0, -1.9, 1.3, .7, .9, "#44557A")
+    return s
+
+def school_gate():
+    s = Set(sundir=(.4, .75, .5), suncol=rgb("#8F7C58"), ambsky=rgb("#B4C0DA"), sky_top=rgb("#3F8FE0"), sky_bot=rgb("#D5EEFB"))
+    s.floor("#596072", -40, 40, -40, 30); s.floor("#CFC7BA", -14, 14, -3.0, 6, .01)
+    s.building(0, -8, 9, 5.2, "#D9704F", "#8C3F33", seed=4)
+    s.sign(0, 3.9, -7.9, 4.2, .6, "WESTFIELD HIGH", "#1F3C6B", "#FFFFFF", .5)
+    for x in (-3.4, 3.4):
+        s.box(x, 0, -3.3, .6, 2.4, .6, "#E8C98F"); s.ball(x, 2.6, -3.3, .25, "#E9C46A")
+    for i in range(9):
+        for sx in (-1, 1):
+            s.box(sx * (3.9 + i * .35), 0, -3.3, .05, 1.6, .05, "#2C3242")
+    for x in (-6.5, 6.5):
+        s.tree(x, -4.5, 1.2)
+    s.car(-4.6, -2.1, "#15151F")
+    for k, (cx, cy) in enumerate(((-6, 8), (5, 9))):
+        s.cloud(cx, cy, -14, 1.2, seed=k)
+    return s
+
+def cafeteria():
+    s = Set(**dict(INDOOR, ambsky=rgb("#C9C8D8"), suncol=rgb("#77684E")))
+    room(s, "#F0D9A8", "#B7BFD0", w=12, back=-3.6)
+    s.checker("#D9DEEA", "#9FB0CF", -6, 6, -3.6, 6, .8)
+    for x in (-3.8, 0, 3.8):
+        s.window(x, 1.2, -3.49, 2.4, 1.6, "#BFE4FA", "#3A68B8", .85)
+    s.sign(0, 3.2, -3.46, 2.6, .42, "CAFETERIA", "#C2452F", "#FFFFFF", .4)
+    s.box(-4.4, 0, -2.6, 2.4, .95, .7, "#C9CED8"); s.box(-4.4, .95, -2.6, 2.5, .08, .76, "#7A828F")
+    for i, c in enumerate(("#E5484D", "#F2C14E", "#2FBF71")):
+        s.box(-5.1 + i * .65, 1.03, -2.55, .45, .1, .4, c)
+    for x, z in ((-2.9, -.9), (2.9, -.9), (-3.8, 1.1), (3.8, 1.1)):
+        s.table(x, z, 1.5, .7, top="#E9573F" if x < 0 else "#3A68B8", leg="#59606F")
+        s.chair(x - .95, z, "#59606F"); s.chair(x + .95, z, "#59606F"); s.cup(x, .73, z)
+    return s
+
+def living(night=False):
+    env = dict(NIGHT, lights=[((-2.2, 2.0, -1.0), rgb("#D89A58")), ((2.0, 2.3, .8), rgb("#6A5A8A"))], tint=(.9, .85, .94)) if night else dict(INDOOR, suncol=rgb("#8C7450"))
+    s = Set(**env)
+    room(s, "#7FB0A0" if not night else "#546A78", "#A8704A", w=9, back=-2.8)
+    s.floor("#B5455A", -2.2, 2.2, -1.4, 1.4, .006)
+    s.box(3.1, 0, -2.66, 1.1, 2.35, .06, "#6B3F2A"); s.ball(2.72, 1.1, -2.58, .07, "#E9C46A")
+    s.window(-.6, 1.1, -2.69, 1.6, 1.4, "#141C40" if night else "#AEDFF7", "#FFFFFF", .75)
+    s.box(-2.8, 0, -1.9, 2.0, .42, .8, "#3E7BC4"); s.box(-2.8, .42, -2.22, 2.0, .6, .2, "#3E7BC4")
+    for sx in (-1.0, 1.0):
+        s.box(-2.8 + sx, 0, -1.9, .22, .62, .82, "#33679F")
+    s.box(1.2, 0, -2.4, 1.0, .5, .45, "#59405A"); s.box(1.2, .5, -2.45, .95, .6, .1, "#22222E"); s.box(1.2, .55, -2.39, .85, .5, .01, "#7FC8F8", 1)
+    s.table(2.2, .5, .8, .6, h=.5); s.cup(2.2, .5, .5, "#3FC1C9")
+    s.cyl(-4.0, 0, -2.3, .03, 1.5, "#4A4A55"); s.cyl(-4.0, 1.5, -2.3, .28, .3, "#FFE3A0", 14, r2=.16, e=.9)
+    s.plant(4.1, -2.1, 1.6)
+    return s
+
+def academy():
+    s = Set(**dict(NIGHT, suncol=rgb("#4A3A50"), ambsky=rgb("#7A6A8E"), tint=(.92, .84, .9), lights=[((-1.8, 2.8, .2), rgb("#C95A48")), ((2.0, 2.8, .2), rgb("#5A78C8"))]))
+    room(s, "#4A2F3C", "#33303F", w=11, back=-3.6)
+    s.floor("#8E2F3A", -3.2, 3.2, -2.2, 2.2, .008); s.floor("#B9444F", -2.4, 2.4, -1.6, 1.6, .012)
+    for x in (-4.2, 3.6, 4.6):
+        s.cyl(x, 2.0, -1.8, .006, 1.6, "#222230", 6); s.cyl(x, .7, -1.8, .26, 1.3, "#C2452F", 14); s.cyl(x, 1.9, -1.8, .27, .1, "#22222E", 14)
+    s.sign(0, 2.75, -3.46, 3.0, .55, "KANE ACADEMY", "#17111E", "#E9C46A", .8)
+    for x in (-2.4, -1.2, 0, 1.2, 2.4):
+        s.box(x, 1.5, -3.48, .8, .9, .03, "#2A2438"); s.ball(x, 1.95, -3.4, .14, "#E9C46A")
+    return s
+
+def arena():
+    s = Set(**dict(INDOOR, ambsky=rgb("#A9A6C8"), suncol=rgb("#8A7A60"), lights=[((0, 3.4, .5), rgb("#8A7040")), ((-3, 3, -1), rgb("#4A5A9A"))]))
+    room(s, "#2C2A52", "#C08A55", w=14, back=-5.0, h=8)
+    s.floor("#2E63B8", -3.4, 3.4, -2.3, 2.3, .008); s.floor("#E9C46A", -2.9, 2.9, -1.9, 1.9, .011); s.floor("#3A78D0", -2.75, 2.75, -1.75, 1.75, .014)
+    rnd = random.Random(31)
+    for row in range(3):
+        s.box(0, row * .45, -3.4 - row * .55, 13, .45, .55, "#4A3F6B")
+        for i in range(24):
+            x = -6 + i * .52 + rnd.uniform(-.1, .1)
+            z, base, col_, ph = -3.4 - row * .55, (row + 1) * .45, rnd.choice(["#E5484D", "#F2C14E", "#2FBF71", "#3A9AD9", "#C86AD0", "#F4F3FF"]), rnd.uniform(0, 6)
+            s.mover(lambda: (s.cyl(x, base, z, .17, .34, col_, 8, r2=.1), s.ball(x, base + .5, z, .15, "#EBD9CF", n=6)),
+                    lambda t, ph=ph: (0, abs(math.sin(t * 4.5 + ph)) * .09, 0))
+    s.sign(0, 3.2, -4.88, 4.0, .7, "SATURDAY SHOWDOWN", "#7A1F2E", "#FFD861", .8)
+    for x in (-5.2, 5.2):
+        s.box(x, 3.3, -4.6, .7, .3, .2, "#FFF6DA", 1)
+    return s
+
+def porch():
+    s = Set(**dict(NIGHT, lights=[((-1.0, 2.6, -1.6), rgb("#E8A85C"))]))
+    s.floor("#3C4154", -40, 40, -40, 30); s.floor("#6A6C80", -8, 8, -3.0, 4, .01)
+    s.building(0, -3.2, 7, 4.4, "#5C4A66", lit="#FFD27A", seed=12, door=False)
+    s.box(-1.3, 0, -3.1, 1.2, 2.3, .08, "#7A2F35"); s.ball(-1.3, 2.65, -3.0, .14, "#FFE9A8", e=1)
+    s.sign(1.2, 2.4, -3.1, 2.2, .45, "KANE ACADEMY", "#17111E", "#E9C46A", .9)
+    s.lamp(3.6, -1.8, True); s.tree(-4.6, -2.0)
+    return s
+
+def car_cabin():
+    s = taxi()
+    s.env.update(sky_top=rgb("#D98A5A"), sky_bot=rgb("#FFE2B0"), suncol=rgb("#8A6A48"), ambsky=rgb("#B9A0A8"), tint=(1.0, .93, .86))
+    return s
+
+SETS.update({"kitchen": kitchen, "kitchen_night": lambda: kitchen(True), "garage": garage, "school_gate": school_gate, "cafeteria": cafeteria,
+             "living": living, "living_night": lambda: living(True), "academy": academy, "arena": arena, "porch": porch, "car_cabin": car_cabin})

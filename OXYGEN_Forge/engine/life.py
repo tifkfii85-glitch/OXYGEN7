@@ -6,7 +6,7 @@ import math, zlib
 
 PLACE = {"restaurant": ("sip", "eat", "talk", "talk"), "cafe": ("sip", "talk", "sip"), "cafe_night": ("sip", "talk"),
          "office": ("type", "paper", "type", "talk"), "boardroom": ("paper", "note", "talk"),
-         "lobby": ("talk", "paper"), "bus": ("talk", "adjust"), "rooftop": ("talk",), "taxi": ("adjust",)}
+         "lobby": ("talk", "paper"), "cafeteria": ("eat", "sip", "talk"), "kitchen": ("talk",), "arena": ("talk",), "school_gate": ("talk", "adjust"), "bus": ("talk", "adjust"), "rooftop": ("talk",), "taxi": ("adjust",)}
 # hand target (x outward, y down from the shoulder), hand angle, hand shape, prop
 ARMS = {"sip": ((-30, 26), -120, "hold", "cup"), "eat": ((-36, 30), -130, "hold", None),
         "talk": ((60, 70), 5, "open", None), "type": ((-18, 118), 20, "relaxed", None),
@@ -54,7 +54,8 @@ def behaviour(cid, t, place, background, seated, toward, cue=None):
     return r
 
 # set: list of (extra cast id, z, speed m/s, lane half width, action prop)
-PASSERS = {"restaurant": [("x8", -2.45, .75, 7.0, "cup")], "lobby": [("x5", -2.2, .9, 8.0, "paper")],
+PASSERS = {"school_gate": [("x6", -2.7, .9, 10.0, "paper"), ("x9", -2.9, -.8, 10.0, None)], "cafeteria": [("x8", -2.3, .7, 8.0, "cup")],
+           "restaurant": [("x8", -2.45, .75, 7.0, "cup")], "lobby": [("x5", -2.2, .9, 8.0, "paper")],
            "office": [("x7", -2.75, .7, 8.0, "paper")], "street_night": [("x6", -3.3, 1.0, 11.0, None), ("x9", -3.9, -.8, 11.0, None)],
            "cafe_ext": [("x6", -3.3, .9, 10.0, None), ("x10", -3.8, -.75, 10.0, None)], "cafe": [("x10", -2.2, .5, 7.0, "cup")]}
 

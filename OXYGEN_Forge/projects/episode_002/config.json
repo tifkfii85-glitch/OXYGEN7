@@ -1,0 +1,8 @@
+{
+ "full": {
+  "script": "input/script.docx",
+  "srt": "input/voiceover.srt",
+  "voiceover": "input/voiceover.mp3",
+  "acting": true
+ }
+}

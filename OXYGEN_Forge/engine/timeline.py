@@ -79,13 +79,13 @@ def build(project, srt_path, voice_duration, gaps):
             cur_set = sh.get("set") or cur_set
             prev_cast = parse_cast(sh.get("cast"), prev_cast)
             shots.append(dict(scene=sc["n"], set=cur_set, t=t, cam=sh["cam"], cast=prev_cast, phrase=sh["at"],
-                              **{k: sh.get(k) for k in ("w", "ins", "cap", "sfx", "talk", "fx")}))
+                              **{k: sh.get(k) for k in ("w", "ins", "cap", "sfx", "talk", "fx", "fly")}))
     shots[0]["t"] = 0.0
     for i in range(1, len(shots)):   # every shot stays on screen for at least 0.4 s
         shots[i]["t"] = max(shots[i]["t"], shots[i - 1]["t"] + .4)
     total = voice_duration + d.END_CARD
-    shots.append(dict(scene=10, set="lobby", t=voice_duration, cam="-", cast={}, phrase="(end card)", w=None, ins="endcard",
-                      cap=None, sfx=None, talk=None, fx=None))
+    shots.append(dict(scene=d.SCENES[-1]["n"], set=getattr(d, "END_SET", "lobby"), t=voice_duration, cam="-", cast={}, phrase="(end card)", w=None, ins="endcard",
+                      cap=None, sfx=None, talk=None, fx=None, fly=None))
     f = [round(s["t"] * FPS) for s in shots] + [round(total * FPS)]
     for i, s in enumerate(shots):
         s.update(id=i, f0=f[i], f1=f[i + 1])
