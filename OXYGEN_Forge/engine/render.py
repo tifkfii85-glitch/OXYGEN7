@@ -3,7 +3,7 @@ import hashlib, json, math, os, subprocess, zlib
 from pathlib import Path
 import numpy as np
 import skia
-from engine import chars, contact, inserts, sets, gl, staging
+from engine import chars, contact, inserts, life, sets, gl, staging
 from engine.cast import CAST
 from engine.timeline import FPS
 
@@ -12,7 +12,7 @@ ENGINE = Path(__file__).parent
 
 def code_hash():
     h = hashlib.sha256()
-    for n in ("chars.py", "cast.py", "sets.py", "gl.py", "inserts.py", "render.py", "contact.py", "staging.py"):
+    for n in ("chars.py", "cast.py", "sets.py", "gl.py", "inserts.py", "render.py", "contact.py", "staging.py", "life.py"):
         h.update((ENGINE / n).read_bytes())
     return h.hexdigest()[:12]
 
@@ -115,7 +115,11 @@ class Frames:
                 hy, upm = head_y(cid, a)
                 return np.array([x, hy + step_height(sh_, z), z]), upm
             focus = shot["cam"].split(":")[1].split("+")
-            cast, lift = staging.solve(sh, focus, camera, head_point, project, W, H)
+            taken = [(a["x"], a["z"]) for a in cast.values() if "seat_top" in a]
+            free = contact.free_seats(s.set(shot["set"]).seats, taken)
+            cast, lift = staging.solve(sh, focus, camera, head_point, project, W, H, free)
+            if shot.get("acting"):
+                cast.update(life.passers(shot, shot["f0"] / FPS, CAST))
             s.staged[k] = dict(sh, cast=cast, lift=lift), chairs
         return s.staged[k]
 
@@ -137,12 +141,23 @@ class Frames:
         extra = {}
         if shot.get("acting"):          # opt-in body acting / micro-motion
             bg = cid.startswith("x")
-            ph = seed % 628 / 100
-            extra = dict(acting=.45 if bg else 1.0, since=lt)
-            if bg:
-                turn += .14 * max(-1, min(1, 3 * math.sin(t * .45 + ph)))
+            extra = dict(acting=.7 if bg else 1.0, since=lt)
+            speaking = vis != "rest" or speaker
+            if not speaking and not a.get("passer") and action in ("stand", "sit", "brief", "talk", "sit_talk"):
+                who = shot["talk"] or shot["cam"].split(":")[1].split("+")[0]
+                tx = shot["cast"].get(who, {}).get("x", 0.0)
+                cue = lt if (shot["w"] or shot["sfx"]) else None
+                m = life.behaviour(cid, t, shot["set"], bg, action.startswith("sit"),
+                                   1 if tx > a["x"] else -1, cue)
+                turn += m["turn"]
+                extra.update(mtilt=m["tilt"], mlean=m["lean"], gaze=m["gaze"])
+                if m["arm"]:
+                    target, ang, hand_shape, prop = life.ARMS[m["arm"]]
+                    extra.update(micro=(target, ang, hand_shape, round(m["amount"], 2)))
+                    if prop and m["amount"] > .5 and not a.get("prop"):
+                        extra["held"] = prop
         return dict(hip=hip, prop=a.get("prop"), **extra, t=t, action=action, expr=a["expr"], turn=max(-1, min(1, turn if action != "back" else 0)),
-                    back=action == "back", viseme=vis, blink=blink, tilt=2.5 * math.sin(t * 7) if vis != "rest" else 0)
+                    back=action == "back", viseme=vis, blink=blink, tilt=(2.5 * math.sin(t * 7) if vis != "rest" else 0) + extra.pop("mtilt", 0))
 
     def world(s, shot, t, lt, dur, frame, punch):
         st = s.set(shot["set"])
@@ -225,10 +240,14 @@ class Frames:
         if not shot["ins"]:
             env = s.set(shot["set"]).env
             if env["rain"]:
-                rng = np.random.default_rng(frame)
-                p = skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(70, 215, 228, 255), StrokeWidth=2)
-                for x, y, ln in zip(rng.uniform(0, W + 80, 190), rng.uniform(-40, H, 190), rng.uniform(16, 42, 190)):
-                    cv.drawLine(float(x), float(y), float(x - ln * .25), float(y + ln), p)
+                rng = np.random.default_rng(5)          # three depths, each falling at its own speed
+                for n, ln, speed, alpha, width in ((150, 14, 620, 45, 1.2), (80, 27, 980, 70, 2.0), (28, 52, 1500, 90, 3.0)):
+                    p = skia.Paint(AntiAlias=True, Color=skia.ColorSetARGB(alpha, 215, 228, 255), StrokeWidth=width)
+                    drop = frame / FPS * speed
+                    xs, ys = rng.uniform(0, W + 160, n), rng.uniform(0, H + 90, n)
+                    lens = rng.uniform(.7, 1.3, n) * ln
+                    for x, y, l in zip((xs - drop * .25) % (W + 160), (ys + drop) % (H + 90) - 60, lens):
+                        cv.drawLine(float(x), float(y), float(x - l * .25), float(y + l), p)
             tags = []
             for cid, spec in sorted((shot["w"] or {}).items(), key=lambda kv: anchors.get(kv[0], (0, 0))[0]):
                 if cid not in anchors or not -150 < anchors[cid][0] < W + 150:
@@ -285,7 +304,7 @@ class Frames:
 def punch_frame(shot):
     """Long shots get a punch-in cut, matching the reference's fast rhythm."""
     n = shot["f1"] - shot["f0"]
-    return int(n * .55) if n > 3.0 * FPS and not shot["ins"] and shot["fx"] != "freeze" else None
+    return int(n * .55) if n > 2.4 * FPS and shot["cam"].split(":")[0] in ("W", "M") and not shot["ins"] and shot["fx"] != "freeze" else None
 
 def seg_paths(out, shot):
     return Path(out) / f"shot_{shot['id']:04d}.mp4", Path(out) / f"shot_{shot['id']:04d}.json"

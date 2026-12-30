@@ -2,9 +2,10 @@
 def C(id, height, top, **kw):
     return dict(id=id, height=height, top=top, **kw)
 
-# MC upper clothing: near-black with a black-purple base, magenta trim, small cyan accents.
-# Single source of truth: every hoodie/sleeve drawing reads it.
-MC_OUTFIT = dict(top="#231A30", trim="#C43BEA", string="#4FE3F5", pants="#1B1626")
+# MC outfit, locked to the approved character reference sheet: near-black navy hoodie and trousers,
+# violet edges, cyan drawstrings, blue sneakers with white toe/sole and cyan laces. No hair.
+MC_OUTFIT = dict(top="#17123A", trim="#6A1EF0", string="#00BDF5", pants="#141033",
+                 shoe="#1D4FD0", sneaker="#00BDF5", sparkle=True)
 
 CAST = {
     "mc": C("mc", 1.70, kind="hoodie", **MC_OUTFIT),

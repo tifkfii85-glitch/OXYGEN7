@@ -49,3 +49,5 @@ def apply(shots, quote_spans, fps):
 
 # Props attached to hands (quality pass)
 fix([1, 2, 6, 7, 8, 65], "offered cup was missing from the hand", cast={"maya": {"prop": "cup"}})
+
+fix([242, 243], "seated director head overlapped Maya", cast={"maya": {"x": -.7}})

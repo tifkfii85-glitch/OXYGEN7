@@ -114,13 +114,15 @@ EXPR = {
 }
 VISEMES = ("rest", "a", "e", "o", "m")
 
-def _eye(cv, x, y, sx, open_, lid, skin):
+def _eye(cv, x, y, sx, open_, lid, skin, sparkle=False):
     rx, ry = 17 * sx, 23 * open_
     if open_ < .12:
         cv.drawPath(smooth_arc((x - 20 * sx, y + 4), (x, y - 14), (x + 20 * sx, y + 4)), line(EYE, 8))
         return
     oval(cv, x, y, rx + 3.5, ry + 3.5, fill(EYE))
     oval(cv, x - 5 * sx, y - ry * .2 + lid * ry * .5, 6.5 * sx, 6.5 * min(1, open_), fill("#FFFFFF"))
+    if sparkle and open_ > .5:                    # second, small highlight as on the reference sheet
+        oval(cv, x + 6 * sx, y + ry * .38, 3.2 * sx, 3.2, fill("#FFFFFF"))
     if lid > 0:
         top = y - ry - 8
         cut = top + 8 + 2 * ry * lid * .82
@@ -131,7 +133,7 @@ def smooth_arc(a, b, c):
     p = skia.Path(); p.moveTo(*a); p.quadTo(*b, *c)
     return p
 
-def head(cv, cx, cy, ch, expr, viseme, blink, turn, back=False, tilt=0):
+def head(cv, cx, cy, ch, expr, viseme, blink, turn, back=False, tilt=0, gaze=0.0):
     R = 112.0
     cv.save(); cv.translate(cx, cy); cv.rotate(tilt)
     hair, hc = ch.get("hair"), ch.get("hair_color", "#6B3A24")
@@ -159,8 +161,8 @@ def head(cv, cx, cy, ch, expr, viseme, blink, turn, back=False, tilt=0):
             open_ = 0
         for s in (-1, 1):
             sx = 1 - max(0, s * turn) * .38
-            ex, ey = fx + s * 42 * (1 - abs(turn) * .22), 6
-            _eye(cv, ex, ey, sx, open_, lid, eyecol)
+            ex, ey = fx + s * 42 * (1 - abs(turn) * .22) + gaze * 7, 6
+            _eye(cv, ex, ey, sx, open_, lid, eyecol, ch.get("sparkle", False))
             top = ey - 23 * max(open_, .7) * (1 - lid) - 17 - lift * .9 - (12 if expr == "doubt" and s > 0 else 0)
             cv.drawPath(smooth_arc((ex - s * 23 * sx, top + bi), (ex, top + (bi + bo) / 2 - 7), (ex + s * 25 * sx, top + bo)), line(BROW, 13))
         my, mx = 62, fx * 1.05
@@ -315,6 +317,7 @@ def draw(cv, ch, st):
         lean += math.sin(t * .7 + phase) * 1.6 * act
         sh_y += math.sin(t * 2.0 + phase) * 3 * act
     side_view = min(1.0, abs(turn))
+    lean += st.get("mlean", 0.0)
     nod = 0.0
     if act:                             # emotional reaction at the start of the shot, then settle
         hit = math.sin(min(1.0, since / .5) * math.pi) * act
@@ -355,6 +358,12 @@ def draw(cv, ch, st):
             tube(cv, [hip, knee, ankle], 40 * build, pants)
         fx = ankle[0] + turn * 18 + (0 if side_view > .4 else s * 6)
         shape(cv, smooth([(fx - 30, ankle[1] - 4), (fx + 22 + 14 * turn, ankle[1] - 6), (fx + 42 + 12 * turn, ankle[1] + 17), (fx - 38 + 12 * turn, ankle[1] + 18)]), shaded(shoe, fx - 40, fx + 42))
+        if ch.get("sneaker"):                       # white sole and toe cap, two cyan laces
+            tz = 12 * turn
+            shape(cv, smooth([(fx + 14 + tz, ankle[1] + 2), (fx + 36 + tz, ankle[1] + 6), (fx + 42 + tz, ankle[1] + 16), (fx + 14 + tz, ankle[1] + 16)]), fill("#FFFFFF"), 3)
+            shape(cv, path([(fx - 38 + tz, ankle[1] + 12), (fx + 42 + tz, ankle[1] + 12), (fx + 40 + tz, ankle[1] + 21), (fx - 36 + tz, ankle[1] + 21)]), fill("#FFFFFF"), 4)
+            for k in (0, 9):
+                cv.drawLine(fx - 10 + k + tz * .5, ankle[1] - 3 + k * .4, fx + 8 + k + tz * .5, ankle[1] - 1 + k * .4, line(ch["sneaker"], 5))
 
     def arm(s):
         sh = (sx0 + s * (wsh - 8), sh_y + 24)
@@ -370,14 +379,20 @@ def draw(cv, ch, st):
                 k = since / .5 - 1; k = 1 + 2.4 * k ** 3 + 1.4 * k ** 2      # ease out with a small overshoot, then settle
                 rt = targets("stand", t, s, phase)[0]
                 tgt = (rt[0] + (tgt[0] - rt[0]) * k, rt[1] + (tgt[1] - rt[1]) * k)
+        micro = st.get("micro")
+        if micro and s > 0 and not walking:               # background activity blends over the pose
+            mt, ma, mh, k = micro
+            tgt = (tgt[0] + (mt[0] - tgt[0]) * k, tgt[1] + (mt[1] - tgt[1]) * k)
+            ang += (ma - ang) * k
+            hs = mh if k > .5 else hs
         wr = (sh[0] + s * tgt[0] * (1 - .2 * side_view), sh[1] + tgt[1])
         bend = -s if tgt[1] > -40 else s
         el, wr = ik(sh, wr, 98, 92, bend)
-        tube(cv, [sh, el, wr], 44 * build, ch.get("sleeve", top), edge=trim)
+        tube(cv, [sh, el, wr], 44 * build, ch.get("sleeve", top), edge="#3A2C86" if trim else None)
         cuff = (wr[0] + (el[0] - wr[0]) * .16, wr[1] + (el[1] - wr[1]) * .16)
         cv.drawLine(*cuff, *wr, line(trim or ch.get("sleeve", top), 50 * build, 1.0 if trim else .72))
         a = ang if s > 0 else 180 - ang
-        item = st.get("prop") or ("phone" if arm_action == "phone" else None)
+        item = st.get("prop") or st.get("held") or ("phone" if arm_action == "phone" else None)
         if item and s > 0:
             held(cv, item, wr, a)          # drawn under the hand, so the fingers close on it
         hand(cv, wr, a, hs, 1 if s > 0 else -1)
@@ -399,7 +414,7 @@ def draw(cv, ch, st):
     torso = [(cx - 40, sh_y - 8), (cx - wsh, sh_y + 14), (-hw - 4, hem - 14), (-hw + 8, hem), (hw - 8, hem), (hw + 4, hem - 14), (cx + wsh, sh_y + 14), (cx + 40, sh_y - 8)]
     cv.drawLine(sx0, sh_y - 14, head_c[0], head_c[1] + 90, line(INK, 46)); cv.drawLine(sx0, sh_y - 14, head_c[0], head_c[1] + 90, line("#C9DCE9", 36))
     body = path(torso)
-    shape(cv, body, shaded(top, cx - wsh, cx + wsh), 7, trim or INK)
+    shape(cv, body, shaded(top, cx - wsh, cx + wsh), 7, "#3A2C86" if trim else INK)
     cv.save(); cv.clipPath(body, True)
     cx += turn * 30
     if not back:
@@ -445,9 +460,11 @@ def draw(cv, ch, st):
     if side_view <= .45:
         arm(-1); arm(1)
     head(cv, head_c[0], head_c[1], ch, st.get("expr", "neutral"), st.get("viseme", "rest"), st.get("blink", False),
-         turn, back, st.get("tilt", 0) + math.sin(t * 1.9 + phase) * 1.4 + act * 2.2 * math.sin(t * .8 + phase * 2))
+         turn, back, st.get("tilt", 0) + math.sin(t * 1.9 + phase) * 1.4 + act * 2.2 * math.sin(t * .8 + phase * 2), st.get("gaze", 0.0))
     if kind == "hoodie" and back:
-        shape(cv, smooth([(sx0 - 70, sh_y - 16), (sx0 + 70, sh_y - 16), (sx0 + 52, sh_y + 62), (sx0, sh_y + 82), (sx0 - 52, sh_y + 62)]), shaded(top, sx0 - 70, sx0 + 70), 5.5, trim or INK)
+        shape(cv, smooth([(sx0 - 70, sh_y - 16), (sx0 + 70, sh_y - 16), (sx0 + 52, sh_y + 62), (sx0, sh_y + 82), (sx0 - 52, sh_y + 62)]), shaded(top, sx0 - 70, sx0 + 70), 5.5, "#3A2C86" if trim else INK)
+        if trim:
+            cv.drawLine(cx - wsh * .82, hip_y - 4, cx + wsh * .82, hip_y - 4, line(trim, 11))
     if side_view > .45:
         arm(-far)
 

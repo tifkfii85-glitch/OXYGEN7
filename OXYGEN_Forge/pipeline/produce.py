@@ -121,8 +121,14 @@ class Run:
             raise SystemExit(f"cannot assemble: {len(bad)} shots not rendered (first {bad[:5]})")
         lst = s.work / "concat.txt"
         lst.write_text("".join(f"file 'segments/shot_{x['id']:04d}.mp4'\n" for x in s.shots))
+        target = "loudnorm=I=-16:TP=-1.8:LRA=11"
+        probe = subprocess.run(["ffmpeg", "-nostats", "-i", str(s.work / "mix.wav"), "-af", target + ":print_format=json", "-f", "null", "-"],
+                               capture_output=True, text=True, check=True).stderr
+        m = json.loads(probe[probe.rindex("{"):probe.rindex("}") + 1])
+        norm = (f"{target}:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+                f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(s.work / "mix.wav"),
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(s.final)], check=True)
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", norm, "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(s.final)], check=True)
         # sidecar subtitles = the real SRT, untouched
         (s.final.with_suffix(".srt")).write_bytes(s.files["srt"].read_bytes())
         s.log(f"assembled {s.final} ({s.final.stat().st_size / 1e6:.1f} MB)")

@@ -4,10 +4,10 @@ import numpy as np
 from engine.cast import CAST
 
 HEAD = 112          # head radius in rig units
-OVERLAP = .72       # heads closer than this fraction of their combined radii collide
+OVERLAP = .88       # heads closer than this fraction of their combined radii collide
 STEPS = [s * k * .12 for k in range(1, 9) for s in (1, -1)]
 
-def solve(shot, focus, camera, head_point, project, W, H):
+def solve(shot, focus, camera, head_point, project, W, H, free=()):
     """project(world_point) -> (px, py) or None. Returns (cast, lift in metres)."""
     cast = {k: dict(v) for k, v in shot["cast"].items()}
 
@@ -27,7 +27,7 @@ def solve(shot, focus, camera, head_point, project, W, H):
         cut = max(r - x, x + r - W) / (2 * r)            # fraction of the head outside the frame
         if cid not in focus and .2 < cut < .85:
             n += 1
-        for other in cast:
+        for other in list(cast):
             if other == cid:
                 continue
             o = circle(other)
@@ -36,7 +36,7 @@ def solve(shot, focus, camera, head_point, project, W, H):
         return n
 
     ots = shot["cam"].startswith("OTS:")
-    for cid, a in cast.items():
+    for cid, a in list(cast.items()):
         if cid in focus or a["action"].startswith("sit") or a["vx"] or a["vz"] or ots:
             continue
         before = bad(cid)
@@ -49,6 +49,21 @@ def solve(shot, focus, camera, head_point, project, W, H):
                 break
         else:
             a["x"] = x0
+
+    free = list(free)
+    for cid in [c for c in cast if c not in focus and cast[c]["action"].startswith("sit")]:
+        if not bad(cid) or ots:                           # a seated blocker changes chair
+            continue
+        a, keep = cast[cid], dict(cast[cid])
+        for seat_ in sorted(free, key=lambda q: abs(q[0] - keep["x"])):
+            a["x"], a["z"], a["seat_top"] = seat_
+            if not bad(cid):
+                free.remove(seat_)
+                break
+        else:
+            a.update(keep)
+            if cid.startswith("x"):                       # anonymous extra: the chair is simply empty
+                del cast[cid]
 
     lift = 0.0
     for cid in focus:                                     # focus heads keep their top inside the frame

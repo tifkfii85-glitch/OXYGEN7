@@ -1,5 +1,5 @@
 """Final checks on the assembled production video."""
-import json, subprocess
+import json, re, subprocess
 import numpy as np
 from engine import render
 
@@ -54,6 +54,25 @@ def run(r):
     for name, st in (("video", v), ("audio", a)):
         if st is None or abs(float(st["duration"]) - want) > .08:
             errors.append(f"{name} duration {st and st['duration']} != {want:.3f}")
+    if a is not None:                              # the delivered file itself, not the mixer settings
+        if a.get("channels") != 2 or a.get("sample_rate") != "48000":
+            errors.append(f"audio must be stereo 48 kHz, got {a.get('channels')} ch {a.get('sample_rate')}")
+        log = subprocess.run(["ffmpeg", "-nostats", "-i", str(r.final), "-vn", "-af", "ebur128=peak=true,silencedetect=n=-55dB:d=1.5", "-f", "null", "-"],
+                             capture_output=True, text=True).stderr
+        lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+        peak = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", log)[-1])
+        r.loudness = dict(integrated_lufs=lufs, true_peak_dbtp=peak, silences=re.findall(r"silence_start: ([\d.]+)", log))
+        if not -17.5 <= lufs <= -14.5:
+            errors.append(f"loudness {lufs} LUFS (target -16)")
+        if peak > -1.0:
+            errors.append(f"true peak {peak} dBTP")
+        pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(r.final), "-f", "f32le", "-ac", "2", "-ar", "8000", "-"])
+        lr = np.frombuffer(pcm, np.float32).reshape(-1, 2)
+        side = float(np.sqrt(np.mean((lr[:, 0] - lr[:, 1]) ** 2)))
+        r.loudness["stereo_difference_rms"] = side
+        if side < 1e-3:
+            errors.append("audio is dual mono")
+        r.log(f"audio check: {r.loudness}")
     dec = subprocess.run(["ffmpeg", "-v", "error", "-i", str(r.final), "-f", "null", "-"], capture_output=True, text=True)
     if dec.returncode or dec.stderr.strip():
         errors.append("decode errors: " + dec.stderr[:300])

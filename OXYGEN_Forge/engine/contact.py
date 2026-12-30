@@ -36,3 +36,12 @@ def resolve(cast, seats):
             a["seat_top"] = s["top"]
         out[cid] = a
     return out, spawn
+
+def free_seats(seats, taken):
+    """Seated positions (x, z, seat_top) of seats nobody uses."""
+    out = []
+    for s in seats:
+        z = s["z"] + s["face"] * (s["d"] / 2 + CLEAR)
+        if all(abs(x - s["x"]) > s["w"] * .6 or abs(q - z) > .5 for x, q in taken):
+            out.append((s["x"], z, s["top"]))
+    return out

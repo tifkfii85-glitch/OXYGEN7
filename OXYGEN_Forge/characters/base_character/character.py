@@ -13,7 +13,7 @@ class Style:
     brow_shape:float=4
     brow_thickness:float=12
     skin:str="#EAF5F8"; skin_shade:str="#D3E4EC"; line:str="#24105C"
-    hoodie:str="#231A30"; pants:str="#1B1626"; string:str="#4FE3F5"; shoe:str="#F4F3FF"
+    hoodie:str="#17123A"; pants:str="#141033"; string:str="#4FE3F5"; shoe:str="#F4F3FF"
 
 EXPR={"neutral":((0,0,0),1,"small"),"happy":((-2,0,6),1,"smile"),"sad":((-11,6,0),.85,"frown"),
       "angry":((12,-7,-4),.8,"frown"),"surprised":((-4,-4,15),1.18,"o"),"fear":((-13,3,10),1.1,"wavy"),
