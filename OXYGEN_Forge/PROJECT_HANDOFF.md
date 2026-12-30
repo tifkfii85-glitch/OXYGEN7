@@ -1,3 +1,11 @@
+# Current production: episode_002 (2026-12-31)
+Source files (from `main`, copied to `projects/episode_002/input/`): script.docx, voiceover.mp3 (592.54 s), voiceover.srt.
+Timeline: 346 shots, 17,926 frames, 597.53 s, 1280x720 30 fps. Direction: `projects/episode_002/direction.py`.
+CI renders episode_002 (`FORGE_PROJECT` in render_production.yml); artifact `episode_002-final-720p30`.
+Tests: contact/staging 0 head overlaps; one frame of every shot drawn and reviewed. Audio mix measured -16.0 LUFS, -1.7 dBTP, 48 kHz stereo (not listened to).
+Known issues: the SRT differs from the script in a few lines ("Look." for "Lucky.", extra "Nothing.", "Thank you.", "Sir."); the SRT is shipped untouched.
+The sections below describe episode_001.
+
 # OXYGEN Forge - Handoff
 
 Read this, `.handoff/status.json` and `QUALITY_FIX_TASKS.md`. Do not rebuild. Do not touch `main`.

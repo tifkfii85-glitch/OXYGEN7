@@ -1,29 +1,25 @@
 {
- "project_status": "reference-inspired pass pushed; GitHub Actions render_production is the final render",
- "current_branch": "forge/quality-critical-fixes",
- "engine_commit": "5439af7",
- "completed_tasks": [
-  "MC palette",
-  "seating contact system",
-  "cup/phone props",
-  "view-depth sort",
-  "body acting and micro-motion",
-  "full local render 17030 frames"
+ "branch": "forge/quality-critical-fixes",
+ "repo": "tifkfii85-glitch/OXYGEN7",
+ "commit": "90977bd",
+ "episode": "episode_002",
+ "completed": [
+  "direction",
+  "cast",
+  "sets",
+  "audio mix",
+  "contact tests",
+  "push"
  ],
- "incomplete_tasks": [
-  "listen to audio and watch motion",
-  "7 shots with head overlap: 215 216 225 229 241 242 243",
-  "more environment motion (restaurant, office, street)",
-  "editing pace and camera",
-  "group pose variety",
-  "compare palette with a reference image (never received)"
+ "incomplete": [
+  "final render confirmation"
  ],
- "affected_shots": "all non-insert shots",
- "last_successful_test": "tests/test_quality.py PASS; validate PASSED",
- "render_status": "run 52243003215 (commit 7e43556) SUCCESS incl. assemble/validate; artifact episode_001-final-720p30 (id 18027934976, expires 2027-03-28); not downloaded or watched by Claude",
- "next_exact_task": "User downloads the artifact, watches with sound, reports timestamps to fix",
- "next_exact_command": "https://github.com/tifkfii85-glitch/OXYGEN7/actions/runs/52243003215",
- "repository": "tifkfii85-glitch/OXYGEN7",
- "workflow_run": "52243003215",
- "current_commit": "7e43556"
+ "final_render": "requested",
+ "actions_run": 52855948283,
+ "artifact": "episode_002-final-720p30",
+ "known_issues": [
+  "SRT differs from script in a few lines",
+  "audio not listened to"
+ ],
+ "next_action": "check Actions run 52855948283; fix validation errors if any"
 }

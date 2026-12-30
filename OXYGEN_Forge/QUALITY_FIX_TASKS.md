@@ -142,3 +142,13 @@ Engine commit: `5439af7`. 'Visual' means sampled still frames, not watched in mo
 | R07 | P0 | Smooth gestures | partial | Gesture ease-out with small overshoot | engine/chars.py | not reviewed in motion |
 | R08 | P0 | Hair | not changed | No defect found in sampled stills | - | - |
 | R09 | P1 | Editing pace / camera | not changed | References cut about every 1.6 s, ours 2.1 s | - | - |
+
+
+## v2 pass carried into episode_002 (2026-12-31)
+| Task | Status | Fix | Files | Test |
+|---|---|---|---|---|
+| P0-01..05 background life | done | micro-actions, passers, animated crowd | engine/life.py, render.py, sets.py | frame review |
+| P0-07 head overlaps | done | threshold .88, free-seat moves | staging.py, direction | test_quality: 0 |
+| P0-12/13 stereo, loudness | done | two-pass loudnorm, delivered-file checks | produce.py, validation/full.py | -16.0 LUFS, -1.7 dBTP |
+| P0-17 listening QA | not done | no audio playback in this environment | - | - |
+| P1-06 graphics QA | done | smaller flying sheet, mask label, garage disc, arena wall | inserts.py, sets.py | frame review |
