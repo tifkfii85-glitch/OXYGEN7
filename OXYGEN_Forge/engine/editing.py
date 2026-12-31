@@ -34,6 +34,7 @@ def _cut_in(shot, elapsed):
 
 def refine(shots, words, end):
     """shots: dicts with 't' (start, seconds), before frame numbers are assigned. end: voice duration."""
+    from engine import motion  # noqa: F401  reference motion; imported here, once the renderer can load
     out = []
     for i, s in enumerate(shots):
         out.append(s)
