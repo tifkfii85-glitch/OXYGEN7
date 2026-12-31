@@ -78,6 +78,16 @@ def main():
         shots.append((round(start_t, 2), round(stop_t, 2), " ".join(texts)))
         i = j
 
+    # Ensure every shot lasts at least 1.2s (check.mjs rejects shots too short to read)
+    merged = []
+    for s in shots:
+        if merged and (s[0] - merged[-1][0]) < 1.2:
+            prev = merged.pop()
+            merged.append((prev[0], s[1], f"{prev[2]} {s[2]}"))
+        else:
+            merged.append(s)
+    shots = merged
+
     lines = [
         "// Generated from Weak_Dad_final_voiceover_v2.srt (single source of truth for timing & dialogue).",
         "import {F, P, act, ramp, ease, HD, sin, abs, PI, fc, say, fist, open, who, me, walk, gab, cam, day, director, makeFilm} from '../engine/kit.js';",
