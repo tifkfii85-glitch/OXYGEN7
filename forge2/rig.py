@@ -36,7 +36,7 @@ def C(h, head, leg, sh, hip, **kw):
     """h total height, head radius, leg length, shoulder and hip half widths (metres)."""
     return dict(h=h, head=head, leg=leg, sh=sh, hip=hip, **kw)
 CAST = {
-    "mc": C(1.52, .29, .50, .17, .12, top="#171040", trim="#6A1EF0", string="#00BDF5", pants="#140D38", shoe="#1D58D8"),
+    "mc": C(1.52, .29, .50, .17, .12, top="#1C1450", sleeve="#2A1F6E", trim="#6A1EF0", string="#00BDF5", pants="#140D38", shoe="#1D58D8"),
     "gary": C(1.76, .29, .66, .21, .14, top="#5F9CC0", pants="#465684", shoe="#6B4030", hair="short", hc="#7A4526", glasses=True, stache="#7A4526", apron="#FF6FAE"),
     "victor": C(1.88, .28, .74, .26, .16, top="#241C2E", pants="#1C1726", shoe="#0F0D14", hair="slick", hc="#BFC3D4", beard="#8D8A99", coat=True),
     "mom": C(1.66, .28, .62, .17, .15, top="#8C4BB5", pants="#37335C", shoe="#5A2A40", hair="long", hc="#5A2A1E", lashes=True),
@@ -69,16 +69,17 @@ def ik(a, b, l1, l2, bend):
     ang = base + bend * math.acos(c)
     return (a[0] + math.cos(ang) * l1, a[1] + math.sin(ang) * l1), (a[0] + math.cos(base) * d, a[1] + math.sin(base) * d)
 
-def limb(cv, pts, w0, w1, color):
+def limb(cv, pts, w0, w1, color, outline=INK):
     """Tapered jointed limb with one continuous outline."""
     def seg(p, q, a, b):
         n = math.atan2(q[1] - p[1], q[0] - p[0]) + math.pi / 2
         c, s = math.cos(n), math.sin(n)
-        out = poly([(p[0] + c * a, p[1] + s * a), (q[0] + c * b, q[1] + s * b), (q[0] - c * b, q[1] - s * b), (p[0] - c * a, p[1] - s * a)])
-        out.addCircle(*p, a); out.addCircle(*q, b); return out
+        quad = poly([(p[0] + c * a, p[1] + s * a), (q[0] + c * b, q[1] + s * b), (q[0] - c * b, q[1] - s * b), (p[0] - c * a, p[1] - s * a)])
+        return [quad, skia.Path().addCircle(*p, a), skia.Path().addCircle(*q, b)]
     wm = (w0 + w1) / 2
-    parts = [seg(pts[0], pts[1], w0, wm), seg(pts[1], pts[2], wm, w1)]
-    for p in parts: cv.drawPath(p, stroke(INK, .026))
+    parts = seg(pts[0], pts[1], w0, wm) + seg(pts[1], pts[2], wm, w1)
+    for k, p in enumerate(parts):
+        if k != 1: cv.drawPath(p, stroke(outline, .022))      # no ring at the shoulder
     for p in parts: cv.drawPath(p, fill(color))
 
 def hand(cv, x, y, ang, shape, s, mirror):
@@ -256,7 +257,7 @@ def draw(cv, cid, st):
         tgt = (sh[0] + s * ox * arm * 2 * (1 - .2 * abs(turn)), sh[1] + oy * arm * 2 * .92)
         bend = -s if oy > -.2 else s
         el, wr = ik(sh, tgt, arm, arm, bend)
-        limb(cv, [sh, el, wr], .072, .05, c["top"])
+        limb(cv, [sh, el, wr], .066, .047, c.get("sleeve", c["top"]), c.get("trim", INK))
         cuff = (wr[0] + (el[0] - wr[0]) * .2, wr[1] + (el[1] - wr[1]) * .2)
         cv.drawLine(*cuff, *wr, stroke(c.get("trim", c["top"]), .105, 1 if "trim" in c else .72))
         a = ang if s > 0 else 180 - ang

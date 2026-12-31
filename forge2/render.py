@@ -32,7 +32,7 @@ def top_of(a): return rig.CAST[a["id"]]["h"] - (rig.CAST[a["id"]]["leg"] * .38 i
 # ------------------------------------------------------------ cameras
 FRAMING = {  # visible height (m), aim relative to the head centre (m), camera height relative to aim, yaw (deg)
     "wide": (3.5, -.55, .75, 9), "full": (2.35, -.55, .35, -11), "med": (1.45, -.25, .2, 13), "close": (.98, -.04, .06, -9),
-    "xclose": (.7, .0, .0, 6), "insert": (.72, -.5, .42, -6), "high": (1.9, -.35, 1.6, 17), "low": (1.55, -.3, -.55, -14), "two": (1.9, -.35, .28, 4),
+    "xclose": (.7, .0, .0, 6), "insert": (.62, -.66, .4, -8), "high": (1.9, -.35, 1.6, 17), "low": (1.55, -.3, -.55, -14), "two": (1.9, -.35, .28, 4),
 }
 def camera(shot):
     actors = [parse(t) for t in shot["actors"]]

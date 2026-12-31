@@ -138,7 +138,7 @@ def living(night=False):
     shell("#8DAF8A"); plank_floor("#A65F31")
     for r, c, z in ((1.55, "#E9D3A6", .004), (1.3, "#8E2F45", .007), (1.12, "#E9D3A6", .010)):
         prim("cyl", 0, .1, z, r, r * .72, .008, mat(c, .95, noise=.1, scale=45, bump=.1))
-    window(-.05, 3.0, .95, 1.9, 1.75, "#24305E" if night else "#D5F0FF", .5 if night else 3.0)
+    window(-.05, 3.0, .95, 1.9, 1.75, "#24305E" if night else "#A9D6F5", .5 if night else 1.25)
     curtain(-1.33, 2.86, .55, 2.5); curtain(1.23, 2.86, .55, 2.5)
     table(-2.25, 2.35, 1.35, .6, .72); lamp(-2.55, 2.4, .72)
     cyl(-1.82, 2.3, .72, .075, .13, mat("#1E9DA8", .25)); box(-2.15, 2.28, .72, .34, .24, .045, mat("#B73B2E", .5))
@@ -165,7 +165,7 @@ def kitchen(night=False):
         box(x, 2.68, 0, .73, .62, .86, cab, .025); box(x, 2.355, .66, .26, .025, .035, mat("#D8B25A", .25, metal=1))
     box(-.85, 2.64, .86, 3.85, .72, .06, top)
     for x in (-2.5, -1.75, 1.0 - 1.0): box(x, 2.82, 1.72, .72, .34, .7, cab, .025)
-    window(1.0, 3.0, 1.15, 1.1, 1.15, "#22305C" if night else "#D9F2FF", .5 if night else 3.2)
+    window(1.0, 3.0, 1.15, 1.1, 1.15, "#22305C" if night else "#A9D6F5", .5 if night else 1.3)
     for i in range(12):
         for j in range(3):
             box(-3.0 + i * .26, 2.985, .93 + j * .19, .25, .012, .18, mat("#F4EBD8", .2), .004)
