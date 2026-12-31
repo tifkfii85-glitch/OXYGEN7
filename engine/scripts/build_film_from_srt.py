@@ -114,30 +114,30 @@ def main():
             chars = (
                 f"const m = say(T, [{t0}, {t1}]); "
                 f"return ["
-                f"me([-.55, 0, .5], PI / 2, fc(F.calm, t, .5)), "
+                f"me([-.55, 0, .5], PI / 2, fc(F.deadpan, t, .5)), "
                 f"who('baba', [.65, 0, .4], -PI / 2, fc(F.happy, t, 1, m), "
                 f"{{hands: HD('baba', T, [[{t0}, [open(-160, -450, {{rot: 2.5}}), {{}}]], [{mid}, [{{}}, {{}}]]]).map((h, i) => gab(h, T, i ? 0 : m, i))}})"
                 f"];"
             )
         elif beat in ("hook_intro", "arena", "finale"):
-            face = "F.wide" if ("fist" in low or "explode" in low or "attack" in low or "charge" in low) else "F.calm"
+            face = "F.wide" if ("fist" in low or "explode" in low or "attack" in low or "charge" in low) else "F.deadpan"
             chars = (
                 f"const m = say(T, [{t0}, {t1}]); "
                 f"return ["
                 f"walk('kobi', T, [[{t0}, [-1.1, 0, .7]], [{t1}, [-.35, 0, .45]]], {{end: PI / 2}}, fc({face}, t, .6)), "
-                f"who('brakk', [.85, 0, .4], -PI / 2, fc(F.angry, t, .8, m), "
+                f"who('brakk', [.85, 0, .4], -PI / 2, fc(F.annoyed, t, .8, m), "
                 f"{{hands: HD('brakk', T, [[{t0}, [fist(-190, -500, null, {{rot: -.4}}), {{}}]], [{mid}, [{{}}, {{}}]]])}}), "
                 f"who('baba', [0, 0, -.9], 0, fc(F.sleepy, t, 1))"
                 f"];"
             )
         elif beat in ("victor_home", "grandma_twist"):
             guest = "grandma" if beat == "grandma_twist" else "brakk"
-            guest_face = "F.calm" if beat == "grandma_twist" else "F.angry"
+            guest_face = "F.deadpan" if beat == "grandma_twist" else "F.annoyed"
             chars = (
                 f"const m = say(T, [{t0}, {t1}]); "
                 f"return ["
-                f"me([-.9, 0, .6], PI / 3, fc(F.calm, t, .6)), "
-                f"who('baba', [0, 0, .2], 0, fc(F.calm, t, .8)), "
+                f"me([-.9, 0, .6], PI / 3, fc(F.deadpan, t, .6)), "
+                f"who('baba', [0, 0, .2], 0, fc(F.deadpan, t, .8)), "
                 f"who('{guest}', [.95, 0, .55], -PI / 2, fc({guest_face}, t, 1, m))"
                 f"];"
             )
@@ -145,8 +145,8 @@ def main():
             chars = (
                 f"const m = say(T, [{t0}, {t1}]); "
                 f"return ["
-                f"me([-.7, 0, .7], PI / 2, fc(F.calm, t, .6)), "
-                f"who('brakk', [.65, 0, .65], -PI / 2, fc(F.angry, t, .9, m)), "
+                f"me([-.7, 0, .7], PI / 2, fc(F.deadpan, t, .6)), "
+                f"who('brakk', [.65, 0, .65], -PI / 2, fc(F.annoyed, t, .9, m)), "
                 f"who('mina', [.1, 0, -.6], 0, fc(F.wide, t, 1))"
                 f"];"
             )
@@ -155,8 +155,8 @@ def main():
             chars = (
                 f"const m = say(T, [{t0}, {t1}]); "
                 f"return ["
-                f"walk('kobi', T, [[{t0}, [-1.2, 0, .9]], [{t1}, [.2, 0, .5]]], {{end: PI / 2}}, fc(F.calm, t, .5)), "
-                f"who('baba', [.95, 0, .5], -PI / 2, fc(F.calm, t, 1, m))"
+                f"walk('kobi', T, [[{t0}, [-1.2, 0, .9]], [{t1}, [.2, 0, .5]]], {{end: PI / 2}}, fc(F.deadpan, t, .5)), "
+                f"who('baba', [.95, 0, .5], -PI / 2, fc(F.deadpan, t, 1, m))"
                 f"];"
             )
 
