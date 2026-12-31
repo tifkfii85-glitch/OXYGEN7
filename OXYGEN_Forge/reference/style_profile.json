@@ -1,0 +1,8 @@
+{
+ "measured_from": "two 512x288 25 fps reference videos (19:48 and 19:14); scene-change detector, threshold 0.25, so soft or similar-framing cuts may be missed",
+ "videos": [
+  {"cuts": 617, "mean_s": 1.92, "median_s": 1.76, "p10_s": 0.87, "p90_s": 3.08},
+  {"cuts": 871, "mean_s": 1.32, "median_s": 1.20, "p10_s": 0.68, "p90_s": 2.00}
+ ],
+ "targets": {"median_s": [1.2, 1.8], "p90_max_s": 3.1, "split_above_s": 3.1, "min_part_s": 0.7}
+}

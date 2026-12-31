@@ -2,6 +2,7 @@
 import json, re, importlib.util
 from pathlib import Path
 from subtitles import srt
+from engine import editing, master  # master applies the reference palette
 
 FPS = 30
 
@@ -83,6 +84,7 @@ def build(project, srt_path, voice_duration, gaps):
     shots[0]["t"] = 0.0
     for i in range(1, len(shots)):   # every shot stays on screen for at least 0.4 s
         shots[i]["t"] = max(shots[i]["t"], shots[i - 1]["t"] + .4)
+    shots = editing.refine(shots, words, voice_duration)
     total = voice_duration + d.END_CARD
     shots.append(dict(scene=d.SCENES[-1]["n"], set=getattr(d, "END_SET", "lobby"), t=voice_duration, cam="-", cast={}, phrase="(end card)", w=None, ins="endcard",
                       cap=None, sfx=None, talk=None, fx=None, fly=None))
