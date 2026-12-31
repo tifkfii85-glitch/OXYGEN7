@@ -1,0 +1,86 @@
+name: Render 3D Story Video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'engine/**'
+      - '.github/workflows/render-video.yml'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'engine/package-lock.json'
+
+      - name: Install system dependencies for Remotion & WebGL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            libnss3 \
+            libatk1.0-0 \
+            libatk-bridge2.0-0 \
+            libcups2 \
+            libdrm2 \
+            libxkbcommon0 \
+            libxcomposite1 \
+            libxdamage1 \
+            libxfixes3 \
+            libxrandr2 \
+            libgbm1 \
+            libasound2t64 || libasound2
+
+      - name: Install engine dependencies
+        working-directory: engine
+        run: npm ci
+
+      - name: Ensure voiceover audio is in engine/public
+        run: |
+          mkdir -p engine/public
+          cp "Weak_Dad_final_voiceover_v2 (1).mp3" engine/public/vo.mp3
+
+      - name: Verify film script and timing
+        working-directory: engine
+        run: npm run check
+
+      - name: Render final 16:9 video with Remotion
+        working-directory: engine
+        run: |
+          mkdir -p out
+          npx remotion render src/index.js Film out/FINAL.mp4 \
+            --gl=swangle \
+            --concurrency=2 \
+            --timeout=300000 \
+            --codec=h264
+
+      - name: Attach SRT subtitles as soft track
+        working-directory: engine
+        run: |
+          if [ -f "../Weak_Dad_final_voiceover_v2.srt" ]; then
+            ffmpeg -y -i out/FINAL.mp4 -i "../Weak_Dad_final_voiceover_v2.srt" \
+              -c copy -c:s mov_text -metadata:s:s:0 language=eng \
+              out/FINAL_with_subtitles.mp4
+            mv out/FINAL_with_subtitles.mp4 out/FINAL.mp4
+          fi
+          ls -lh out/FINAL.mp4
+
+      - name: Upload final rendered video artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Weak-Dad-FINAL-16x9-Video
+          path: |
+            engine/out/FINAL.mp4
+            Weak_Dad_final_voiceover_v2.srt
+          retention-days: 30
