@@ -43,11 +43,13 @@ function restore(c) {
   sh('unzip', ['-o', '-q', `${dir(c)}.zip`, '-d', dir(c)]); rmSync(`${dir(c)}.zip`);
   return valid(c);
 }
+const GL = env.GL || 'swangle';
 const remotion = (args, o) => sh('npx', ['remotion', ...args], {stdio: 'inherit', ...o});
 const browser = env.BROWSER_EXE ? [`--browser-executable=${env.BROWSER_EXE}`] : [];
-function bundle() { if (!existsSync(`${WORK}/bundle-${FP}/index.html`)) remotion(['bundle', 'src/index.js', `--out-dir=${WORK}/bundle-${FP}`]); return `${WORK}/bundle-${FP}`; }
+function bundle() { const dir = env.BUNDLE_DIR || `${WORK}/bundle-${FP}`; if (!existsSync(`${dir}/index.html`)) remotion(['bundle', 'src/index.js', `--out-dir=${dir}`]); return dir; }
 function renderRange(start, end, out) {
-  remotion(['render', bundle(), 'Film', out, `--frames=${start}-${end}`, '--muted', '--codec=h264', '--gl=swangle', `--concurrency=${CONCURRENCY}`, '--timeout=300000', ...browser]);
+  console.log(`renderRange ${start}-${end} -> ${out} (gl=${GL}, concurrency=${CONCURRENCY})`);
+  remotion(['render', bundle(), 'Film', out, `--frames=${start}-${end}`, '--muted', '--codec=h264', `--gl=${GL}`, `--concurrency=${CONCURRENCY}`, '--timeout=300000', ...browser]);
 }
 function render(c) {
   if (restore(c)) { console.log(`chunk ${c.i}: already complete, skipped`); return false; }
