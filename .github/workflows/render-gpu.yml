@@ -1,0 +1,99 @@
+name: Render 3D Story Video (GPU Runner)
+
+on:
+  workflow_dispatch:
+    inputs:
+      frames: {description: 'Total frames to render (900 = 30s at 30fps)', default: '900'}
+      chunk_frames: {description: 'Frames per chunk', default: '150'}
+      gl: {description: 'WebGL backend (angle, egl, vulkan)', default: 'angle'}
+      concurrency: {description: 'Remotion concurrency on GPU runner', default: '4'}
+      require_gpu: {description: 'Fail fast if Chromium falls back to SwiftShader', default: 'true'}
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  FRAMES: ${{ inputs.frames || '900' }}
+  CHUNK_FRAMES: ${{ inputs.chunk_frames || '150' }}
+  CONCURRENCY: ${{ inputs.concurrency || '4' }}
+  GL: ${{ inputs.gl || 'angle' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  bundle-and-verify:
+    runs-on: [self-hosted, gpu]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: engine/package-lock.json}
+      - run: npm ci && npx remotion browser ensure
+        working-directory: engine
+
+      - name: Verify real GPU WebGL renderer inside Chromium
+        working-directory: engine
+        env:
+          REQUIRE_GPU: ${{ inputs.require_gpu || 'true' }}
+        run: |
+          node -e "
+            const {execSync} = require('child_process');
+            const out = execSync('nvidia-smi --query-gpu=name,driver_version --format=csv,noheader').toString().trim();
+            console.log('System GPU:', out);
+          "
+          node scripts/check-webgl.mjs
+
+      - name: Build reusable Remotion bundle once
+        working-directory: engine
+        run: npx remotion bundle src/index.js --out-dir=work/shared-bundle
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remotion-shared-bundle
+          path: engine/work/shared-bundle
+          retention-days: 3
+
+  plan:
+    needs: bundle-and-verify
+    runs-on: [self-hosted, gpu]
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm ci
+        working-directory: engine
+      - id: plan
+        working-directory: engine
+        run: node scripts/pipeline.mjs plan
+
+  render:
+    needs: [bundle-and-verify, plan]
+    if: needs.plan.outputs.todo != '[]'
+    runs-on: [self-hosted, gpu]
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: engine/package-lock.json}
+      - run: npm ci
+        working-directory: engine
+      - uses: actions/download-artifact@v4
+        with:
+          name: remotion-shared-bundle
+          path: engine/work/shared-bundle
+      - id: chunk
+        working-directory: engine
+        env:
+          BUNDLE_DIR: work/shared-bundle
+        run: node scripts/pipeline.mjs render ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.chunk.outputs.name }}
+          path: ${{ steps.chunk.outputs.dir }}
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
