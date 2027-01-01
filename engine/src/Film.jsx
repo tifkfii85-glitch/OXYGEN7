@@ -1,6 +1,7 @@
 import React, {useLayoutEffect, useRef} from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
-import {Stage, locate} from './engine/stage.js'; import {film} from './film/film.js';
+import {Stage, locate} from './engine/stage.js'; import {film as source} from './film/film.js'; import {retime} from './timeline.js';
+const film = retime(source);
 // SS: draw bigger than the video, then shrink. 1.5 = clean edges. Use 1 if your PC is slow.
 const SS = film.ss || 1.5;
 export const Film = () => { const ref = useRef(null), st = useRef(null), f = useCurrentFrame(), {width, height, fps} = useVideoConfig();
