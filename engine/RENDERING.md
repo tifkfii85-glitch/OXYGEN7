@@ -1,7 +1,5 @@
 # Rendering pipeline (1920x1080, 30 FPS)
 
-**Required before merging:** copy `engine/ci/render-video.yml` over `.github/workflows/render-video.yml`. Without it, the old single-job workflow renders 25% more frames and may pass the 6-hour job limit.
-
 ## Architecture
 - `src/timeline.js` re-times the built 24 FPS film to 30 FPS. Cuts snap to the 30 FPS grid, and the first shot now starts at 0 s, so picture time equals voice-over time. Art, camera and animation code is unchanged.
 - `scripts/pipeline.mjs` plans, renders, validates and assembles.

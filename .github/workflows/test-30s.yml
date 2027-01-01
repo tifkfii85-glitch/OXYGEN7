@@ -1,0 +1,123 @@
+name: 30s test render
+
+on:
+  push:
+    branches: [feat/render-pipeline-30fps]
+    paths: ['.github/workflows/test-30s.yml', 'engine/ci/run-30s']
+
+permissions: {contents: read, actions: read}
+
+env:
+  FRAMES: '900'
+  CHUNK_FRAMES: '150'
+  CONCURRENCY: '2'
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {todo: '${{ steps.plan.outputs.todo }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: engine/package-lock.json}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+      - run: npm ci && npx remotion browser ensure
+        working-directory: engine
+      - id: plan
+        working-directory: engine
+        run: node scripts/pipeline.mjs plan
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: engine/package-lock.json}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+      - run: npm ci && npx remotion browser ensure
+        working-directory: engine
+      - id: chunk
+        working-directory: engine
+        run: bash ci/measure.sh chunk-${{ matrix.chunk }} node scripts/pipeline.mjs render ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ steps.chunk.outputs.name }}', path: '${{ steps.chunk.outputs.dir }}', if-no-files-found: error, overwrite: true}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "stats-chunk-${{ matrix.chunk }}", path: stats/*.json, if-no-files-found: ignore}
+
+  assemble:
+    needs: [plan, render]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: engine/package-lock.json}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+      - run: npm ci && npx remotion browser ensure
+        working-directory: engine
+      - working-directory: engine
+        run: OUT=out/TEST_30s.mp4 bash ci/measure.sh assemble node scripts/pipeline.mjs assemble
+      - uses: actions/upload-artifact@v4
+        with: {name: TEST-30s-video, path: "engine/out/TEST_30s.mp4\nWeak_Dad_final_voiceover_v2.srt"}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: stats-assemble, path: stats/*.json, if-no-files-found: ignore}
+
+  single-pass:
+    needs: assemble
+    if: ${{ !cancelled() && needs.assemble.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: engine/package-lock.json}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+      - run: npm ci && npx remotion browser ensure
+        working-directory: engine
+      - working-directory: engine
+        run: bash ci/measure.sh single-pass-30fps npx remotion render src/index.js Film out/single.mp4 --frames=0-899 --muted --codec=h264 --gl=swangle --concurrency=2 --timeout=300000
+      - uses: actions/upload-artifact@v4
+        with: {name: single-pass-30fps, path: engine/out/single.mp4}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: stats-single, path: stats/*.json, if-no-files-found: ignore}
+
+  previous-pipeline:
+    needs: assemble
+    if: ${{ !cancelled() && needs.assemble.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: main, path: old}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+      - run: npm ci && npx remotion browser ensure
+        working-directory: old/engine
+      - working-directory: old/engine
+        run: bash "$GITHUB_WORKSPACE/engine/ci/measure.sh" previous-24fps npx remotion render src/index.js Film out/old.mp4 --frames=0-719 --gl=swangle --concurrency=2 --timeout=300000 --codec=h264
+      - uses: actions/upload-artifact@v4
+        with: {name: previous-24fps, path: old/engine/out/old.mp4}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: stats-previous, path: stats/*.json, if-no-files-found: ignore}

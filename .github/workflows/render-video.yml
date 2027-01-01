@@ -2,82 +2,121 @@ name: Render 3D Story Video
 
 on:
   workflow_dispatch:
+    inputs:
+      chunk_frames: {description: 'Frames per chunk (changing it starts a fresh render)', default: '600'}
+      max_parallel: {description: 'Chunks rendered at the same time', default: '10'}
+      concurrency: {description: 'Remotion concurrency on each runner', default: '2'}
   push:
     branches: [main]
-    paths:
-      - 'engine/**'
-      - '.github/workflows/render-video.yml'
+    paths: ['engine/**', '.github/workflows/render-video.yml']
+  pull_request:
+    paths: ['engine/**', '.github/workflows/render-video.yml']
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CHUNK_FRAMES: ${{ inputs.chunk_frames || '600' }}
+  CONCURRENCY: ${{ inputs.concurrency || '2' }}
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
-  render:
+  benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-
+    timeout-minutes: 180
+    env: {FRAMES: '300', CHUNK_FRAMES: '100'}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: 'engine/package-lock.json'
-
-      - name: Install system dependencies for Remotion & WebGL
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: engine/package-lock.json}
+      - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            ffmpeg \
-            libnss3 \
-            libatk1.0-0 \
-            libatk-bridge2.0-0 \
-            libcups2 \
-            libdrm2 \
-            libxkbcommon0 \
-            libxcomposite1 \
-            libxdamage1 \
-            libxfixes3 \
-            libxrandr2 \
-            libgbm1 \
-            libasound2t64 || libasound2
-
-      - name: Install engine dependencies
+          sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+      - run: npm ci && npm run check && npx remotion browser ensure
         working-directory: engine
-        run: npm ci
-
-      - name: Ensure voiceover audio is in engine/public
-        run: |
-          mkdir -p engine/public
-          cp "Weak_Dad_final_voiceover_v2 (1).mp3" engine/public/vo.mp3
-
-      - name: Verify film script and timing
-        working-directory: engine
-        run: npm run check
-
-      - name: Render final 16:9 video with Remotion
+      - name: 10 s benchmark (interrupt, resume, assemble, compare)
         working-directory: engine
         run: |
-          mkdir -p out
-          npx remotion render src/index.js Film out/FINAL.mp4 \
-            --gl=swangle \
-            --concurrency=2 \
-            --timeout=300000 \
-            --codec=h264
+          node scripts/pipeline.mjs benchmark
+          { echo '### Render benchmark'; echo '```json'; cat out/benchmark.json; echo; echo '```'; nproc; free -h; } | tee -a "$GITHUB_STEP_SUMMARY" > out/summary.md
+      - uses: actions/upload-artifact@v4
+        with: {name: benchmark, path: "engine/out/BENCHMARK.mp4\nengine/out/benchmark.json", retention-days: 14}
+      - if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: gh pr comment ${{ github.event.number }} --repo ${{ github.repository }} --body-file engine/out/summary.md
 
-      - name: Attach SRT subtitles as soft track
+  plan:
+    needs: benchmark
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.plan.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: npm ci
+        working-directory: engine
+      - id: plan
+        working-directory: engine
+        run: node scripts/pipeline.mjs plan
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel || '10') }}
+      matrix:
+        chunk: ${{ fromJSON(needs.plan.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: engine/package-lock.json}
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64
+      - run: npm ci && npx remotion browser ensure
+        working-directory: engine
+      - id: chunk
+        working-directory: engine
+        run: node scripts/pipeline.mjs render ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.chunk.outputs.name }}
+          path: ${{ steps.chunk.outputs.dir }}
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+  assemble:
+    needs: [plan, render]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm ci
+        working-directory: engine
+      - name: Validate chunks, assemble, add audio and subtitles, verify
         working-directory: engine
         run: |
-          if [ -f "../Weak_Dad_final_voiceover_v2.srt" ]; then
-            ffmpeg -y -i out/FINAL.mp4 -i "../Weak_Dad_final_voiceover_v2.srt" \
-              -c copy -c:s mov_text -metadata:s:s:0 language=eng \
-              out/FINAL_with_subtitles.mp4
-            mv out/FINAL_with_subtitles.mp4 out/FINAL.mp4
-          fi
-          ls -lh out/FINAL.mp4
-
-      - name: Upload final rendered video artifact
-        uses: actions/upload-artifact@v4
+          cp "../Weak_Dad_final_voiceover_v2 (1).mp3" public/vo.mp3
+          node scripts/pipeline.mjs assemble
+      - uses: actions/upload-artifact@v4
         with:
           name: Weak-Dad-FINAL-16x9-Video
           path: |
